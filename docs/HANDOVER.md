@@ -35,6 +35,7 @@ scripts/check.ps1                                   # tests + lint + build + att
 | 3 | Risk model (Model Lab) | `crime_classification_outputs/` | At chance level, built on the OLD double-counted counts (NB03 not regenerated). Present it as "honest limits" |
 
 ## 4. Open items, in order
+> **Top priority now: the ML core, `docs/ml-core-plan.md` (tasks M-1 … M-10).** It is the judged accuracy part. The table below is secondary to it.
 | # | Task (ID in `docs/tasks.md`) | Who fits | How |
 |---|---|---|---|
 | a | **Fix the 1 failing test (D-3).** Half-done gazetteer edits are uncommitted in `backend/analytics/geocoding.py`, `scripts/build_gazetteer.py`, `data/reference/gazetteer.csv` and `geocode_cache.json` | anyone | Discard: `git restore -- backend/analytics/geocoding.py scripts/build_gazetteer.py data/reference/gazetteer.csv data/reference/geocode_cache.json`, or finish D-3 |

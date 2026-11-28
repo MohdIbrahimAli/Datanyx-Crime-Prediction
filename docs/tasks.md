@@ -42,4 +42,18 @@ Statuses: `todo` · `doing` · `blocked` · `review` · `done`
 | K-1 | K | Team OS: CLAUDE.md, docs, skills, scripts, templates | — | lead | done | Fresh-clone portability check (PLAN verification 2b) | Docs, skills, scripts, portable agent; see `docs/HANDOVER.md` |
 | I-4 | I | Research frontend design resources, animation libraries and design skills in docs/frontend-design-research.md | — | research | done | Source-linked comparison, stack fit, recommended combinations and practical prompts | Primary-source review; local links and Markdown fences checked; scripts/check.ps1 passed with Ruff skipped; see research commit |
 | I-5 | I | Explore MotionSites and component/prompt catalogs; create original visual asset pack under presentation/assets/datanyx-v1 | I-4 | research | done | Source-linked follow-up, saved artwork, format exports and usage manifest | Primary-source review; 19 raster files decoded/checksummed; SVG and local links validated; cutout edge caveat documented; browser preview unverified |
-| K-2 | K | Add VS Code tasks for frontend, backend, setup and checks | — | dev tooling | doing | Ctrl+Shift+B starts both development servers | |
+| K-2 | K | Add VS Code tasks for frontend, backend, setup and checks | — | dev tooling | done | Default build task starts both development servers | JSON/default dependencies validated; command availability checked; existing servers HTTP 200; VS Code shortcut not tested interactively |
+
+## Workstream M: ML core (judged accuracy). Spec: `docs/ml-core-plan.md`
+| ID | WS | Task | Depends | Owner | Status | Done when | Verified by |
+|---|---|---|---|---|---|---|---|
+| M-1 | M | Extract the whole corpus (3,422 articles) with the news-extractor agent | — | unclaimed (cheap agent) | todo | Every article has an accepted or failed record | |
+| M-2 | M | Gold set: sampler script + labelling guide; 150 articles + 100 pairs labelled blind by humans | M-1 | **needs 2 humans** | todo | `data/annotated/gold.csv`, `gold_pairs.csv`; κ on 30 double-labelled rows | |
+| M-3 | M | Live classifier + extraction eval vs keyword baseline | M-1, M-2 | unclaimed | todo | `ml/outputs/extraction_metrics.json` | |
+| M-4 | M | Location + date eval | M-1, M-2 | unclaimed | todo | `ml/outputs/location_date_metrics.json` | |
+| M-5 | M | Dedup eval on held-out pairs (v0 vs v1) | M-1, M-2 | unclaimed | todo | `ml/outputs/dedup_metrics.json` | |
+| M-6 | M | Reliability eval vs gold `verified` | M-1, M-2 | unclaimed | todo | `ml/outputs/reliability_metrics.json` | |
+| M-7 | M | Early-warning model + backtest + external validation | M-1 | unclaimed | todo | `ml/outputs/early_warning_metrics.json` beats or honestly loses to the baselines | |
+| M-8 | M | Regenerate NB03 on corrected counts | — | unclaimed (cheap agent) | todo | Model Lab numbers built on correct counts | |
+| M-9 | A | Model Lab v2 reads `ml/outputs/*.json` | M-3..M-7 | app owner | todo | Every claim shown with n, period and baseline | |
+| M-10 | M | `docs/evaluation.md` generated from the JSONs | all | unclaimed | todo | No hand-typed numbers | |

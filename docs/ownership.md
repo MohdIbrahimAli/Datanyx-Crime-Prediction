@@ -13,6 +13,7 @@ Each workstream owns its paths. Edit only paths your workstream owns. To change 
 | G | Alerts | lead | `backend/analytics/alerts.py`, `backend/analytics/trends.py`, `tests/test_alerts.py` |
 | H | Official data correctness + notebooks | lead | `scripts/build_official_dataset.py`, `notebooks/**`, `data/official/**`, `data/processed/cleaned/**`, `reports/**`, `spatiotemporal_outputs/**`, `crime_classification_outputs/**`, `tests/test_data_rules.py` |
 | I | Demo, slides, README | lead | `README.md`, `docs/demo-script.md`, `docs/evaluation.md`, `presentation/**` |
+| M | ML core: models + accuracy | unclaimed | `ml/**`, `data/annotated/**`, `docs/ml-core-plan.md`, `docs/evaluation.md`, `docs/gold-labelling-guide.md`, `tests/test_ml_*.py` |
 | K | Team process | lead | `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/PLAN.md`, `docs/architecture.md`, `docs/conventions.md`, `docs/workflow.md`, `docs/data-rules.md`, `docs/ownership.md`, `docs/README.md`, `.claude/skills/**`, `.claude/agents/**`, `agents/**`, `.claude/settings.json`, `.github/**`, `scripts/*.ps1`, `.env.example` |
 
 Shared files that anyone may append to, without rewriting others' lines:
