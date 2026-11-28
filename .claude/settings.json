@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git show:*)",
+      "Bash(npm --prefix frontend run lint:*)",
+      "Bash(npm --prefix frontend run build:*)",
+      "Bash(.venv/Scripts/python -m pytest:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(npm --prefix frontend run lint:*)",
+      "PowerShell(npm --prefix frontend run build:*)",
+      "PowerShell(.venv\\Scripts\\python -m pytest:*)",
+      "PowerShell(scripts\\check.ps1:*)"
+    ]
+  }
+}

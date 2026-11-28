@@ -1,0 +1,40 @@
+# Task board
+
+**How to use it:**
+- Pick a `todo` task whose dependencies are `done`, then put your name in Owner and set the status to `doing` (commit just this file).
+- When it's finished, set the status to `done` and fill in "Verified by" with the command or check you ran.
+- If something is blocked, set the status to `blocked` and add a note.
+- Keep rows short. Details belong in `docs/PLAN.md` (by workstream) and in PRs.
+
+Statuses: `todo` · `doing` · `blocked` · `review` · `done`
+
+| ID | WS | Task | Depends | Owner | Status | Done when | Verified by |
+|---|---|---|---|---|---|---|---|
+| A-1 | A | Backend: models, seed, all routes in `docs/api-contract.md`, API tests | — | app owner | doing | `pytest tests/test_api.py` green; seed prints row counts | |
+| A-2 | A | Pages: Live Map, Alerts, Trends, Model Lab, Methodology | A-1 | app owner | doing | build + lint pass; browser walkthrough | |
+| A-3 | A | Apply the master-plan corrections (data rules, schema fields, `official_reference`, ingest indicator) | A-1 | app owner | todo | Corrections A.1–A.5 in `docs/PLAN.md` met | |
+| A-4 | A | Re-seed with corrected official outputs and extracted incidents | H-3, C-3 | app owner | todo | UI numbers match the regenerated files | |
+| B-1 | B | Ingestion fixes: title-suffix bug, over-broad terms, missing places, out-of-state rejects, tests | — | lead | todo | New tests pass; re-filtering the 65 articles drops the known false positives | |
+| B-2 | B | Resolve Google News redirect URLs + fetch full text (cached) | B-1 | lead | todo | ≥ 80% of articles have `full_text` | |
+| B-3 | B | Backfill Jan 2024 → now (Google News monthly windows + GDELT) | B-1 | lead | todo | Coverage table in `docs/progress-log.md`; target ≥ 1,000 articles (report the real count) | |
+| B-4 | B | Keep the scheduler running from demo prep onward | B-1 | lead | todo | New rows appear every 30 min | |
+| C-1 | C | `docs/extraction-schema.md` + `scripts/validate_extraction.py` (schema + verbatim evidence check) | — | extraction orchestrator | todo | Validator rejects a crafted bad record in tests | |
+| C-2 | C | Haiku batch extraction on the current 65 articles | C-1 | extraction orchestrator | todo | `incidents.jsonl` written; 0 validation failures | |
+| C-3 | C | Extraction on the backfilled corpus | C-2, B-3 | extraction orchestrator | todo | Validation report committed | |
+| C-4 | C | Gold set: a human verifies ~80 labels in `data/annotated/annotated_test_data.csv` | C-2 | **unclaimed (good for a teammate)** | todo | 80 rows with a `verified_by` column filled | |
+| C-5 | C | Rules extractor + TF-IDF/LR live classifier trained on LLM labels | C-3 | extraction orchestrator | todo | Macro-F1 on the gold set reported in `docs/evaluation.md` | |
+| D-1 | D | Gazetteer: locality → lat/lon, police unit, district (Nominatim, cached) | — | lead | todo | ≥ 150 places; spot-check 10 on a map | |
+| D-2 | D | `geocoding.py`: locality → unit → district fallback with `geo_precision` | D-1 | lead | todo | Tests pass; known Hyderabad localities resolve to the correct commissionerate | |
+| E-1 | E | Dedup v1 on the extracted fields; evaluated on the known clusters | C-2, D-2 | lead | todo | All 8 known clusters merged; precision reported | |
+| E-2 | E | Reliability v1 + ADR 0008 | E-1 | lead | todo | Each label has its reasons; unit tests pass | |
+| F-1 | F | `data/reference/official_reference.csv` (police-review figures with URLs) | — | lead | doing | Every row has a source URL | |
+| F-2 | F | `comparison.py`: news vs official category mix, coverage ratio, overlap-period trend | B-3, H-3 | lead | todo | Periods labelled; API data handed to A | |
+| G-1 | G | News spike alerts (Poisson z, ≥ 3 incidents) + watch-zone filtering | E-1 | lead | todo | A replayed backfill week fires an alert | |
+| H-1 | H | `counts_toward_total` rule table + official-total validation in `build_official_dataset.py` | — | lead | todo | Sums match the official totals within 1% for each year | |
+| H-2 | H | Fix NB01/02/03 (no imputation of news or counts; leakage fixes; locality aliases) | H-1 | lead | todo | Builders run end-to-end | |
+| H-3 | H | Regenerate notebooks + outputs; ADR 0009 with before/after numbers | H-2 | lead | todo | Outputs committed; the ADR quotes real numbers | |
+| H-4 | H | `tests/test_data_rules.py` | H-1 | lead | todo | The R1–R3 assertions pass | |
+| I-1 | I | Demo script (5 min) + fallback recording | A-2 | **unclaimed (good for a teammate)** | todo | Timed run under 5 min | |
+| I-2 | I | Slides (6–8) | A-2 | **unclaimed (good for a teammate)** | todo | Reviewed by the lead | |
+| I-3 | I | README run steps; PR `feature/app-dashboard` → `main` | all | lead | todo | Fresh clone runs via `scripts/setup.ps1` | |
+| K-1 | K | Team OS: CLAUDE.md, docs, skills, scripts, templates | — | lead | doing | Fresh-clone portability check (PLAN verification 2b) | |
