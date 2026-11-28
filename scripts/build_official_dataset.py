@@ -1,0 +1,323 @@
+"""Build the official Telangana crime dataset from NCRB "Crime in India" district-wise tables.
+
+Source: National Crime Records Bureau (NCRB), Ministry of Home Affairs, Govt. of India,
+district-wise tables as published via the India Data Portal "Crime Statistics" package
+(https://ckandev.indiadataportal.com/dataset/crime-statistics).
+
+Run:  .venv/Scripts/python scripts/build_official_dataset.py
+      (add --download to re-fetch the raw NCRB files first)
+
+Outputs (data/official/):
+  official_crime_stats.csv     long format: one row per year x police unit x crime head (2001-2014, 2017-2022, 2024)
+  telangana_crime_summary.csv  wide format: key crime heads per police unit per year + YoY change
+"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "official" / "raw_ncrb"
+OUT = ROOT / "data" / "official"
+
+PORTAL = "https://ckandev.indiadataportal.com/dataset/e311a510-ce48-4f4c-baf6-0ec5f9278285/resource/"
+SOURCE_NAME = "NCRB Crime in India (district-wise), MHA Govt. of India"
+
+# file -> (dataset label, resource path on portal)
+FILES = {
+    "districtwise-ipc-crimes-2017-onwards.csv": ("IPC", "387dedad-5978-4f97-a6c5-60ca45f9405a/download/districtwise-ipc-crimes-2017-onwards.csv"),
+    "districtwise-ipc-crimes-2024-onwards.csv": ("BNS", "92198173-c47f-4ab9-9167-036391575137/download/districtwise-ipc-crimes-2024-onwards.csv"),
+    "districtwise-sll-crimes-2017-onwards.csv": ("SLL", "3d051a90-96d1-4421-99b6-f3cae816a8d0/download/districtwise-sll-crimes-2017-onwards.csv"),
+    "districtwise-sll-crimes-2024-onwards.csv": ("SLL", "c6167aa6-bf4c-4134-bc5f-c65aa5e80662/download/districtwise-sll-crimes-2024-onwards.csv"),
+    "districtwise-cyber-crimes-2017-onwards.csv": ("CYBER", "2353f85d-372a-4bb2-8617-32775891f39b/download/districtwise-cyber-crimes-2017-onwards.csv"),
+    "districtwise-cyber-crimes-2024-onwards.csv": ("CYBER", "0668fe7d-9321-4497-9338-83b148e32439/download/districtwise-cyber-crimes-2024-onwards.csv"),
+    "districtwise-crime-against-women-2017-onwards.csv": ("CRIME_AGAINST_WOMEN", "c8d3ea7e-4855-45f3-9c26-557419e93b6a/download/districtwise-crime-against-women-2017-onwards.csv"),
+    "districtwise-crime-against-women-2024-onwards.csv": ("CRIME_AGAINST_WOMEN", "d8bda878-37a7-4320-8413-36d741bd9b27/download/districtwise-crime-against-women-2024-onwards.csv"),
+}
+
+# --- Historical NCRB tables (2001-2014), originally published on data.gov.in (OGD India) and
+# re-hosted on GitHub. The 2001-2012 file is byte-identical (sha256) in two independent repos.
+RAW_GH = ROOT / "data" / "official" / "raw_github"
+GH_HAFIZ = "https://raw.githubusercontent.com/Hafiz408/Crimes-in-India/main/crime/"
+HIST_FILES = {
+    "01_District_wise_crimes_committed_IPC_2001_2012.csv": GH_HAFIZ + "01_District_wise_crimes_committed_IPC_2001_2012.csv",
+    "01_District_wise_crimes_committed_IPC_2013.csv": GH_HAFIZ + "01_District_wise_crimes_committed_IPC_2013.csv",
+    "01_District_wise_crimes_committed_IPC_2014.csv": GH_HAFIZ + "01_District_wise_crimes_committed_IPC_2014.csv",
+}
+HIST_SOURCE = "NCRB Crime in India via data.gov.in (OGD), GitHub mirror Hafiz408/Crimes-in-India"
+# Govt. of Telangana Tank Information System boundaries (old 10 districts), GitHub gggodhwani/telangana_boundaries
+GEO_URL = "https://raw.githubusercontent.com/gggodhwani/telangana_boundaries/master/districts.json"
+GEO_FILE = "telangana_districts.geojson"
+GEO_SOURCE = "Govt. of Telangana TRAC-GIS (tracgis.telangana.gov.in) via GitHub gggodhwani/telangana_boundaries"
+
+# Pre-2014 Andhra Pradesh police units that lie in present-day Telangana -> (district_name, police_unit)
+HIST_UNITS = {
+    "ADILABAD": ("Adilabad", "Adilabad"),
+    "CYBERABAD": ("Hyderabad", "Cyberabad Commissionerate"),
+    "HYDERABAD CITY": ("Hyderabad", "Hyderabad Commissionerate"),
+    "KARIMNAGAR": ("Karimnagar", "Karimnagar"),
+    "KHAMMAM": ("Khammam", "Khammam"),
+    "MAHABOOBNAGAR": ("Mahabubnagar", "Mahabubnagar"),
+    "MAHABOOB NAGAR": ("Mahabubnagar", "Mahabubnagar"),
+    "MEDAK": ("Medak", "Medak"),
+    "NALGONDA": ("Nalgonda", "Nalgonda"),
+    "NIZAMABAD": ("Nizamabad", "Nizamabad"),
+    "RANGA REDDY": ("Ranga Reddy", "Ranga Reddy"),
+    "SECUNDERABAD RLY.": ("Hyderabad", "Railway Police Secunderabad"),
+    "SECUNDERABAD RAILWAY": ("Hyderabad", "Railway Police Secunderabad"),
+    "WARANGAL": ("Warangal", "Warangal"),
+    "WARANGAL URBAN": ("Warangal", "Warangal Urban"),
+}
+
+# Key heads in the historical tables (column names upper-cased): head -> source columns
+HIST_KEY_HEADS = {
+    "murder": ["MURDER"],
+    "attempt_to_murder": ["ATTEMPT TO MURDER", "ATTEMPT TO COMMIT MURDER"],
+    "rape": ["RAPE"],
+    "robbery": ["ROBBERY"],
+    "dacoity": ["DACOITY"],
+    "burglary": ["BURGLARY", "CRIMINAL TRESPASS/BURGLARY"],
+    "dowry_deaths": ["DOWRY DEATHS"],
+    "cruelty_by_husband_relatives": ["CRUELTY BY HUSBAND OR HIS RELATIVES"],
+    "stalking": ["STALKING"],
+    "kidnapping_for_ransom": ["KIDNAPPING FOR RANSOM"],
+}
+
+# Primary pre-2016 parent district (one of the 10 old districts) for every police unit.
+# Approximate: several 2016 districts/commissionerates were carved from more than one old district.
+PARENT_DISTRICT = {
+    "Adilabad": "ADILABAD", "Nirmal": "ADILABAD", "Kumuram Bheem Asifabad": "ADILABAD",
+    "Karimnagar": "KARIMNAGAR", "Karimnagar Commissionerate": "KARIMNAGAR", "Jagitial": "KARIMNAGAR",
+    "Rajanna Sircilla": "KARIMNAGAR", "Ramagundam Commissionerate": "KARIMNAGAR",
+    "Nizamabad": "NIZAMABAD", "Nizamabad Commissionerate": "NIZAMABAD", "Kamareddy": "NIZAMABAD",
+    "Khammam": "KHAMMAM", "Khammam Commissionerate": "KHAMMAM", "Bhadradri Kothagudem": "KHAMMAM",
+    "Warangal": "WARANGAL", "Warangal Urban": "WARANGAL", "Warangal Commissionerate": "WARANGAL",
+    "Jayashankar Bhupalapally": "WARANGAL", "Mulugu": "WARANGAL", "Mahabubabad": "WARANGAL",
+    "Medak": "MEDAK", "Sangareddy": "MEDAK", "Siddipet Commissionerate": "MEDAK",
+    "Nalgonda": "NALGONDA", "Suryapet": "NALGONDA", "Rachakonda Commissionerate": "RANGAREDDY",
+    "Ranga Reddy": "RANGAREDDY", "Cyberabad Commissionerate": "RANGAREDDY", "Vikarabad": "RANGAREDDY",
+    "Hyderabad Commissionerate": "HYDERABAD", "Railway Police Secunderabad": "HYDERABAD",
+    "Mahabubnagar": "MAHABUBNAGAR", "Nagarkurnool": "MAHABUBNAGAR", "Wanaparthy": "MAHABUBNAGAR",
+    "Jogulamba Gadwal": "MAHABUBNAGAR", "Narayanpet": "MAHABUBNAGAR",
+}
+
+ID_COLS =["id", "year", "state_name", "state_code", "district_name", "district_code", "registration_circles"]
+SUBTOTAL_COLS = {"total_offences_under_ip"}  # cyber 2017+: subtotal column, would double count
+
+NAME_FIX = {
+    "Jagityal": "Jagitial",
+    "Mulug": "Mulugu",
+    "Rajanna Siricilla": "Rajanna Sircilla",
+    "Kumaram Bheem Asifabad": "Kumuram Bheem Asifabad",
+    "Jayashankar Bhupalpalli": "Jayashankar Bhupalapally",
+}
+
+# Key heads harmonised across the IPC (2017-2022) and BNS (2024) code eras.
+# dataset -> head -> list of source columns (summed). Missing columns are ignored.
+KEY_HEADS = {
+    "murder": ("IPC/BNS", ["murder", "murder_group", "murder_life_convict"]),
+    "attempt_to_murder": ("IPC/BNS", ["atmpt_cmmt_murder", "attempt_commit_murder"]),
+    "rape": ("IPC/BNS", ["rape", "offences_women_child_rape"]),
+    "robbery": ("IPC/BNS", ["robbery", "offences_property_robbery"]),
+    "dacoity": ("IPC/BNS", ["dacoity", "dacoity_with_murder", "395_397_ipc_dacoity", "dacoity_murder"]),
+    "burglary": ("IPC/BNS", ["day_time_burglary", "night_burglary", "day_burglary", "night_burglary"]),
+    "kidnapping_for_ransom": ("IPC/BNS", ["kidnapping_for_ransom", "kidnapping_ransom_364a_ipc"]),
+    "dowry_deaths": ("IPC/BNS", ["dowry_deaths", "dowry_death"]),
+    "cruelty_by_husband_relatives": ("IPC/BNS", ["crlty_husbnd_relatives", "cruelty_husband_relatives"]),
+    "stalking": ("IPC/BNS", ["stalking", "offences_women_child_stalking"]),
+    "fake_news_rumours": ("IPC/BNS", ["crcl_false_fake_news_rumours", "circulate_false_fake_news_rumours"]),
+    "organised_crime_bns": ("IPC/BNS", ["organised_crime", "petty_organised_crime"]),
+    "ndps_drug_cases": ("SLL", ["possession_of_drugs_for_personal_use_consumption", "possession_of_drugs_for_trafficking",
+                                "possession_drugs_personal_consumption", "possession_drugs_trafficking"]),
+    "liquor_excise_prohibition": ("SLL", ["liquor_narcotic_drugs_prohibition", "excise_act", "liquor_narcotic_drugs_excise"]),
+    "arms_act": ("SLL", ["legal_license_arms", "illegal_license_arms", "other_arms",
+                         "legal_licensed_arms", "illegal_unlicensed_arms"]),
+    "pocso": ("SLL", ["protection_of_children_from_sexual_offences", "protection_children_sexual_offences"]),
+    "gambling": ("SLL", ["gambling_act", "other_regulatory_enforcement_gambling"]),
+    "cyber_crimes_total": ("CYBER", "__ALL__"),
+    "crimes_against_women_total": ("CRIME_AGAINST_WOMEN", "__ALL__"),
+}
+
+
+def download() -> None:
+    import requests
+
+    RAW.mkdir(parents=True, exist_ok=True)
+    for fname, (_, path) in FILES.items():
+        r = requests.get(PORTAL + path, timeout=120)
+        r.raise_for_status()
+        (RAW / fname).write_bytes(r.content)
+        print("downloaded", fname, len(r.content), "bytes")
+
+
+def download_github() -> None:
+    import requests
+
+    RAW_GH.mkdir(parents=True, exist_ok=True)
+    for fname, url in {**HIST_FILES, GEO_FILE: GEO_URL}.items():
+        r = requests.get(url, timeout=120)
+        r.raise_for_status()
+        (RAW_GH / fname).write_bytes(r.content)
+        print("downloaded", fname, len(r.content), "bytes")
+
+
+def load_historical() -> pd.DataFrame:
+    """2001-2014 district-wise IPC crimes for police units now in Telangana."""
+    frames = []
+    for fname, url in HIST_FILES.items():
+        df = pd.read_csv(RAW_GH / fname)
+        df.columns = [c.strip().upper() for c in df.columns]
+        df = df.rename(columns={"STATES/UTS": "STATE/UT"})
+        df["DISTRICT"] = df["DISTRICT"].str.strip().str.upper()
+        df = df[df["STATE/UT"].str.upper().isin(["ANDHRA PRADESH", "TELANGANA"]) & df["DISTRICT"].isin(HIST_UNITS)]
+        heads = [c for c in df.columns if c not in ("STATE/UT", "DISTRICT", "YEAR")]
+        long = df.melt(id_vars=["STATE/UT", "DISTRICT", "YEAR"], value_vars=heads, var_name="crime_head", value_name="cases")
+        long["source_file"] = fname
+        long["source_url"] = url
+        frames.append(long)
+    h = pd.concat(frames, ignore_index=True)
+    h["year"] = h["YEAR"].astype(int)
+    h["district_name"] = h["DISTRICT"].map(lambda d: HIST_UNITS[d][0])
+    h["police_unit"] = h["DISTRICT"].map(lambda d: HIST_UNITS[d][1])
+    h["state"] = "Telangana"
+    h["unit_type"] = h["police_unit"].map(
+        lambda u: "Commissionerate" if "Commissionerate" in u else ("Railway Police" if "Railway" in u else "District Police"))
+    h["dataset"] = "IPC_HISTORICAL"
+    h["legal_code_era"] = "IPC (pre-2024)"
+    h["crime_head"] = h["crime_head"].str.lower().str.replace(r"[^a-z0-9]+", "_", regex=True).str.strip("_")
+    h["cases"] = pd.to_numeric(h["cases"], errors="coerce").fillna(0).astype(int)
+    h["source_name"] = HIST_SOURCE
+    return h
+
+
+def district_centroids() -> pd.DataFrame:
+    """Area-weighted centroid of each old (pre-2016) Telangana district polygon, WGS84."""
+    import json
+
+    def ring_centroid(ring):
+        a = cx = cy = 0.0
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+            f = x0 * y1 - x1 * y0
+            a += f; cx += (x0 + x1) * f; cy += (y0 + y1) * f
+        return a / 2, cx, cy
+
+    rows = []
+    geo = json.loads((RAW_GH / GEO_FILE).read_text(encoding="utf-8"))
+    for feat in geo["features"]:
+        g = feat["geometry"]
+        polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        A = CX = CY = 0.0
+        for poly in polys:
+            a, cx, cy = ring_centroid([tuple(p[:2]) for p in poly[0]])
+            A += a; CX += cx; CY += cy
+        rows.append({"parent_district_pre2016": feat["properties"]["D_N"].upper(),
+                     "parent_district_lat": round(CY / (6 * A), 5), "parent_district_lon": round(CX / (6 * A), 5)})
+    return pd.DataFrame(rows)
+
+
+def load_telangana() -> pd.DataFrame:
+    frames = []
+    for fname, (dataset, path) in FILES.items():
+        df = pd.read_csv(RAW / fname)
+        df = df[df["state_name"].str.contains("Telangana", case=False, na=False)]
+        heads = [c for c in df.columns if c not in ID_COLS and c not in SUBTOTAL_COLS]
+        long = df.melt(id_vars=["year", "district_name", "registration_circles"], value_vars=heads,
+                       var_name="crime_head", value_name="cases")
+        long["dataset"] = dataset
+        long["source_file"] = fname
+        long["source_url"] = PORTAL + path
+        frames.append(long)
+    out = pd.concat(frames, ignore_index=True)
+    out["cases"] = pd.to_numeric(out["cases"], errors="coerce").fillna(0).astype(int)
+    out["district_name"] = out["district_name"].replace(NAME_FIX).str.strip()
+    out["police_unit"] = out["registration_circles"].replace(NAME_FIX).str.strip()
+    out["state"] = "Telangana"
+    out["legal_code_era"] = out["year"].map(lambda y: "BNS/BNSS (2024+)" if y >= 2024 else "IPC (pre-2024)")
+    out["unit_type"] = out["police_unit"].map(
+        lambda u: "Commissionerate" if "Commissionerate" in u else ("Railway Police" if "Railway" in u else "District Police"))
+    out["source_name"] = SOURCE_NAME
+    # NCRB files disagree on the district of some units (e.g. Cyberabad = Hyderabad vs Ranga Reddy);
+    # use the district given in the main IPC/BNS table for each unit-year.
+    canon = (out[out["dataset"].isin(["IPC", "BNS"])]
+             .drop_duplicates(["year", "police_unit"]).set_index(["year", "police_unit"])["district_name"])
+    out["district_name"] = [canon.get((y, u), d) for y, u, d in
+                            zip(out["year"], out["police_unit"], out["district_name"])]
+    cols =["year", "state", "district_name", "police_unit", "unit_type", "dataset", "legal_code_era",
+            "crime_head", "cases", "source_name", "source_file", "source_url"]
+    return out[cols].sort_values(["year", "police_unit", "dataset", "crime_head"]).reset_index(drop=True)
+
+
+def build_summary(long: pd.DataFrame) -> pd.DataFrame:
+    keys = ["year", "district_name", "police_unit", "unit_type"]
+    base = long[keys].drop_duplicates()
+    hist = long["dataset"] == "IPC_HISTORICAL"
+    for head, (dataset, cols) in KEY_HEADS.items():
+        if cols == "__ALL__":
+            sel = long[long["dataset"] == dataset]
+        else:
+            ds = ["IPC", "BNS"] if dataset == "IPC/BNS" else [dataset]
+            sel = long[long["dataset"].isin(ds) & long["crime_head"].isin(cols)]
+        if head in HIST_KEY_HEADS:
+            hcols = [c.lower().replace(" ", "_").replace("/", "_") for c in HIST_KEY_HEADS[head]]
+            sel = pd.concat([sel, long[hist & long["crime_head"].isin(hcols)]])
+        agg = sel.groupby(keys, as_index=False)["cases"].sum().rename(columns={"cases": head})
+        base = base.merge(agg, on=keys, how="left")
+    heads = list(KEY_HEADS)
+    base[heads] = base[heads].fillna(0).astype("Int64")
+    # Heads that a given table does not report are missing (NA), not zero
+    base.loc[base["year"] < 2024, "organised_crime_bns"] = pd.NA
+    old = base["year"] <= 2014
+    not_in_hist = [h for h in heads if h not in HIST_KEY_HEADS]
+    base.loc[old, not_in_hist] = pd.NA
+    base.loc[base["year"] < 2014, ["stalking", "kidnapping_for_ransom"]] = pd.NA  # heads added in 2014 table
+    hist_total = (long[hist & long["crime_head"].isin(["total_cognizable_ipc_crimes", "total_ipc_crimes"])]
+                  .groupby(keys, as_index=False)["cases"].sum().rename(columns={"cases": "total_cognizable_ipc_crimes"}))
+    base = base.merge(hist_total, on=keys, how="left")
+    base["total_cognizable_ipc_crimes"] = base["total_cognizable_ipc_crimes"].astype("Int64")
+    heads.append("total_cognizable_ipc_crimes")
+
+    state = base.groupby("year", as_index=False)[heads].sum(min_count=1)
+    state[["district_name", "police_unit", "unit_type"]] = ["ALL", "TELANGANA (STATE TOTAL)", "State"]
+    base = pd.concat([base, state], ignore_index=True).sort_values(["police_unit", "year"]).reset_index(drop=True)
+
+    base["admin_period"] = pd.cut(base["year"], [0, 2013, 2015, 9999], labels=[
+        "Undivided Andhra Pradesh (Telangana region)", "Telangana, 10 districts", "Telangana, 33 districts (2016 reorg)"]).astype(str)
+
+    # Year-over-year % change vs previous *available* year for the same unit (2015-2016 and 2023 are not
+    # in the sources). For individual units, don't compare across the 2016 district reorganisation.
+    prev_year = base.groupby("police_unit")["year"].shift(1)
+    crosses_reorg = (prev_year <= 2014) & (base["year"] >= 2017) & (base["unit_type"] != "State")
+    for h in ["murder", "rape", "ndps_drug_cases", "cyber_crimes_total", "crimes_against_women_total"]:
+        cur = base[h].astype(float)
+        prev = base.groupby("police_unit")[h].shift(1).astype(float).where(lambda s: s != 0)
+        base[f"{h}_yoy_pct"] = ((cur - prev) / prev * 100).round(2).mask(crosses_reorg)
+    base["prev_year_compared"] = prev_year.mask(crosses_reorg).astype("Int64")
+
+    base["parent_district_pre2016"] = base["police_unit"].map(PARENT_DISTRICT)
+    base = base.merge(district_centroids(), on="parent_district_pre2016", how="left")
+    base["source_name"] = base["year"].map(lambda y: HIST_SOURCE if y <= 2014 else SOURCE_NAME)
+    base["geo_source"] = base["parent_district_lat"].notna().map({True: GEO_SOURCE, False: ""})
+    return base
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--download", action="store_true", help="re-download raw NCRB files first")
+    args = ap.parse_args()
+    if args.download or not all((RAW / f).exists() for f in FILES):
+        download()
+    if args.download or not all((RAW_GH / f).exists() for f in [*HIST_FILES, GEO_FILE]):
+        download_github()
+    current = load_telangana()
+    long = (pd.concat([load_historical()[current.columns], current], ignore_index=True)
+            .sort_values(["year", "police_unit", "dataset", "crime_head"]).reset_index(drop=True))
+    long.to_csv(OUT / "official_crime_stats.csv", index=False)
+    summary = build_summary(long)
+    summary.to_csv(OUT / "telangana_crime_summary.csv", index=False)
+    print(f"official_crime_stats.csv: {len(long):,} rows | telangana_crime_summary.csv: {len(summary):,} rows")
+
+
+if __name__ == "__main__":
+    main()
