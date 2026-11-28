@@ -1,0 +1,21 @@
+model,cell_name,h3_cell,n_predictions,incidents,actual_high,predicted_high,true_high_alerts,false_high_alerts,missed_high,false_alert_rate,high_precision,reliable,alert_frequency,false_alerts_per_100_predictions
+Random Forest,Nizamabad,8560b16bfffffff,6,57685,4,3,1,2,3,1.0,0.3333333333333333,True,0.5,33.333333333333336
+Random Forest,Adilabad,8560b3cbfffffff,6,41200,2,2,0,2,2,0.5,0.0,True,0.3333333333333333,33.333333333333336
+Random Forest,Medak,8560b117fffffff,6,76952,3,2,1,1,2,0.3333333333333333,0.5,True,0.3333333333333333,16.666666666666668
+Random Forest,Mahabubnagar,8560a287fffffff,6,67837,2,1,0,1,2,0.25,0.0,True,0.16666666666666666,16.666666666666668
+Random Forest,Nalgonda,8560b58ffffffff,6,75547,1,1,0,1,1,0.2,0.0,True,0.16666666666666666,16.666666666666668
+Random Forest,Hyderabad,8560a25bfffffff,6,164589,4,1,1,0,3,0.0,1.0,True,0.16666666666666666,0.0
+Random Forest,Karimnagar,8560b00ffffffff,6,117060,2,0,0,0,2,0.0,,True,0.0,0.0
+Random Forest,Khammam,8560b4d7fffffff,6,71463,0,0,0,0,0,0.0,,True,0.0,0.0
+Random Forest,Ranga Reddy,8560a247fffffff,6,357782,3,2,2,0,1,0.0,1.0,True,0.3333333333333333,0.0
+Random Forest,Warangal,8560b42bfffffff,6,98406,2,0,0,0,2,0.0,,True,0.0,0.0
+XGBoost,Adilabad,8560b3cbfffffff,6,41200,2,0,0,0,2,0.0,,True,0.0,0.0
+XGBoost,Hyderabad,8560a25bfffffff,6,164589,4,0,0,0,4,0.0,,True,0.0,0.0
+XGBoost,Karimnagar,8560b00ffffffff,6,117060,2,0,0,0,2,0.0,,True,0.0,0.0
+XGBoost,Khammam,8560b4d7fffffff,6,71463,0,0,0,0,0,0.0,,True,0.0,0.0
+XGBoost,Mahabubnagar,8560a287fffffff,6,67837,2,0,0,0,2,0.0,,True,0.0,0.0
+XGBoost,Medak,8560b117fffffff,6,76952,3,0,0,0,3,0.0,,True,0.0,0.0
+XGBoost,Nalgonda,8560b58ffffffff,6,75547,1,0,0,0,1,0.0,,True,0.0,0.0
+XGBoost,Nizamabad,8560b16bfffffff,6,57685,4,0,0,0,4,0.0,,True,0.0,0.0
+XGBoost,Ranga Reddy,8560a247fffffff,6,357782,3,0,0,0,3,0.0,,True,0.0,0.0
+XGBoost,Warangal,8560b42bfffffff,6,98406,2,0,0,0,2,0.0,,True,0.0,0.0

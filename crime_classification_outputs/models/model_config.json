@@ -1,0 +1,228 @@
+{
+  "selected_model": "Random Forest",
+  "selection_rule": "pooled backtest+validation macro-F1; log loss if |diff| < 0.02",
+  "random_forest": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample"
+  },
+  "xgboost": {
+    "max_depth": 4,
+    "learning_rate": 0.1,
+    "subsample": 1.0,
+    "colsample_bytree": 0.6,
+    "min_child_weight": 3,
+    "reg_alpha": 0.0,
+    "reg_lambda": 5.0,
+    "balanced_weights": false,
+    "n_estimators": 6,
+    "objective": "multi:softprob",
+    "eval_metric": "mlogloss",
+    "early_stopping": "per-fold, training-period years"
+  },
+  "cv_folds": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "features": [
+    "feat_lag1_count",
+    "feat_lag2_count",
+    "feat_lag3_count",
+    "feat_roll3_mean",
+    "feat_roll3_sum",
+    "feat_roll3_max",
+    "feat_hist_obs_w3",
+    "feat_roll5_mean",
+    "feat_roll5_sum",
+    "feat_roll5_max",
+    "feat_hist_obs_w5",
+    "feat_expanding_mean",
+    "feat_trend_short_minus_long",
+    "feat_trend_lag1_minus_lag2",
+    "feat_buckets_since_last_incident",
+    "feat_lag1_count_crimes_against_sc_st",
+    "feat_roll3_mean_count_crimes_against_sc_st",
+    "feat_lag1_prop_crimes_against_sc_st",
+    "feat_lag1_count_cyber_crime",
+    "feat_roll3_mean_count_cyber_crime",
+    "feat_lag1_prop_cyber_crime",
+    "feat_lag1_count_domestic_dowry",
+    "feat_roll3_mean_count_domestic_dowry",
+    "feat_lag1_prop_domestic_dowry",
+    "feat_lag1_count_economic_fraud_organised",
+    "feat_roll3_mean_count_economic_fraud_organised",
+    "feat_lag1_prop_economic_fraud_organised",
+    "feat_lag1_count_narcotics_excise",
+    "feat_roll3_mean_count_narcotics_excise",
+    "feat_lag1_prop_narcotics_excise",
+    "feat_lag1_count_negligence_traffic",
+    "feat_roll3_mean_count_negligence_traffic",
+    "feat_lag1_prop_negligence_traffic",
+    "feat_lag1_count_other_regulatory",
+    "feat_roll3_mean_count_other_regulatory",
+    "feat_lag1_prop_other_regulatory",
+    "feat_lag1_count_property_crime",
+    "feat_roll3_mean_count_property_crime",
+    "feat_lag1_prop_property_crime",
+    "feat_lag1_count_public_order_security",
+    "feat_roll3_mean_count_public_order_security",
+    "feat_lag1_prop_public_order_security",
+    "feat_lag1_count_sexual_offences",
+    "feat_roll3_mean_count_sexual_offences",
+    "feat_lag1_prop_sexual_offences",
+    "feat_lag1_count_violent_bodily_harm",
+    "feat_roll3_mean_count_violent_bodily_harm",
+    "feat_lag1_prop_violent_bodily_harm",
+    "feat_lag1_count_violent",
+    "feat_roll3_mean_count_violent",
+    "feat_lag1_prop_violent",
+    "feat_lag1_n_active_categories",
+    "feat_nbr_lag1_sum",
+    "feat_nbr_lag1_mean",
+    "feat_nbr_roll3_mean_sum",
+    "feat_own_minus_nbr_lag1_mean",
+    "feat_n_active_neighbors",
+    "feat_dist_nearest_active_km"
+  ],
+  "label_map": {
+    "Low": 0,
+    "Medium": 1,
+    "High": 2
+  },
+  "risk_method": "baseline_growth",
+  "thresholds": [
+    0.35,
+    0.7
+  ],
+  "risk_reference": {
+    "fitted_on": "train",
+    "n": 190,
+    "years": [
+      2002,
+      2022
+    ]
+  },
+  "horizon_steps": 1,
+  "granularity": "yearly",
+  "seed": 42,
+  "versions": {
+    "python": "3.14.3",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "h3": "4.5.1",
+    "geopandas": "1.2.0",
+    "shap": "not installed: XGBoost's built-in TreeSHAP (pred_contribs) is used instead"
+  },
+  "config": {
+    "SEED": 42,
+    "FREQ_PREFERENCE": [
+      "daily",
+      "weekly",
+      "monthly",
+      "yearly"
+    ],
+    "MIN_LABELLED_ROWS": {
+      "train": 50,
+      "validation": 5
+    },
+    "HORIZON_STEPS": 1,
+    "RISK_METHOD": "baseline_growth",
+    "BASELINE_WINDOW": 3,
+    "THRESHOLDS": [
+      0.35,
+      0.7
+    ],
+    "SPLIT": {
+      "train_end": "2023-12-31",
+      "val_start": "2024-01-01",
+      "val_end": "2025-12-31",
+      "test_start": "2026-01-01"
+    },
+    "CV_VAL_YEARS": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "USE_LOCATION_IDS": false,
+    "MIN_CELL_SAMPLES": 5,
+    "RF_GRID": {
+      "n_estimators": [
+        300
+      ],
+      "max_depth": [
+        4,
+        8,
+        null
+      ],
+      "min_samples_split": [
+        2,
+        6
+      ],
+      "min_samples_leaf": [
+        1,
+        3,
+        5
+      ],
+      "max_features": [
+        "sqrt",
+        0.5
+      ],
+      "class_weight": [
+        null,
+        "balanced_subsample"
+      ]
+    },
+    "XGB_GRID": {
+      "max_depth": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "learning_rate": [
+        0.03,
+        0.1
+      ],
+      "subsample": [
+        0.7,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.6,
+        1.0
+      ],
+      "min_child_weight": [
+        1,
+        3,
+        5
+      ],
+      "reg_alpha": [
+        0.0,
+        0.5
+      ],
+      "reg_lambda": [
+        1.0,
+        5.0
+      ],
+      "balanced_weights": [
+        false,
+        true
+      ]
+    },
+    "XGB_N_CONFIGS": 32,
+    "XGB_MAX_TREES": 600,
+    "XGB_EARLY_STOP": 50,
+    "PERM_REPEATS": 10
+  },
+  "test_available": false
+}
