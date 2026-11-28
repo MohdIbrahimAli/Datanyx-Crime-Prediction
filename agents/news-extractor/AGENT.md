@@ -26,6 +26,8 @@ git pull
 ```
 - This writes `data/processed/extraction_input/batch_NNN.jsonl` for articles that have no accepted record yet, and prints the paths. If it prints nothing, there is no work, so stop.
 - **Only one machine at a time builds batches.** If it created new files, commit and push them immediately (step 4 shows how) before extracting, so other workers see the same batch numbers.
+- **Run `batches` only when no batch is pending.** It re-batches every article not yet in `incidents.jsonl`, so running it twice before a merge creates duplicate batches. If that happens, delete the newer unclaimed input files that have no output.
+- **Batches include `full_text`** from `data/raw/full_text.jsonl` when its `status` is `ok`. Articles extracted before full text existed are re-extracted under task C-2b, not by this loop.
 
 A batch is **pending** when `data/processed/extraction_input/batch_NNN.jsonl` exists and has no matching `data/processed/extracted/batches/batch_NNN.jsonl` and no claim file.
 

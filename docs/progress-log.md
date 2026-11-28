@@ -47,3 +47,17 @@ Newest entries at the bottom. Each entry: what was done, why, and what's next.
   - The Vite DevTools overlay ("Unauthorized" toast) is now opt-in via `VITE_DEVTOOLS=1`.
 - `scripts/check.ps1`: pytest, lint, build and attribution scan pass. Ruff was skipped (not installed). The first build attempt collided with a concurrent Vite build from another process; the rerun passed.
 - Next for A: A-4 (re-seed when H-3 corrected outputs and C-3 extracted incidents land). The seed already switches automatically when `counts_toward_total` or `incidents.jsonl` appear.
+- Port note: during the build, builders ran throwaway mock APIs from their own scratchpad (`mock.mjs` on port 8000) to test the UI before the backend existed. Those mocks served fake data, such as "Mahbubnagar Commissionerate" and hex cells named "cell0". None of their data reached the repo. They are gone now: port 8000 serves the real API (`uvicorn backend.main:app`, started from `.claude/launch.json` "api"). If port 8000 ever returns names like those, it's a stale mock. Stop it and start the real API.
+
+## 2026-11-29: frontend design resource research
+- Added `docs/frontend-design-research.md`: component libraries, motion engines, visual assets, inspiration sites, prompt-based tools, design skills, stack-specific recommendations and reusable prompts.
+- Reviewed primary product/docs sources and current frontend configuration. The document contains 64 distinct external links; inaccessible catalogs are explicitly marked. No libraries or skills were installed and no frontend code was changed.
+- Verification: local-link check found 0 missing targets; 10 Markdown code fences are balanced; `git diff --check` passed. `scripts/check.ps1` completed with 33 tests passing, frontend lint/build and attribution scan passing; Ruff skipped because it is not installed. Checks reflect the shared checkout at execution time.
+- Next: select a visual direction and implement a Live Map/incident-detail prototype within workstream A. The recommended starting combination is existing React/Tailwind, selected shadcn/ui primitives, Motion and the existing map/chart libraries.
+
+## 2026-11-29: extraction handed to a portable agent (lead)
+- C-1/C-2 done by the extraction orchestrator session (a00fcdc, 3e5b46d). The lead re-ran `scripts/validate_extraction.py validate` on batches 001–003: 65 accepted, 0 rejected.
+- Result: 51 crime incidents in Telangana and 14 not-crime. The 14 are court scheduling, speeches, road accidents, statistics roundups, a food-safety raid, a suicide-bid rescue, an Andhra Pradesh crash and a 1994 Bihar case. That matches every false positive the audit listed.
+- Lead spot-check of 10 random crime records against their titles: category, locality and summary are plausible for all 10. Dhoolpet appears twice (the same raid), which is a dedupe case for E-1.
+- Limits: the extractor saw title + summary only, so 32/51 records have a locality and 6/51 have an incident date. Re-extraction after full text lands is task C-2b.
+- Extraction now runs from `agents/news-extractor/AGENT.md`, which any tool or device can follow. In Claude Code it is also the `news-extractor` subagent.

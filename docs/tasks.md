@@ -18,8 +18,9 @@ Statuses: `todo` · `doing` · `blocked` · `review` · `done`
 | B-2 | B | Resolve Google News redirect URLs + fetch full text (cached) | B-1 | lead | todo | ≥ 80% of articles have `full_text` | |
 | B-3 | B | Backfill Jan 2024 → now (Google News monthly windows + GDELT) | B-1 | lead | todo | Coverage table in `docs/progress-log.md`; target ≥ 1,000 articles (report the real count) | |
 | B-4 | B | Keep the scheduler running from demo prep onward | B-1 | lead | todo | New rows appear every 30 min | |
-| C-1 | C | `docs/extraction-schema.md` + `scripts/validate_extraction.py` (schema + verbatim evidence check) | — | news-extractor agent (any device) | todo | Validator rejects a crafted bad record in tests | |
-| C-2 | C | Haiku batch extraction on the current 65 articles | C-1 | news-extractor agent (any device) | todo | `incidents.jsonl` written; 0 validation failures | |
+| C-1 | C | `docs/extraction-schema.md` + `scripts/validate_extraction.py` (schema + verbatim evidence check) | — | extraction orchestrator | done | Validator rejects a crafted bad record in tests | `pytest tests/test_extraction.py`: 16 passed (a00fcdc) |
+| C-2 | C | Haiku batch extraction on the current 65 articles | C-1 | extraction orchestrator | done | `incidents.jsonl` written; 0 validation failures | Lead re-ran validate: 65 accepted, 0 rejected; 51 crime / 14 not-crime; spot-check 10/10 plausible (3e5b46d) |
+| C-2b | C | Re-extract the 65 articles once full text exists (title+summary only so far: 6/51 have a date, 32/51 a locality) | C-2, B-2 | news-extractor agent (any device) | todo | Re-extracted records replace old ones; validation report committed | |
 | C-3 | C | Extraction on the backfilled corpus | C-2, B-3 | news-extractor agent (any device) | todo | Validation report committed | |
 | C-4 | C | Gold set: a human verifies ~80 labels in `data/annotated/annotated_test_data.csv` | C-2 | **unclaimed (good for a teammate)** | todo | 80 rows with a `verified_by` column filled | |
 | C-5 | C | Rules extractor + TF-IDF/LR live classifier trained on LLM labels | C-3 | lead | todo | Macro-F1 on the gold set reported in `docs/evaluation.md` | |
@@ -38,4 +39,4 @@ Statuses: `todo` · `doing` · `blocked` · `review` · `done`
 | I-2 | I | Slides (6–8) | A-2 | **unclaimed (good for a teammate)** | todo | Reviewed by the lead | |
 | I-3 | I | README run steps; PR `feature/app-dashboard` → `main` | all | lead | todo | Fresh clone runs via `scripts/setup.ps1` | |
 | K-1 | K | Team OS: CLAUDE.md, docs, skills, scripts, templates | — | lead | doing | Fresh-clone portability check (PLAN verification 2b) | |
-| I-4 | I | Research frontend design resources, animation libraries and design skills in docs/frontend-design-research.md | — | research | doing | Source-linked comparison, stack fit, recommended combinations and practical prompts | |
+| I-4 | I | Research frontend design resources, animation libraries and design skills in docs/frontend-design-research.md | — | research | done | Source-linked comparison, stack fit, recommended combinations and practical prompts | Primary-source review; local links and Markdown fences checked; scripts/check.ps1 passed with Ruff skipped; see research commit |
