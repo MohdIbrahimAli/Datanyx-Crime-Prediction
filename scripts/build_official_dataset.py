@@ -14,6 +14,7 @@ Outputs (data/official/):
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -302,6 +303,102 @@ def build_summary(long: pd.DataFrame) -> pd.DataFrame:
     return base
 
 
+# --- Derived descriptive columns -------------------------------------------------------------
+# NCRB district tables have no separate victim age/gender or time-of-day fields. These columns are
+# derived ONLY from what the official crime head itself states (e.g. "rape_girls_below_18" ->
+# Female, Child); anything the head doesn't state is "Unspecified".
+CATEGORY_RULES = [  # (category, regex on crime_head), first match wins
+    ("Total / subtotal", r"^total_|_total$"),
+    ("Narcotics & excise", r"drug|narcotic|liquor|excise"),
+    ("Cyber crime", r"information_technology|women_centric_cyber"),
+    ("Sexual offences", r"rape|sexual|pocso|modesty|disrobe|disrbe|voyeur|stalk|sex_hrrsmt|prost|immoral_traffic|unnatural|"
+                        r"obscene|pornograph|indecent|assault_on_wom|other_assault_on_women|^itp|_itp|office_premises|work_premises|"
+                        r"public_transport|public_places_pathway|shelter_homes|^other_place$|in_public_transport|places_other_than|"
+                        r"places_related_to_work|disclosure"),
+    ("Domestic & dowry", r"dowry|cruelty_by|cruelty_husband|crlty|domestic_v|miscarr|foeticide|infanticide|child_marriage|"
+                         r"abandon|exposure"),
+    ("Violent & bodily harm", r"murder|homicide|hurt|hrt_(?!rsh)|acid|vlntrly|suicide|kidnap|kidnp|abduct|abduc|trafficking|"
+                              r"exp_traf|missing|^children$|^adults$|boys_18|restraint|wrngful|ransom|terrorist|endangering_life|"
+                              r"intimidation|importation|import_girls|procuration|proc_minor|sell|buy|hiring_employing"),
+    ("Property crime", r"robbery|dacoity|dcty|theft|burglary|snatching|stolen|stl_prop|trespass|house_breaking|extortion|"
+                       r"arson|mischief|misappropriation|breach_of_trust|breach_trust"),
+    ("Economic, fraud & organised", r"fraud|cheat|forg|counterf|cntrf|counterfiet|bank|atm|card|chit_fund|negotiable|benami|"
+                                    r"corruption|lotter|gambl|organi[sz]ed|macoca|impersonation|currency|resembling_currency"),
+    ("Public order & security", r"riot|unlawful_assembly|enmity|tranquil|affray|against_state|offences_state|sovereignty|sedition|"
+                                r"religion|election|national_integration|unlawful_activities|arms|explosive|official_secrets|"
+                                r"caste_conflict|communal|ethnic|_dispute|quarrel|rivalry|aandolan|harbo|disobedience|"
+                                r"disbnc|fake_news|false_fake|integratn|prjudc|national_honour|obstruction|agnst_state|"
+                                r"pub_trnqul|enmty"),
+    ("Negligence & traffic", r"neglig|negl|neg_|negnc|nglgnt|rsh_|accident|acdnt|hit_and_run|hit_run|rash|driv|"
+                             r"motor_vehicle|deaths_due"),
+    ("Crimes against SC/ST", r"atrocities|civil_rights|bonded"),
+]
+FEMALE_RE = (r"wom[ae]n|girl|female|dowry|cruelty_by|cruelty_husband|crlty|domestic_v|miscarr|modesty|voyeur|disrobe|"
+             r"disrbe|sex_hrrsmt|sexual_harassment|stalking|^rape|_rape|atmpt_rape|office_premises|work_premises|"
+             r"public_transport|public_places_pathway|^other_place$|places_other_than|places_related_to_work|deceitful")
+NOT_FEMALE_ONLY_RE = r"cyber_stalking_bullying|foeticide|infanticide"  # victims may be any gender
+CHILD_RE = r"girls|below_18|child|minor|pocso|juvenile|infanticide|foeticide|boys_18|^children$|missing_child|prohibition_child"
+MIXED_AGE_RE = r"women_child|women_and_girls|women_and_children|import"  # women AND children, or "girls" meaning <21
+PLACE_RULES = [
+    ("Workplace", r"office_premises|work_premises|work_office|places_related_to_work|at_office"),
+    ("Public transport", r"public_transport|pub_trnsprt"),
+    ("Shelter home", r"shelter_home"),
+    ("Public place / roadway", r"public_places|pub_way|public_way|vicinity_public|in_or_in_the_vicinity|rash_driving|hit_and_run|hit_run"),
+    ("Railway", r"rail"),
+    ("Online / cyber space", r"^CYBER$"),
+]
+
+
+def add_descriptive_columns(long: pd.DataFrame) -> pd.DataFrame:
+    heads = long[["dataset", "crime_head"]].drop_duplicates()
+    known = set(zip(heads["dataset"], heads["crime_head"]))
+
+    def describe(dataset: str, head: str) -> dict:
+        h = head.lower()
+        cat = "Cyber crime" if dataset == "CYBER" else next(
+            (c for c, rx in CATEGORY_RULES if re.search(rx, h)), "Other / regulatory")
+        if dataset == "CYBER" and h.startswith("total"):
+            cat = "Total / subtotal"
+        has = lambda rx: bool(re.search(rx, h))
+        # gender
+        if has(r"boys_18"):
+            gender = "Male"
+        elif has(NOT_FEMALE_ONLY_RE):
+            gender = "Unspecified"
+        elif dataset == "CRIME_AGAINST_WOMEN" or has(FEMALE_RE):
+            gender = "Female"
+        else:
+            gender = "Unspecified"
+        # age: explicit child markers; explicit adult markers; or a "women" head that has a "girls" twin
+        if has(MIXED_AGE_RE) and not has(r"below_18|minor"):
+            age = "Unspecified"
+        elif has(CHILD_RE):
+            age = "Child (<18)"
+        elif has(r"above_18|^adults$|abv_18") or (
+                "women" in h and (dataset, h.replace("women", "girls")) in known):
+            age = "Adult (18+)"
+        else:
+            age = "Unspecified"
+        place = next((p for p, rx in PLACE_RULES if has(rx) or (rx == "^CYBER$" and dataset == "CYBER")), "Unspecified")
+        return {"crime_category": cat, "victim_gender": gender, "victim_age_group": age, "place_of_occurrence": place}
+
+    desc = pd.DataFrame([{"dataset": d, "crime_head": c, **describe(d, c)} for d, c in known])
+    desc["is_violent"] = desc["crime_category"].isin(["Violent & bodily harm", "Sexual offences"]) | \
+        desc["crime_head"].str.contains("dowry_death|acid", regex=True)
+    out = long.merge(desc, on=["dataset", "crime_head"], how="left")
+    # time: NCRB reports calendar-year counts (no month/time-of-day at district level)
+    out["period_start"] = out["year"].astype(str) + "-01-01"
+    out["period_end"] = out["year"].astype(str) + "-12-31"
+    out["reporting_period"] = "Calendar year"
+    out["admin_period"] = pd.cut(out["year"], [0, 2013, 2015, 9999], labels=[
+        "Undivided Andhra Pradesh (Telangana region)", "Telangana, 10 districts",
+        "Telangana, 33 districts (2016 reorg)"]).astype(str)
+    front = ["year", "period_start", "period_end", "reporting_period", "admin_period", "state", "district_name",
+             "police_unit", "unit_type", "dataset", "legal_code_era", "crime_head", "crime_category", "is_violent",
+             "victim_gender", "victim_age_group", "place_of_occurrence", "cases"]
+    return out[front + [c for c in out.columns if c not in front]]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--download", action="store_true", help="re-download raw NCRB files first")
@@ -313,6 +410,7 @@ def main() -> None:
     current = load_telangana()
     long = (pd.concat([load_historical()[current.columns], current], ignore_index=True)
             .sort_values(["year", "police_unit", "dataset", "crime_head"]).reset_index(drop=True))
+    long = add_descriptive_columns(long)
     long.to_csv(OUT / "official_crime_stats.csv", index=False)
     summary = build_summary(long)
     summary.to_csv(OUT / "telangana_crime_summary.csv", index=False)
