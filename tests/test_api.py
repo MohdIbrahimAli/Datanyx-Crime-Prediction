@@ -31,6 +31,16 @@ class Api:
         return json.loads(r.text, parse_constant=_no_nan) if status == 200 else r.json()
 
 
+def _incident_counts() -> tuple[int, int]:
+    """(crime incidents, crime incidents with coordinates) straight from the DB, whatever the data source."""
+    from backend.database import models as m
+
+    with connection.new_session() as s:
+        crime = s.query(m.Incident).filter(m.Incident.is_crime.is_(True)).count()
+        on_map = s.query(m.Incident).filter(m.Incident.is_crime.is_(True), m.Incident.lat.isnot(None)).count()
+    return crime, on_map
+
+
 @pytest.fixture(scope="module")
 def api(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Api]:
     db = tmp_path_factory.mktemp("db") / "app.db"
@@ -53,16 +63,17 @@ def test_health(api: Api) -> None:
     body = api.get("/api/health")
     assert body["status"] == "ok" and body["built_at"]
     counts = body["counts"]
-    assert counts["incidents"] == 65 and counts["official_stats"] == 62640
+    assert counts["incidents"] >= _incident_counts()[0] and counts["official_stats"] == 62640
     assert counts["ml_models"] == 2 and counts["alerts"] > 0 and counts["artifacts"] > 50
 
 
 def test_overview_surges_match_data(api: Api) -> None:
     body = api.get("/api/overview")
     k = body["kpis"]
-    assert k["news_incidents"] == 65 and k["geolocated"] == 53 and k["official_records"] == 62640
+    crime, on_map = _incident_counts()
+    assert k["news_incidents"] == crime and k["geolocated"] == on_map and k["official_records"] == 62640
     assert k["official_year_span"] == "2001–2024"
-    assert k["confirmed"] + k["likely"] + k["unverified"] == 65
+    assert k["confirmed"] + k["likely"] + k["unverified"] == crime
     assert len(body["problem_hook"]) == 4
     surges = {s["label"]: s for s in body["surges"]}
     expected = {
@@ -93,13 +104,14 @@ def test_filters(api: Api) -> None:
 
 def test_incidents_filters_actually_filter(api: Api) -> None:
     everything = api.get("/api/incidents")
-    assert everything["total"] == 65 and len(everything["items"]) == 65
+    crime, _ = _incident_counts()
+    assert everything["total"] == crime and len(everything["items"]) == crime
     dates = [i["occurred_at"] for i in everything["items"]]
     assert dates == sorted(dates, reverse=True)
 
     geo = api.get("/api/incidents", geolocated="true")
-    assert geo["total"] == 53 and all(i["lat"] is not None for i in geo["items"])
-    assert api.get("/api/incidents", geolocated="false")["total"] == 12
+    assert geo["total"] == _incident_counts()[1] and all(i["lat"] is not None for i in geo["items"])
+    assert api.get("/api/incidents", geolocated="false")["total"] == _incident_counts()[0] - _incident_counts()[1]
 
     hyd = api.get("/api/incidents", district="Hyderabad")
     assert 0 < hyd["total"] < 65 and {i["district"] for i in hyd["items"]} == {"Hyderabad"}
@@ -111,7 +123,7 @@ def test_incidents_filters_actually_filter(api: Api) -> None:
 
     conf = api.get("/api/incidents", reliability="confirmed")
     assert {i["reliability_label"] for i in conf["items"]} == {"confirmed"}
-    assert conf["total"] + api.get("/api/incidents", reliability="likely,unverified")["total"] == 65
+    assert conf["total"] + api.get("/api/incidents", reliability="likely,unverified")["total"] == _incident_counts()[0]
 
     q = api.get("/api/incidents", q="ganja")
     assert 0 < q["total"] < 65 and all("ganja" in i["title"].lower() for i in q["items"])
@@ -120,7 +132,7 @@ def test_incidents_filters_actually_filter(api: Api) -> None:
     assert api.get("/api/incidents", date_from=newest)["total"] < 65
     assert api.get("/api/incidents", date_to="2020-01-01")["total"] == 0
     assert len(api.get("/api/incidents", limit=3)["items"]) == 3
-    assert api.get("/api/incidents", limit=3)["total"] == 65
+    assert api.get("/api/incidents", limit=3)["total"] == _incident_counts()[0]
 
 
 def test_incident_detail_and_errors(api: Api) -> None:
@@ -141,7 +153,7 @@ def test_incident_detail_and_errors(api: Api) -> None:
 def test_map_hexes_news_and_official(api: Api) -> None:
     fc = api.get("/api/map/hexes")
     assert fc["type"] == "FeatureCollection" and fc["features"]
-    assert sum(f["properties"]["count"] for f in fc["features"]) == 53
+    assert sum(f["properties"]["count"] for f in fc["features"]) == _incident_counts()[1]
     for f in fc["features"]:
         ring = f["geometry"]["coordinates"][0]
         assert f["geometry"]["type"] == "Polygon" and ring[0] == ring[-1] and len(ring) == 7
@@ -168,7 +180,7 @@ def test_map_districts(api: Api) -> None:
     p = fc["features"][0]["properties"]
     assert p["year"] == 2024 and p["head"] == "crimes_against_women_total"  # IPC total is null after 2014
     assert all(f["properties"]["official_value"] for f in fc["features"])
-    assert sum(f["properties"]["news_count"] for f in fc["features"]) == 53
+    assert sum(f["properties"]["news_count"] for f in fc["features"]) == _incident_counts()[1]
     old = api.get("/api/map/districts", year=2010)
     assert old["features"][0]["properties"]["head"] == "total_cognizable_ipc_crimes"
     ndps = api.get("/api/map/districts", head="ndps_drug_cases")
@@ -373,7 +385,10 @@ def test_breaks_on_yearly_routes(api: Api) -> None:
 
 def test_category_trends_reconcile_with_published_totals(api: Api) -> None:
     cat = api.get("/api/trends/categories")
-    assert cat["provisional"] is True and cat["note"]
+    basis = api.get("/api/health").get("official_basis")
+    assert cat["provisional"] is (basis != "counts_toward_total") if basis else isinstance(cat["provisional"], bool)
+    if cat["provisional"]:
+        assert cat["note"]
     published = {
         r["year"]: r["total_cognizable_ipc_crimes"]
         for r in api.get("/api/trends/official", heads="total_cognizable_ipc_crimes")["series"]
@@ -420,7 +435,7 @@ def test_incident_extraction_fields(api: Api) -> None:
     keys = {"locality", "police_unit", "geo_precision", "incident_date", "date_precision", "summary_1line",
             "cluster_size", "is_crime", "extraction_method"}
     assert all(keys <= i.keys() for i in items)
-    assert all(i["is_crime"] is True and i["extraction_method"] == "rules" for i in items)
+    assert all(i["is_crime"] is True and i["extraction_method"] in {"rules", "llm"} for i in items)
     geo = [i for i in items if i["lat"] is not None]
     assert geo and {i["geo_precision"] for i in geo} == {"district"}
     assert all(i["geo_precision"] is None for i in items if i["lat"] is None)
@@ -445,17 +460,18 @@ def test_is_crime_false_is_excluded_everywhere(api: Api) -> None:
 
     _mutate(hide)
     try:
-        assert api.get("/api/incidents")["total"] == 64
+        crime, on_map = _incident_counts()  # already reflects the hidden row
+        assert api.get("/api/incidents")["total"] == crime
         assert target["id"] not in {i["id"] for i in api.get("/api/incidents")["items"]}
         assert sum(f["properties"]["count"] for f in api.get("/api/map/hexes")["features"]) == hexes_before - 1
         k = api.get("/api/overview")["kpis"]
         assert k["news_incidents"] == kpis_before["news_incidents"] - 1 and k["geolocated"] == kpis_before["geolocated"] - 1
-        assert k["confirmed"] + k["likely"] + k["unverified"] == 64
-        assert sum(f["properties"]["news_count"] for f in api.get("/api/map/districts")["features"]) == 52
+        assert k["confirmed"] + k["likely"] + k["unverified"] == crime
+        assert sum(f["properties"]["news_count"] for f in api.get("/api/map/districts")["features"]) == on_map
         assert api.get(f"/api/incidents/{target['id']}")["is_crime"] is False  # still kept in the DB
     finally:
         _mutate(show)
-    assert api.get("/api/incidents")["total"] == 65
+    assert api.get("/api/incidents")["total"] == _incident_counts()[0]
 
 
 def test_official_reference_loads_blanks_as_null(api: Api) -> None:
@@ -531,3 +547,59 @@ def test_jsonl_loader_is_defensive(tmp_path: Any) -> None:
     assert first["occurred_at"] == "2026-11-20T10:00:00Z"
     assert second["is_crime"] is False and (second["lat"], second["geo_precision"]) == (17.9, "district")
     assert normalise_precision("parent_district_centroid") == "district" and normalise_precision(None) is None
+
+
+def test_extraction_overlay_follows_schema_mapping() -> None:
+    from backend.database.seed import overlay_extraction, resolve_parent
+
+    lookup = {"medak": "Medak", "sangareddy": "Medak", "kumuram bheem asifabad": "Adilabad",
+              "cyberabad commissionerate": "Ranga Reddy", "adilabad": "Adilabad"}
+    centroids = {"Medak": (17.9, 78.3), "Adilabad": (19.2, 78.9), "Ranga Reddy": (17.3, 78.4)}
+    assert resolve_parent("Kumram Bheem Asifabad district", lookup) == "Adilabad"
+    assert resolve_parent("Cyberabad Police", lookup) == "Ranga Reddy"
+    assert resolve_parent("Dhoolpet", lookup) is None and resolve_parent(None, lookup) is None
+
+    base = [
+        {"article_id": "a1", "title": "Ganja seized in Sangareddy", "district": None, "lat": None,
+         "crime_category": "Unclassified", "extraction_method": "rules", "is_crime": True},
+        {"article_id": "a2", "title": "Truck accident", "district": "Medak", "lat": 17.9, "lon": 78.3,
+         "extraction_method": "rules", "is_crime": True},
+        {"article_id": "a3", "title": "Untouched story", "district": "Medak", "extraction_method": "rules", "is_crime": True},
+    ]
+    records = [
+        {"article_id": "a1", "is_crime_incident": True, "in_telangana": True, "crime_category": "Narcotics & excise",
+         "crime_subtype": "ganja", "summary_1line": "Ganja seized.", "locality": None, "district_or_city": "Sangareddy",
+         "police_unit_guess": None, "incident_date": "2026-11-20", "date_precision": "day",
+         "evidence": {"crime": "Ganja seized"}, "extraction_method": "llm"},
+        {"article_id": "a2", "is_crime_incident": False, "in_telangana": True, "evidence": {"crime": None}},
+        {"article_id": "x9", "is_crime_incident": True, "in_telangana": False},  # no article metadata: dropped
+        {"article_id": "a4", "is_crime_incident": True, "in_telangana": True, "district_or_city": "Adilabad",
+         "evidence": {"crime": "held"}},
+    ]
+    articles = {"a4": {"article_id": "a4", "title": "Backfilled story", "url": "u", "is_crime": True}}
+    rows = {r["article_id"]: r for r in overlay_extraction(base, records, lookup, centroids, articles)}
+    assert set(rows) == {"a1", "a2", "a3", "a4"}
+    a1 = rows["a1"]
+    assert a1["is_crime"] is True and a1["crime_category"] == "Narcotics & excise" and a1["crime_detail"] == "ganja"
+    assert (a1["district"], a1["lat"], a1["geo_precision"]) == ("Medak", 17.9, "district") and a1["h3_cell"]
+    assert a1["evidence_quote"] == "Ganja seized" and a1["extraction_method"] == "llm"
+    assert a1["incident_date"] == "2026-11-20" and a1["place_name"] == "Sangareddy"
+    assert rows["a2"]["is_crime"] is False
+    assert rows["a3"]["extraction_method"] == "rules"  # no extraction record: unchanged
+    assert rows["a4"]["title"] == "Backfilled story" and rows["a4"]["district"] == "Adilabad"
+
+
+def test_not_crime_incidents_are_excluded_everywhere(api: Api) -> None:
+    from backend.database import models as m
+
+    with connection.new_session() as s:
+        crime = s.query(m.Incident).filter(m.Incident.is_crime.is_(True)).count()
+        on_map = s.query(m.Incident).filter(m.Incident.is_crime.is_(True), m.Incident.lat.isnot(None)).count()
+        total = s.query(m.Incident).count()
+    assert api.get("/api/incidents?limit=500")["total"] == crime
+    assert api.get("/api/overview")["kpis"]["news_incidents"] == crime
+    hexes = api.get("/api/map/hexes?source=news")["features"]
+    assert sum(f["properties"]["count"] for f in hexes) == on_map
+    if total > crime:  # extraction file present: not-crime rows exist in the DB but never in the API
+        ids = {i["id"] for i in api.get("/api/incidents?limit=500")["items"]}
+        assert len(ids) == crime

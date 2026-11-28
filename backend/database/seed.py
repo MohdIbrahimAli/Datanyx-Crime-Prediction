@@ -10,6 +10,7 @@ from typing import Any
 
 import h3
 import pandas as pd
+from rapidfuzz import fuzz
 from sqlalchemy import insert
 from sqlalchemy.orm import Session
 
@@ -220,6 +221,7 @@ def _csv_incidents() -> list[dict[str, Any]]:
         published = src["published_at"] if src is not None else r["timestamp_utc"]
         token = r["place_token"] if pd.notna(r["place_token"]) else None
         rows.append({
+            "article_id": _py(r["record_id"]),
             "title": r["title"],
             "summary": _py(src["summary"]) if src is not None else None,
             "url": _py(src["url"]) if src is not None else None,
@@ -243,19 +245,136 @@ def _csv_incidents() -> list[dict[str, Any]]:
     return rows
 
 
-def _jsonl_incidents(path: Path, lookup: dict[str, str], centroids: dict[str, tuple[float, float]]) -> list[dict[str, Any]]:
-    """Read extracted incidents defensively: known fields (and a few aliases) are kept, the rest is ignored."""
-    rows: list[dict[str, Any]] = []
+_PLACE_NOISE = re.compile(r"\b(district|city|commissionerate|police|urban|rural|mandal)\b", re.I)
+
+
+def resolve_parent(place: Any, lookup: dict[str, str]) -> str | None:
+    """Parent district for a free-text place ("Kumram Bheem Asifabad district", "Cyberabad Police"), else None."""
+    if not isinstance(place, str) or not place.strip():
+        return None
+    text = place.strip().lower()
+    if text in lookup:
+        return lookup[text]
+    core = " ".join(_PLACE_NOISE.sub(" ", text).split())
+    if not core:
+        return None
+    if core in lookup:
+        return lookup[core]
+    # Containment either way: "gadwal" in "jogulamba gadwal", "kumram bheem asifabad" vs "kumuram bheem asifabad".
+    hits = {parent for key, parent in lookup.items() if core in key or (len(key) > 4 and key in core)}
+    if len(hits) == 1:
+        return hits.pop()
+    close = {parent for key, parent in lookup.items() if fuzz.token_set_ratio(core, key) >= 90}
+    return close.pop() if len(close) == 1 else None
+
+
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    """Parse a JSONL file, skipping blank, malformed and non-object lines (counted on stdout)."""
+    out: list[dict[str, Any]] = []
+    skipped = 0
     for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line:
+        if not line.strip():
             continue
         try:
-            raw = json.loads(line)
+            obj = json.loads(line)
         except json.JSONDecodeError:
+            skipped += 1
             continue
-        if not isinstance(raw, dict):
+        if isinstance(obj, dict):
+            out.append(obj)
+        else:
+            skipped += 1
+    if skipped:
+        print(f"{path.name}: skipped {skipped} malformed line(s)")
+    return out
+
+
+def _raw_articles() -> dict[str, dict[str, Any]]:
+    """Article metadata by article_id from the cleaned news file, plus newer rows from data/raw/raw_news.csv."""
+    frames = [pd.read_csv(CLEAN / "raw_news_clean.csv")]
+    raw_path = ROOT / "data" / "raw" / "raw_news.csv"
+    if raw_path.is_file():
+        frames.append(pd.read_csv(raw_path))
+    articles: dict[str, dict[str, Any]] = {}
+    for frame in frames:
+        for r in frame.to_dict("records"):
+            aid = _py(r.get("article_id"))
+            if aid and aid not in articles:
+                articles[aid] = {
+                    "article_id": aid, "title": _py(r.get("title")), "summary": _py(r.get("summary")),
+                    "url": _py(r.get("url")), "publisher": _py(r.get("source_name")),
+                    "crime_keywords": _py(r.get("crime_keywords")), "occurred_at": _py(r.get("published_at")),
+                    "fetched_at": _py(r.get("fetched_at")),
+                    "region_scoped_feed": str(r.get("region_scoped_feed")).lower() == "true",
+                    "extraction_method": "rules", "is_crime": True,
+                }
+    return articles
+
+
+def _place_at(rec: dict[str, Any], parent: str, centroids: dict[str, tuple[float, float]]) -> None:
+    """Put a record at its parent district's centroid (district precision)."""
+    lat, lon = centroids[parent]
+    rec.update(district=parent, lat=lat, lon=lon, geo_precision="district", h3_cell=h3.latlng_to_cell(lat, lon, 5))
+
+
+def overlay_extraction(
+    base: list[dict[str, Any]], records: list[dict[str, Any]], lookup: dict[str, str],
+    centroids: dict[str, tuple[float, float]], articles: dict[str, dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Merge extraction records (docs/extraction-schema.md) onto article rows by article_id.
+
+    Articles without an extraction record keep their rule-based fields. Extraction records whose
+    article is not in `base` are built from `articles` (raw news metadata); records with no
+    article metadata at all are dropped and counted.
+    """
+    by_id = {r["article_id"]: dict(r) for r in base if r.get("article_id")}
+    order = [r["article_id"] for r in base if r.get("article_id")]
+    no_id = [dict(r) for r in base if not r.get("article_id")]
+    dropped = 0
+    for ext in records:
+        aid = ext.get("article_id")
+        if not aid:
+            dropped += 1
             continue
+        row = by_id.get(aid)
+        if row is None:
+            meta = (articles or {}).get(aid)
+            if meta is None or not meta.get("title"):
+                dropped += 1
+                continue
+            row = dict(meta)
+            by_id[aid] = row
+            order.append(aid)
+        evidence = ext.get("evidence") if isinstance(ext.get("evidence"), dict) else {}
+        row["is_crime"] = bool(ext.get("is_crime_incident")) and bool(ext.get("in_telangana"))
+        row["crime_category"] = ext.get("crime_category") or row.get("crime_category") or "Unclassified"
+        row["crime_detail"] = ext.get("crime_subtype") or row.get("crime_detail")
+        row["summary_1line"] = ext.get("summary_1line")
+        row["locality"] = ext.get("locality")
+        row["incident_date"] = ext.get("incident_date")
+        row["date_precision"] = ext.get("date_precision")
+        row["evidence_quote"] = evidence.get("crime")
+        row["extraction_method"] = ext.get("extraction_method") or "llm"
+        row["police_unit"] = ext.get("police_unit_guess")
+        place = ext.get("locality") or ext.get("district_or_city")
+        row["place_name"] = place or row.get("place_name")
+        parent = next(
+            (p for p in (resolve_parent(v, lookup) for v in
+                         (ext.get("locality"), ext.get("district_or_city"), ext.get("police_unit_guess"))) if p),
+            None,
+        )
+        if parent and parent in centroids:
+            _place_at(row, parent, centroids)
+        # Otherwise keep the base row's keyword-based location (or none) until the geocoder (workstream D) lands.
+    if dropped:
+        print(f"extraction overlay: dropped {dropped} record(s) with no article metadata")
+    return [by_id[a] for a in order] + no_id
+
+
+def _jsonl_incidents(path: Path, lookup: dict[str, str], centroids: dict[str, tuple[float, float]]) -> list[dict[str, Any]]:
+    """Legacy full-record JSONL (each line carries its own title): known fields and aliases kept, the rest ignored."""
+    rows: list[dict[str, Any]] = []
+    for raw in _read_jsonl(path):
         rec = {k: raw[k] for k in INCIDENT_FIELDS if k in raw}
         for alias, canon in FIELD_ALIASES.items():
             if alias in raw and canon not in rec:
@@ -285,14 +404,20 @@ def _jsonl_incidents(path: Path, lookup: dict[str, str], centroids: dict[str, tu
 
 def build_incident_frame(summary: pd.DataFrame) -> pd.DataFrame:
     """News incidents from extracted/incidents.jsonl when present, else from crime_h3_indexed.csv."""
+    rows = _csv_incidents()
     if JSONL_PATH.is_file():
         centroids = {
             r.parent_district: (float(r.lat), float(r.lon))
             for r in summary.dropna(subset=["parent_district", "lat"]).drop_duplicates("parent_district").itertuples()
         }
-        rows = _jsonl_incidents(JSONL_PATH, _parent_lookup(summary), centroids)
-    else:
-        rows = _csv_incidents()
+        lookup = _parent_lookup(summary)
+        records = _read_jsonl(JSONL_PATH)
+        if records and all(r.get("title") and not r.get("article_id") for r in records):
+            rows = _jsonl_incidents(JSONL_PATH, lookup, centroids)  # legacy self-contained records
+        else:
+            rows = overlay_extraction(rows, records, lookup, centroids, _raw_articles())
+        n_crime = sum(1 for r in rows if r.get("is_crime") is not False)
+        print(f"incidents: {len(rows)} articles, {n_crime} crime, {len(rows) - n_crime} not-crime (from {JSONL_PATH.name})")
     df = pd.DataFrame(rows)
     for col in INCIDENT_FIELDS:
         if col not in df.columns:
