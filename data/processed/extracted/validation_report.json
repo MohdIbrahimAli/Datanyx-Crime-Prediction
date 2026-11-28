@@ -1,38 +1,17 @@
 {
-  "generated_at": "2026-11-28T21:34:58+00:00",
+  "generated_at": "2026-11-28T21:35:36+00:00",
   "input_articles": 65,
-  "accepted_total": 40,
+  "accepted_total": 65,
   "failed_total": 0,
-  "not_extracted": [
-    "0437eef8325daa2e",
-    "08682264d4d8d9fc",
-    "14856dc5434c7783",
-    "2d6a3cc913756f8e",
-    "4b16bac8438ecb0b",
-    "66da27244e56ab1e",
-    "68d0a4ca4b6df51e",
-    "696679b2108711b2",
-    "6acec76abcb9d609",
-    "7412965190709250",
-    "7995f934ef07ebcd",
-    "8363ed06fb198f6e",
-    "93e2515fc5fff5ff",
-    "9c4d46e92b2acb76",
-    "9ce2885e7bc16fbb",
-    "a1133d19efbe9612",
-    "af534a1ef8dae6de",
-    "b0b08be34e4ed8af",
-    "b46f4e8e41448741",
-    "c3d85196538b4e3b",
-    "c82e559c3cd5d099",
-    "d4821812e4b3a7ac",
-    "df971e6232ee842f",
-    "e7c9bbbf910df43f",
-    "e91a0538fd5b1dd3"
-  ],
+  "not_extracted": [],
   "files": [
     {
       "file": "batch_001.jsonl",
+      "accepted": 25,
+      "rejected": []
+    },
+    {
+      "file": "batch_002.jsonl",
       "accepted": 25,
       "rejected": []
     },
