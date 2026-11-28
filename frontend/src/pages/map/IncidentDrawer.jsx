@@ -89,6 +89,11 @@ function Body({ incident, onSelect }) {
         <SectionTitle>Reliability</SectionTitle>
         <div className="flex flex-wrap items-center gap-3">
           <ReliabilityBadge label={incident.reliability_label} score={score} />
+          {incident.cluster_size > 1 && (
+            <span className="rounded-full bg-accent-50 px-2 py-0.5 text-xs font-medium text-accent-700">
+              Reported by {incident.cluster_size} outlets
+            </span>
+          )}
           {typeof score === 'number' && (
             <div className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
               <div className={`h-full rounded-full ${barColor}`} style={{ width: `${Math.min(100, Math.max(0, score))}%` }} />

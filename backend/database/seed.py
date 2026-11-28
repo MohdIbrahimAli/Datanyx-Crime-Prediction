@@ -360,6 +360,11 @@ def overlay_extraction(
         row["evidence_quote"] = evidence.get("crime")
         row["extraction_method"] = ext.get("extraction_method") or "llm"
         row["police_unit"] = ext.get("police_unit_guess")
+        # Signals the v1 scorer and dedup read (ADR 0008); not stored as DB columns.
+        row["official_action"] = ext.get("official_action")
+        row["rumour_markers"] = ext.get("rumour_markers")
+        row["in_telangana"] = ext.get("in_telangana")
+        row["district_or_city"] = ext.get("district_or_city")
         place = ext.get("locality") or ext.get("district_or_city")
         row["place_name"] = place or row.get("place_name")
         candidates = [p for p in (ext.get("locality"), ext.get("district_or_city"), ext.get("police_unit_guess")) if p]
