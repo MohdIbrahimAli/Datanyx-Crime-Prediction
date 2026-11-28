@@ -1,4 +1,4 @@
-fastapi
+fastapi[standard]
 uvicorn
 pandas
 numpy
@@ -17,3 +17,8 @@ sqlalchemy
 apscheduler
 python-dotenv
 pytest
+matplotlib
+seaborn
+ipykernel
+nbformat
+nbclient

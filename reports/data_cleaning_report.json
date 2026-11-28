@@ -1,0 +1,652 @@
+{
+  "generated_at": "2026-11-28T14:46:22.684546+00:00",
+  "inputs": [
+    {
+      "file": "annotated/annotated_test_data.csv",
+      "role": "placeholder",
+      "status": "empty",
+      "size_kb": 0.0,
+      "rows": NaN,
+      "cols": NaN
+    },
+    {
+      "file": "official/official_crime_stats.csv",
+      "role": "primary",
+      "status": "ok",
+      "size_kb": 32032.3,
+      "rows": 62640.0,
+      "cols": 21.0
+    },
+    {
+      "file": "official/raw_github/01_District_wise_crimes_committed_IPC_2001_2012.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 995.2,
+      "rows": 9017.0,
+      "cols": 33.0
+    },
+    {
+      "file": "official/raw_github/01_District_wise_crimes_committed_IPC_2013.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 92.9,
+      "rows": 823.0,
+      "cols": 33.0
+    },
+    {
+      "file": "official/raw_github/01_District_wise_crimes_committed_IPC_2014.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 201.0,
+      "rows": 838.0,
+      "cols": 91.0
+    },
+    {
+      "file": "official/raw_ncrb/districtwise-crime-against-women-2017-onwards.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 770.5,
+      "rows": 5322.0,
+      "cols": 49.0
+    },
+    {
+      "file": "official/raw_ncrb/districtwise-crime-against-women-2024-onwards.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 151.1,
+      "rows": 964.0,
+      "cols": 56.0
+    },
+    {
+      "file": "official/raw_ncrb/districtwise-cyber-crimes-2017-onwards.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 681.7,
+      "rows": 5322.0,
+      "cols": 48.0
+    },
+    {
+      "file": "official/raw_ncrb/districtwise-cyber-crimes-2024-onwards.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 145.4,
+      "rows": 964.0,
+      "cols": 56.0
+    },
+    {
+      "file": "official/raw_ncrb/districtwise-ipc-crimes-2017-onwards.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 1623.3,
+      "rows": 5322.0,
+      "cols": 124.0
+    },
+    {
+      "file": "official/raw_ncrb/districtwise-ipc-crimes-2024-onwards.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 325.7,
+      "rows": 964.0,
+      "cols": 137.0
+    },
+    {
+      "file": "official/raw_ncrb/districtwise-sll-crimes-2017-onwards.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 1044.5,
+      "rows": 5321.0,
+      "cols": 79.0
+    },
+    {
+      "file": "official/raw_ncrb/districtwise-sll-crimes-2024-onwards.csv",
+      "role": "source table",
+      "status": "ok",
+      "size_kb": 201.7,
+      "rows": 964.0,
+      "cols": 81.0
+    },
+    {
+      "file": "official/telangana_crime_summary.csv",
+      "role": "primary",
+      "status": "ok",
+      "size_kb": 137.2,
+      "rows": 398.0,
+      "cols": 36.0
+    },
+    {
+      "file": "processed/crime_incidents.csv",
+      "role": "placeholder",
+      "status": "empty",
+      "size_kb": 0.0,
+      "rows": NaN,
+      "cols": NaN
+    },
+    {
+      "file": "processed/incident_sources.csv",
+      "role": "placeholder",
+      "status": "empty",
+      "size_kb": 0.0,
+      "rows": NaN,
+      "cols": NaN
+    },
+    {
+      "file": "raw/raw_news.csv",
+      "role": "primary",
+      "status": "ok",
+      "size_kb": 38.4,
+      "rows": 65.0,
+      "cols": 13.0
+    }
+  ],
+  "quality_before": {
+    "official_crime_stats": {
+      "rows": 62640,
+      "columns": 21,
+      "missing_cells": 0,
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "duplicate_keys": 0,
+      "memory_mb": 82.84
+    },
+    "crime_summary": {
+      "rows": 398,
+      "columns": 36,
+      "missing_cells": 3302,
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "duplicate_keys": 0,
+      "memory_mb": 0.31
+    },
+    "news": {
+      "rows": 65,
+      "columns": 13,
+      "missing_cells": 17,
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "duplicate_keys": 0,
+      "memory_mb": 0.08
+    }
+  },
+  "quality_after": {
+    "official_crime_stats": {
+      "rows": 62640,
+      "columns": 17,
+      "missing_cells": 0,
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "duplicate_keys": 0,
+      "memory_mb": 2.32
+    },
+    "crime_summary": {
+      "rows": 398,
+      "columns": 34,
+      "missing_cells": 3260,
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "duplicate_keys": 0,
+      "memory_mb": 0.1
+    },
+    "news": {
+      "rows": 65,
+      "columns": 12,
+      "missing_cells": 13,
+      "blank_cells": 0,
+      "duplicate_rows": 0,
+      "duplicate_keys": 0,
+      "memory_mb": 0.06
+    }
+  },
+  "cleaning_log": {
+    "official_crime_stats": {
+      "null_standardisation": {},
+      "encoding_repair": {},
+      "label_standardisation": {
+        "crime_head (snake_case)": 176
+      },
+      "imputation": {},
+      "kept_missing": {},
+      "dropped_columns": {
+        "reporting_period": {
+          "reason": "constant: every row is 'Calendar year'",
+          "values": [
+            "Calendar year"
+          ]
+        },
+        "state": {
+          "reason": "constant: every row is 'Telangana'",
+          "values": [
+            "Telangana"
+          ]
+        },
+        "source_name": {
+          "reason": "provenance metadata (values kept in this report); redundant: fully determined by `year` (2 values)",
+          "values": [
+            "NCRB Crime in India (district-wise), MHA Govt. of India",
+            "NCRB Crime in India via data.gov.in (OGD), GitHub mirror Hafiz408/Crimes-in-India"
+          ]
+        },
+        "source_url": {
+          "reason": "provenance metadata (values kept in this report); redundant: fully determined by `source_file` (11 values)",
+          "values": [
+            "https://ckandev.indiadataportal.com/dataset/e311a510-ce48-4f4c-baf6-0ec5f9278285/resource/0668fe7d-9321-4497-9338-83b148e32439/download/districtwise-cyber-crimes-2024-onwards.csv",
+            "https://ckandev.indiadataportal.com/dataset/e311a510-ce48-4f4c-baf6-0ec5f9278285/resource/2353f85d-372a-4bb2-8617-32775891f39b/download/districtwise-cyber-crimes-2017-onwards.csv",
+            "https://ckandev.indiadataportal.com/dataset/e311a510-ce48-4f4c-baf6-0ec5f9278285/resource/387dedad-5978-4f97-a6c5-60ca45f9405a/download/districtwise-ipc-crimes-2017-onwards.csv",
+            "https://ckandev.indiadataportal.com/dataset/e311a510-ce48-4f4c-baf6-0ec5f9278285/resource/3d051a90-96d1-4421-99b6-f3cae816a8d0/download/districtwise-sll-crimes-2017-onwards.csv",
+            "https://ckandev.indiadataportal.com/dataset/e311a510-ce48-4f4c-baf6-0ec5f9278285/resource/92198173-c47f-4ab9-9167-036391575137/download/districtwise-ipc-crimes-2024-onwards.csv"
+          ]
+        }
+      },
+      "dtype_changes": {
+        "year": "int64 -> Int16",
+        "period_start": "str -> datetime64[us]",
+        "period_end": "str -> datetime64[us]",
+        "cases": "int64 -> Int32",
+        "admin_period": "str -> category",
+        "district_name": "str -> category",
+        "police_unit": "str -> category",
+        "unit_type": "str -> category",
+        "dataset": "str -> category",
+        "legal_code_era": "str -> category",
+        "crime_category": "str -> category",
+        "victim_gender": "str -> category",
+        "victim_age_group": "str -> category",
+        "place_of_occurrence": "str -> category",
+        "source_file": "str -> category",
+        "crime_head": "str -> category"
+      },
+      "duplicates_removed": {
+        "exact_rows": 0,
+        "duplicate_key ['year', 'police_unit', 'dataset', 'crime_head', 'victim_gender', 'victim_age_group', 'place_of_occurrence']": 0
+      }
+    },
+    "crime_summary": {
+      "null_standardisation": {},
+      "encoding_repair": {},
+      "label_standardisation": {
+        "parent_district_pre2016 (UPPER -> Title, Rangareddy -> Ranga Reddy)": 377,
+        "state total row labels": 21
+      },
+      "imputation": {
+        "parent_district_pre2016": {
+          "n": 21,
+          "method": "constant 'Not applicable'",
+          "reason": "not applicable (statewide aggregate row)"
+        },
+        "geo_source": {
+          "n": 21,
+          "method": "constant 'Not applicable'",
+          "reason": "not applicable (statewide aggregate row)"
+        }
+      },
+      "kept_missing": {
+        "kidnapping_for_ransom": {
+          "n": 171,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "stalking": {
+          "n": 171,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "fake_news_rumours": {
+          "n": 185,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "organised_crime_bns": {
+          "n": 367,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "ndps_drug_cases": {
+          "n": 185,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "liquor_excise_prohibition": {
+          "n": 185,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "arms_act": {
+          "n": 185,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "pocso": {
+          "n": 185,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "gambling": {
+          "n": 185,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "cyber_crimes_total": {
+          "n": 185,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "crimes_against_women_total": {
+          "n": 185,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "total_cognizable_ipc_crimes": {
+          "n": 213,
+          "reason": "structural (not published in that reporting era)"
+        },
+        "murder_yoy_pct": {
+          "n": 44,
+          "reason": "undefined (no previous year, or previous value was 0)"
+        },
+        "rape_yoy_pct": {
+          "n": 60,
+          "reason": "undefined (no previous year, or previous value was 0)"
+        },
+        "ndps_drug_cases_yoy_pct": {
+          "n": 225,
+          "reason": "undefined (no previous year, or previous value was 0)"
+        },
+        "cyber_crimes_total_yoy_pct": {
+          "n": 227,
+          "reason": "undefined (no previous year, or previous value was 0)"
+        },
+        "crimes_against_women_total_yoy_pct": {
+          "n": 216,
+          "reason": "undefined (no previous year, or previous value was 0)"
+        },
+        "prev_year_compared": {
+          "n": 44,
+          "reason": "undefined (no previous year, or previous value was 0)"
+        },
+        "parent_district_lat": {
+          "n": 21,
+          "reason": "not applicable (statewide aggregate row)"
+        },
+        "parent_district_lon": {
+          "n": 21,
+          "reason": "not applicable (statewide aggregate row)"
+        }
+      },
+      "dropped_columns": {
+        "source_name": {
+          "reason": "provenance metadata (values kept in this report); redundant: fully determined by `year` (2 values)",
+          "values": [
+            "NCRB Crime in India (district-wise), MHA Govt. of India",
+            "NCRB Crime in India via data.gov.in (OGD), GitHub mirror Hafiz408/Crimes-in-India"
+          ]
+        },
+        "geo_source": {
+          "reason": "provenance metadata (values kept in this report); redundant: fully determined by `district_name` (2 values)",
+          "values": [
+            "Govt. of Telangana TRAC-GIS (tracgis.telangana.gov.in) via GitHub gggodhwani/telangana_boundaries",
+            "Not applicable"
+          ]
+        }
+      },
+      "dtype_changes": {
+        "year": "int64 -> Int16",
+        "prev_year_compared": "float64 -> Int16",
+        "murder": "int64 -> Int64",
+        "attempt_to_murder": "int64 -> Int64",
+        "rape": "int64 -> Int64",
+        "robbery": "int64 -> Int64",
+        "dacoity": "int64 -> Int64",
+        "burglary": "int64 -> Int64",
+        "kidnapping_for_ransom": "float64 -> Int64",
+        "dowry_deaths": "int64 -> Int64",
+        "cruelty_by_husband_relatives": "int64 -> Int64",
+        "stalking": "float64 -> Int64",
+        "fake_news_rumours": "float64 -> Int64",
+        "organised_crime_bns": "float64 -> Int64",
+        "ndps_drug_cases": "float64 -> Int64",
+        "liquor_excise_prohibition": "float64 -> Int64",
+        "arms_act": "float64 -> Int64",
+        "pocso": "float64 -> Int64",
+        "gambling": "float64 -> Int64",
+        "cyber_crimes_total": "float64 -> Int64",
+        "crimes_against_women_total": "float64 -> Int64",
+        "total_cognizable_ipc_crimes": "float64 -> Int64",
+        "district_name": "str -> category",
+        "police_unit": "str -> category",
+        "unit_type": "str -> category",
+        "admin_period": "str -> category",
+        "parent_district_pre2016": "str -> category"
+      },
+      "duplicates_removed": {
+        "exact_rows": 0,
+        "duplicate_key ['year', 'police_unit']": 0
+      }
+    },
+    "news": {
+      "null_standardisation": {},
+      "encoding_repair": {},
+      "label_standardisation": {
+        "source_name (publisher aliases merged)": {
+          "rows_changed": 34,
+          "distinct_before": 20,
+          "distinct_after": 15
+        }
+      },
+      "imputation": {
+        "locations": {
+          "n": 4,
+          "method": "constant 'Unknown'",
+          "reason": "no Telangana place name matched in title/summary"
+        }
+      },
+      "kept_missing": {
+        "summary": {
+          "n": 13,
+          "reason": "free text / protected column, left empty"
+        }
+      },
+      "dropped_columns": {
+        "language": {
+          "reason": "constant: every row is 'English'",
+          "values": [
+            "English"
+          ]
+        }
+      },
+      "dtype_changes": {
+        "published_at": "str -> datetime64[us, UTC]",
+        "fetched_at": "str -> datetime64[us, UTC]",
+        "source_type": "str -> category",
+        "source_name": "str -> category"
+      },
+      "duplicates_removed": {
+        "exact_rows": 0,
+        "duplicate_key ['source_name', 'url']": 0,
+        "cross_source_same_story (kept)": 0
+      }
+    }
+  },
+  "validation": [
+    {
+      "dataset": "official_crime_stats",
+      "check": "no duplicate rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "official_crime_stats",
+      "check": "natural key unique",
+      "passed": true,
+      "detail": "['year', 'police_unit', 'dataset', 'crime_head', 'victim_gender', 'victim_age_group', 'place_of_occurrence']"
+    },
+    {
+      "dataset": "official_crime_stats",
+      "check": "every remaining NaN is documented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "official_crime_stats",
+      "check": "no blank / whitespace-only strings",
+      "passed": true,
+      "detail": "0 found"
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "no duplicate rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "natural key unique",
+      "passed": true,
+      "detail": "['year', 'police_unit']"
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "every remaining NaN is documented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "no blank / whitespace-only strings",
+      "passed": true,
+      "detail": "0 found"
+    },
+    {
+      "dataset": "news",
+      "check": "no duplicate rows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "news",
+      "check": "natural key unique",
+      "passed": true,
+      "detail": "['article_id']"
+    },
+    {
+      "dataset": "news",
+      "check": "every remaining NaN is documented",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "news",
+      "check": "no blank / whitespace-only strings",
+      "passed": true,
+      "detail": "0 found"
+    },
+    {
+      "dataset": "official_crime_stats",
+      "check": "cases are non-negative integers",
+      "passed": true,
+      "detail": "Int32"
+    },
+    {
+      "dataset": "official_crime_stats",
+      "check": "period_start <= period_end",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "official_crime_stats",
+      "check": "year == year(period_start)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "official_crime_stats",
+      "check": "years within 2001-2024",
+      "passed": true,
+      "detail": "years: [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2017, 2018, 2019, 2020, 2021, 2022, 2024]"
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "latitude inside Telangana",
+      "passed": true,
+      "detail": "16.495 to 19.254"
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "longitude inside Telangana",
+      "passed": true,
+      "detail": "78.141 to 80.555"
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "lat/lon missing together",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "no infinite YoY values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "crime_summary",
+      "check": "count columns non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "news",
+      "check": "published_at not in the future",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "news",
+      "check": "published_at <= fetched_at",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "news",
+      "check": "no encoding damage left",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "news",
+      "check": "URLs are http(s)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "dataset": "geojson",
+      "check": "boundary coordinates are lon/lat inside Telangana",
+      "passed": true,
+      "detail": "lon 77.24-81.32, lat 15.84-19.92"
+    }
+  ],
+  "outliers_flagged": 1211,
+  "outputs": {
+    "official_crime_stats": "data/processed/cleaned/official_crime_stats_clean.csv",
+    "crime_summary": "data/processed/cleaned/telangana_crime_summary_clean.csv",
+    "news": "data/processed/cleaned/raw_news_clean.csv"
+  },
+  "figures": [
+    "reports/figures/01_missing_values_per_column.png",
+    "reports/figures/02_missing_heatmap_crime_summary.png",
+    "reports/figures/03_reporting_coverage_by_year.png",
+    "reports/figures/04_outlier_boxplots.png",
+    "reports/figures/05_yoy_outliers.png",
+    "reports/figures/06_trend_by_dataset.png",
+    "reports/figures/07_key_crime_trends.png",
+    "reports/figures/08_crime_type_imbalance.png",
+    "reports/figures/09_top_crime_heads.png",
+    "reports/figures/10_unit_year_heatmap.png",
+    "reports/figures/11_cases_by_unit_2022.png",
+    "reports/figures/12_crime_map.png",
+    "reports/figures/13_victim_place_attributes.png",
+    "reports/figures/14_numeric_distributions.png",
+    "reports/figures/15_news_overview.png",
+    "reports/figures/16_correlation_heatmap.png",
+    "reports/figures/17_cramers_v.png",
+    "reports/figures/18_crime_mix_by_unit_type.png",
+    "reports/figures/19_temporal_persistence.png"
+  ],
+  "observations": [
+    "Official data covers **21 years** (2001\u20132024, no 2015/2016/2023), **36 police units** and **579 crime heads**.",
+    "Crime volume is very imbalanced: **31 of 576 heads** account for 80 % of recorded cases.",
+    "The three Hyderabad metro commissionerates recorded **46 %** of all 2022 cases. Spatial concentration is strong.",
+    "Cyber crime rose from **1,209 (2017)** to **27,230 (2024)** statewide, the fastest-growing category.",
+    "Violent and bodily-harm heads make up **28.7 %** of recorded cases.",
+    "Year-to-year rank persistence of unit crime volume averages **\u03c1 = 0.89**. Past levels are a strong baseline signal for spatio-temporal prediction.",
+    "Missing values in the summary table are **structural** (era-dependent reporting). None were imputed, so no crime counts were invented.",
+    "News: **65 articles** over 26 days, 15 publishers after alias merging. 4 articles have no Telangana place and need review in the NLP stage."
+  ]
+}
