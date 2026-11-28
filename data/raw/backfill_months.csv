@@ -9,3 +9,14 @@ month,source,requests,failed_requests,splits,fetched,kept,new
 2024-08,google_news,20,0,3,477,159,82
 2024-09,google_news,28,0,7,793,255,86
 2024-10,google_news,24,0,5,681,216,89
+2024-11,google_news,18,0,2,339,131,66
+2024-12,google_news,22,0,4,482,175,71
+2025-01,google_news,26,0,6,675,260,77
+2025-02,google_news,20,0,3,725,265,87
+2025-03,google_news,22,0,4,795,255,118
+2025-04,google_news,20,0,3,591,204,76
+2025-05,google_news,22,0,4,628,238,85
+2025-06,google_news,20,0,3,453,187,93
+2025-07,google_news,20,0,3,479,195,104
+2025-08,google_news,28,0,7,699,346,128
+2025-09,google_news,28,0,7,800,340,141

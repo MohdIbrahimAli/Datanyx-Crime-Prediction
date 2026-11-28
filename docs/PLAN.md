@@ -1,5 +1,7 @@
 # Master plan: Datanyx 1702 (living document)
 
+> **Status 2026-11-29: see `docs/HANDOVER.md` for what is done and what is next.** The "Verified state" below is the starting audit, not the current state.
+>
 > Source of truth for scope and order of work. Tasks and owners live in `docs/tasks.md`; history in `docs/progress-log.md`. Update this file via PR when scope changes. "Lead" = the coordinating person/session; "app owner" = whoever owns workstream A in `docs/ownership.md`.
 
 ## Context

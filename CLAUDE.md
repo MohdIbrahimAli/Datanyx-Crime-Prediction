@@ -3,11 +3,12 @@
 Hackathon problem 1702 (MJCET / IEEE SMC, UrbanTech): a website that turns **news** into a **live safety map**. It collects crime reports, extracts what/where/when, classifies them, removes duplicate stories, scores reliability (confirmed vs rumour), maps incidents, compares with official NCRB figures over time, and offers filters, watch zones and alerts. Users: police leadership, municipal bodies, residents. The judges want it "trustworthy, up-to-date" and free of unverified claims.
 
 ## Read first, in this order
-1. `docs/PLAN.md`: master plan, verified state, workstreams A–K
-2. `docs/tasks.md`: task board (claim a task before you start)
-3. `docs/ownership.md`: which paths each workstream owns
-4. `docs/data-rules.md`: **mandatory before touching official numbers**
-5. `docs/architecture.md`, `docs/conventions.md`, `docs/workflow.md`, `docs/api-contract.md`, `docs/adr/`
+1. `docs/HANDOVER.md`: **current state and what to do next** (start here)
+2. `docs/PLAN.md`: master plan, verified state, workstreams A–K
+3. `docs/tasks.md`: task board (claim a task before you start)
+4. `docs/ownership.md`: which paths each workstream owns
+5. `docs/data-rules.md`: **mandatory before touching official numbers**
+6. `docs/architecture.md`, `docs/conventions.md`, `docs/workflow.md`, `docs/api-contract.md`, `docs/adr/`
 
 ## Hard rules
 - **No AI attribution anywhere:** no `Co-Authored-By` lines, no "Generated with…", nothing mentioning an assistant in commits, PRs, code, comments or docs. Commits use the human's own git identity.
