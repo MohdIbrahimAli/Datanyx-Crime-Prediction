@@ -1,0 +1,5 @@
+table,lag1_recomputed,future_perturbation_safe,perturbation_reached_later_rows,no_target_copies,first_bucket_lags_empty,perturbed
+daily,True,True,True,True,True,8560a247fffffff @ 2026-11-27
+weekly,True,True,,True,True,8560b42bfffffff @ 2026-11-23
+monthly,True,True,,True,True,8560b3cbfffffff @ 2026-11-01
+yearly,True,True,True,True,True,8560b117fffffff @ 2008-01-01

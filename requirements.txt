@@ -22,3 +22,7 @@ seaborn
 ipykernel
 nbformat
 nbclient
+h3
+shapely
+geopandas
+folium
