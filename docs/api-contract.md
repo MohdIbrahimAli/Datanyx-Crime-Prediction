@@ -55,7 +55,7 @@ Base URL in dev: `http://127.0.0.1:8000`. Every JSON route is under `/api`. Date
 
 | Method & path | Query / body | Returns |
 |---|---|---|
-| `GET /api/health` | | `{status:"ok", built_at, last_ingested_at, new_today, counts:{table: rows}}`. `last_ingested_at` = max `fetched_at` of news sources. `new_today` = incidents first fetched on that date (Asia/Kolkata) |
+| `GET /api/health` | | `{status:"ok", built_at, last_ingested_at, new_today, official_basis, counts:{table: rows}}`. `official_basis` = `counts_toward_total` or `provisional` (which double-count rule built the DB). `last_ingested_at` = max `fetched_at` of news sources. `new_today` = incidents first fetched on that date (Asia/Kolkata) |
 | `GET /api/official-reference` | | `[{metric, area, period_from, period_to, value_from, value_to, change_pct, source_name, source_url, note}]` from `data/reference/official_reference.csv`, or `[]` if the file is missing |
 | `GET /api/overview` | | see below |
 | `GET /api/filters` | | `{districts:[10 names], police_units:[...], categories:[...], reliability_labels:[...], official_years:[int], news_date_range:{min,max}, tracked_heads:[{key,label}]}` |

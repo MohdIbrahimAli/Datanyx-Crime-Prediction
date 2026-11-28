@@ -37,6 +37,10 @@ export default function MapLegend({ layers, hexRange, districtRange, districtTit
               <Swatch color="#94a3b8" big />
               Larger dot: reported by more than one source
             </p>
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+              <span aria-hidden="true" className="inline-block size-3.5 rounded-full border border-dashed border-slate-600 bg-slate-200/60" />
+              Dashed ring with a number: reports located only to a district or police unit, not exact spots
+            </p>
           </div>
         )}
         {layers.hexes && (

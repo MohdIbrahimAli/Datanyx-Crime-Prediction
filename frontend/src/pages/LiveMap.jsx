@@ -17,11 +17,12 @@ import SummaryStrip from './map/SummaryStrip.jsx'
 import LayerControls from './map/LayerControls.jsx'
 import MapLegend from './map/MapLegend.jsx'
 import IncidentLayer from './map/IncidentLayer.jsx'
+import AreaLayer from './map/AreaLayer.jsx'
 import HexLayer from './map/HexLayer.jsx'
 import DistrictLayer from './map/DistrictLayer.jsx'
 import IncidentList from './map/IncidentList.jsx'
 import IncidentDrawer from './map/IncidentDrawer.jsx'
-import { countByReliability, featureRange, headLabel, placeIncidents, sortNewest } from './map/mapUtils.js'
+import { countByReliability, featureRange, groupAreaIncidents, headLabel, placeIncidents, sortNewest } from './map/mapUtils.js'
 
 const INCIDENT_LIMIT = 500
 /** Unverified reports are opt-in: the map leads with what has been corroborated or is plausible. */
@@ -52,6 +53,7 @@ export default function LiveMap() {
   const items = useMemo(() => rawItems?.filter((i) => i.is_crime !== false), [rawItems])
   const sorted = useMemo(() => sortNewest(items), [items])
   const placed = useMemo(() => placeIncidents(items), [items])
+  const areas = useMemo(() => groupAreaIncidents(items), [items])
   const counts = useMemo(() => countByReliability(items), [items])
   const total = sorted.length
 
@@ -124,6 +126,9 @@ export default function LiveMap() {
                 >
                   {layers.districts && districts.data && <DistrictLayer data={districts.data} headName={districtHeadLabel} />}
                   {layers.hexes && hexes.data && <HexLayer data={hexes.data} />}
+                  {layers.incidents && (
+                    <AreaLayer groups={areas} onDistrict={(district) => setFilters((f) => ({ ...f, district }))} />
+                  )}
                   {layers.incidents && <IncidentLayer placed={placed} selectedId={selectedId} onSelect={select} />}
                 </BaseMap>
 
@@ -148,8 +153,8 @@ export default function LiveMap() {
               />
 
               <Disclaimer>
-                Locations are approximate (district level unless a report names a locality). Reports without a precise place are
-                placed near the district centre and spread slightly so overlapping markers stay visible
+                Dots mark reports that name a locality. Reports located only to a district or police unit are grouped into a
+                dashed ring at the area's centre, never drawn as exact spots; click a ring to list them
                 {unplaced > 0 ? `; ${formatNumber(unplaced)} ${unplaced === 1 ? 'report has' : 'reports have'} no location and appear only in the list` : ''}
                 . News reports are not official crime statistics.
               </Disclaimer>

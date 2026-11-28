@@ -1,5 +1,8 @@
 import { useMemo } from 'react'
+import { getHealth } from '../../api/client.js'
 import DataTable from '../../components/DataTable.jsx'
+import Disclaimer from '../../components/Disclaimer.jsx'
+import { useApi } from '../../hooks/useApi.js'
 import { useFilters } from '../../hooks/useFilters.js'
 import { Pill } from '../trends/common/ui.jsx'
 
@@ -52,5 +55,20 @@ const COLUMNS = [
 export default function Sources() {
   const { filters } = useFilters()
   const rows = useMemo(() => buildSources(filters?.official_years ?? []), [filters])
-  return <DataTable caption="Data sources" columns={COLUMNS} rows={rows} rowKey="name" />
+  const { data: health } = useApi((signal) => getHealth(signal), [])
+  const basis = health?.official_basis
+  return (
+    <>
+      <DataTable caption="Data sources" columns={COLUMNS} rows={rows} rowKey="name" />
+      {basis && (
+        <Disclaimer className="mt-2">
+          Official category totals currently use the{' '}
+          {basis === 'counts_toward_total'
+            ? 'counts_toward_total flag from the cleaned NCRB table (parent heads and overlapping tables excluded)'
+            : 'provisional rule (IPC/BNS and SLL tables only, parent heads with stored sub-heads dropped)'}
+          . Both avoid double counting; the flag is the final rule.
+        </Disclaimer>
+      )}
+    </>
+  )
 }

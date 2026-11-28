@@ -37,15 +37,37 @@ export const placeOf = (i) => i.locality || i.place_name
 /** When it happened: the extracted incident date when present, else when it was published. */
 export const whenOf = (i) => i.incident_date || i.occurred_at
 
+/** Only a named locality is precise enough for a pin; unit and district coordinates are area centroids. */
+export const isPinnable = (i) => i?.geo_precision === 'locality'
+
 /**
- * Place incidents on the map. Many reports share the same district-centroid coordinates, so the nth
+ * Group incidents located only to a district or police unit, one group per centroid.
+ * Returns [{key, lat, lon, district, precision, incidents, counts}] sorted largest first.
+ */
+export function groupAreaIncidents(items) {
+  const groups = new Map()
+  for (const i of items ?? []) {
+    if (!hasCoords(i) || isPinnable(i)) continue
+    const key = `${i.lat.toFixed(4)}|${i.lon.toFixed(4)}`
+    if (!groups.has(key)) {
+      groups.set(key, { key, lat: i.lat, lon: i.lon, district: i.district, precision: i.geo_precision, incidents: [] })
+    }
+    groups.get(key).incidents.push(i)
+  }
+  return [...groups.values()]
+    .map((g) => ({ ...g, counts: countByReliability(g.incidents) }))
+    .sort((a, b) => b.incidents.length - a.incidents.length)
+}
+
+/**
+ * Place locality-level incidents on the map as pins. Reports can share coordinates, so the nth
  * incident at a given lat/lon is moved along a golden-angle spiral. Deterministic: order is by id.
  * Returns [{incident, position: [lat, lon]}] for incidents that have coordinates.
  */
 export function placeIncidents(items) {
   const groups = new Map()
   const placed = []
-  const sorted = (items ?? []).filter(hasCoords).sort((a, b) => a.id - b.id)
+  const sorted = (items ?? []).filter((i) => hasCoords(i) && isPinnable(i)).sort((a, b) => a.id - b.id)
   for (const incident of sorted) {
     const key = `${incident.lat.toFixed(4)}|${incident.lon.toFixed(4)}`
     const index = groups.get(key) ?? 0

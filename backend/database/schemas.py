@@ -151,6 +151,7 @@ class Health(BaseModel):
     built_at: str | None = None
     last_ingested_at: str | None = None
     new_today: int = 0
+    official_basis: str | None = None  # "counts_toward_total" or "provisional": which double-count rule is live
     counts: dict[str, int]
 
 

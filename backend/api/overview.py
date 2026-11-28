@@ -64,6 +64,7 @@ def health(session: Session = Depends(get_session)) -> Health:
     last_fetch, new_today = ingest_freshness(session)
     return Health(
         built_at=get_meta(session, "built_at"), last_ingested_at=last_fetch, new_today=new_today,
+        official_basis=get_meta(session, "official_basis"),
         counts=m.table_counts(session),
     )
 

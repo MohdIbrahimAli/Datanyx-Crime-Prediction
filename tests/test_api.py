@@ -603,3 +603,7 @@ def test_not_crime_incidents_are_excluded_everywhere(api: Api) -> None:
     if total > crime:  # extraction file present: not-crime rows exist in the DB but never in the API
         ids = {i["id"] for i in api.get("/api/incidents?limit=500")["items"]}
         assert len(ids) == crime
+
+
+def test_health_reports_official_basis(api: Api) -> None:
+    assert api.get("/api/health")["official_basis"] in {"counts_toward_total", "provisional"}
