@@ -80,6 +80,15 @@ def hexes(
         for cell, cat, n in session.execute(stmt.group_by(m.Incident.h3_cell, m.Incident.crime_category)):
             by_cell.setdefault(cell, {})[cat or "Unclassified"] = n
         rows = [(cell, sum(counts.values()), counts) for cell, counts in by_cell.items()]
+        # Locality-level incidents fall in cells outside the 10 district cells: name them by their
+        # most-reported locality, then district.
+        label = func.coalesce(m.Incident.locality, m.Incident.district)
+        for cell, place, _n in session.execute(
+            select(m.Incident.h3_cell, label, func.count()).where(IS_CRIME, m.Incident.h3_cell.in_(list(by_cell)))
+            .group_by(m.Incident.h3_cell, label).order_by(func.count().desc())
+        ):
+            if cell not in names and place:
+                names[cell] = place
     else:
         years = official_years(session)
         year = year if year is not None else latest_official_year(session)

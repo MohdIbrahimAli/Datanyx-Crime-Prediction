@@ -160,7 +160,7 @@ def test_map_hexes_news_and_official(api: Api) -> None:
         lon, lat = ring[0]
         assert 76 < lon < 82 and 15 < lat < 20  # [lon, lat] order inside Telangana
         p = f["properties"]
-        assert p["h3_cell"] and p["name"] in PARENT_DISTRICTS and sum(p["categories"].values()) == p["count"]
+        assert p["h3_cell"] and isinstance(p["name"], str) and p["name"] and sum(p["categories"].values()) == p["count"]
     narc = api.get("/api/map/hexes", category="Narcotics & excise")
     assert 0 < sum(f["properties"]["count"] for f in narc["features"]) < 53
 
@@ -437,7 +437,7 @@ def test_incident_extraction_fields(api: Api) -> None:
     assert all(keys <= i.keys() for i in items)
     assert all(i["is_crime"] is True and i["extraction_method"] in {"rules", "llm"} for i in items)
     geo = [i for i in items if i["lat"] is not None]
-    assert geo and {i["geo_precision"] for i in geo} == {"district"}
+    assert geo and {i["geo_precision"] for i in geo} <= {"locality", "unit", "district"}
     assert all(i["geo_precision"] is None for i in items if i["lat"] is None)
     assert any(i["locality"] for i in geo)
     assert all(i["cluster_size"] == i["source_count"] for i in items)
@@ -581,7 +581,7 @@ def test_extraction_overlay_follows_schema_mapping() -> None:
     assert set(rows) == {"a1", "a2", "a3", "a4"}
     a1 = rows["a1"]
     assert a1["is_crime"] is True and a1["crime_category"] == "Narcotics & excise" and a1["crime_detail"] == "ganja"
-    assert (a1["district"], a1["lat"], a1["geo_precision"]) == ("Medak", 17.9, "district") and a1["h3_cell"]
+    assert a1["district"] == "Medak" and a1["lat"] is not None and a1["geo_precision"] in {"locality", "unit", "district"} and a1["h3_cell"]
     assert a1["evidence_quote"] == "Ganja seized" and a1["extraction_method"] == "llm"
     assert a1["incident_date"] == "2026-11-20" and a1["place_name"] == "Sangareddy"
     assert rows["a2"]["is_crime"] is False

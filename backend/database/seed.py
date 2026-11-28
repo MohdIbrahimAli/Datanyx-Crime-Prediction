@@ -15,6 +15,10 @@ from sqlalchemy import insert
 from sqlalchemy.orm import Session
 
 from backend.analytics.alerts import news_volume_alerts, official_surge_alerts
+try:  # offline gazetteer resolver (workstream D); the seed falls back to district matching without it
+    from backend.analytics.geocoding import resolve_many
+except ImportError:  # pragma: no cover
+    resolve_many = None
 from backend.constants import CATEGORY_BY_SLUG, MODEL_NAMES, PARENT_DISTRICTS, ROOT
 from backend.database import models as m
 from backend.database.captions import CAPTIONS
@@ -358,6 +362,14 @@ def overlay_extraction(
         row["police_unit"] = ext.get("police_unit_guess")
         place = ext.get("locality") or ext.get("district_or_city")
         row["place_name"] = place or row.get("place_name")
+        candidates = [p for p in (ext.get("locality"), ext.get("district_or_city"), ext.get("police_unit_guess")) if p]
+        geo = resolve_many(candidates) if resolve_many and candidates else None
+        if geo is not None and geo.lat is not None and geo.parent_district_pre2016 in centroids:
+            # Gazetteer hit (workstream D): its precision and police unit win over the extractor's guess.
+            row.update(district=geo.parent_district_pre2016, lat=geo.lat, lon=geo.lon,
+                       geo_precision=geo.geo_precision, h3_cell=geo.h3_r5 or h3.latlng_to_cell(geo.lat, geo.lon, 5))
+            row["police_unit"] = geo.police_unit_ncrb or row["police_unit"]
+            continue
         parent = next(
             (p for p in (resolve_parent(v, lookup) for v in
                          (ext.get("locality"), ext.get("district_or_city"), ext.get("police_unit_guess"))) if p),
