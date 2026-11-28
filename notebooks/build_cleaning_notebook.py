@@ -398,9 +398,11 @@ md(r"""
 * `*_yoy_pct` values are undefined when there is no previous year (2001, the 2014→2017 gap, newly created
   districts) or the previous count was 0. They stay NaN.
 * Coordinates are missing only on the statewide total row, which has no single location.
-* The imputation rules from the brief (median for skewed numeric values, mean otherwise, mode or `Unknown` for
-  categoricals) are still implemented below. They apply to every column the classifier marks as
-  **partial**, so they will run automatically on future data.
+* **No value is imputed.** An earlier version filled "partial" gaps with the median or mean (counts) and the mode
+  or `Unknown` (categoricals, including a missing news `published_at`). That invents data, so it was removed:
+  a missing count, date or label stays missing (NaN / NaT), see `docs/data-rules.md` N1. The only constants
+  written are structural: `Not applicable` for aggregate rows and `Unknown` in `locations` when no Telangana
+  place name matched (an explicit "none found" label, not a guessed place).
 """)
 
 # 6 ------------------------------------------------------------------------------------------
@@ -412,9 +414,8 @@ md(r"""
 | Null standardisation | strip whitespace, collapse repeated spaces, map null tokens and blanks to NaN | one representation of "missing" |
 | Encoding repair | replace `�` (lost apostrophe) with `'` and decode HTML entities in news text | readable titles for NLP later |
 | Label standardisation | canonical casing per column, upper-case place names → title case, publisher aliases → one name | consistent categories |
-| Numeric imputation | **partial** missing only: median if \|skew\| > 1 or outliers present, else mean | robust to heavy-tailed counts |
-| Categorical imputation | **partial** missing < 5 % → mode, otherwise `Unknown`; aggregate rows → `Not applicable` | no invented specifics |
-| Structural / undefined missing | kept as NaN (nullable integer dtype) | never fabricate crime counts |
+| Numeric / categorical gaps | **no imputation**: partial and structural missing values stay NaN / NaT / NA (nullable integer dtype) | never fabricate counts, dates or labels |
+| Aggregate rows | text columns that do not apply → `Not applicable` | structural label, not a guessed value |
 | Free text (`summary`) | kept as NaN | filler text would pollute later NLP |
 
 Each function returns the cleaned frame **and** a log of what it changed. The logs make up the cleaning report.
@@ -478,21 +479,8 @@ def impute(df: pd.DataFrame, name: str, protect: set[str] = frozenset()) -> pd.D
         if mech.startswith("not applicable") and is_text(df[c]):
             df[c] = df[c].fillna("Not applicable")
             CLEAN_LOG[name]["imputation"][c] = {"n": n_miss, "method": "constant 'Not applicable'", "reason": mech}
-        elif mech.startswith("partial"):
-            if is_text(df[c]):
-                if n_miss / len(df) < 0.05:
-                    fill, method = df[c].mode().iloc[0], "mode"
-                else:
-                    fill, method = "Unknown", "constant 'Unknown'"
-            else:
-                s = df[c].dropna()
-                q1, q3 = s.quantile([.25, .75])
-                has_outliers = ((s < q1 - 1.5 * (q3 - q1)) | (s > q3 + 1.5 * (q3 - q1))).any()
-                use_median = abs(stats.skew(s)) > 1 or has_outliers
-                fill, method = (s.median(), "median") if use_median else (s.mean(), "mean")
-            df[c] = df[c].fillna(fill)
-            CLEAN_LOG[name]["imputation"][c] = {"n": n_miss, "method": method, "value": str(fill), "reason": mech}
         else:
+            # partial or structural missing: left missing. Imputing a mode, median or mean would invent data.
             CLEAN_LOG[name]["kept_missing"][c] = {"n": n_miss, "reason": mech}
     return df
 """)
@@ -587,7 +575,7 @@ PROTECTED = {
     "official_crime_stats": {"year", "period_start", "period_end", "district_name", "police_unit", "unit_type",
                              "dataset", "legal_code_era", "crime_head", "crime_category", "is_violent",
                              "victim_gender", "victim_age_group", "place_of_occurrence", "cases", "admin_period",
-                             "source_file"},
+                             "source_file", "counts_toward_total"},
     "crime_summary": {"year", "district_name", "police_unit", "unit_type", "admin_period", "parent_district_pre2016",
                       "parent_district_lat", "parent_district_lon"},
     "news": {"article_id", "url", "title", "summary", "published_at", "fetched_at", "crime_keywords", "locations",
@@ -682,7 +670,7 @@ def convert_types(df: pd.DataFrame, name: str, spec: dict[str, str]) -> pd.DataF
 
 
 ocs = convert_types(ocs, "official_crime_stats", {
-    "year": "Int16", "period_start": "datetime", "period_end": "datetime", "cases": "Int32", "is_violent": "bool",
+    "year": "Int16", "period_start": "datetime", "period_end": "datetime", "cases": "Int32", "is_violent": "bool", "counts_toward_total": "bool",
     **{c: "category" for c in ["admin_period", "district_name", "police_unit", "unit_type", "dataset",
                                "legal_code_era", "crime_category", "victim_gender", "victim_age_group",
                                "place_of_occurrence", "source_file", "crime_head"]}})
@@ -769,7 +757,7 @@ def as_plain(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-crime_rows = as_plain(ocs[ocs["crime_category"] != "Total / subtotal"])
+crime_rows = as_plain(ocs[ocs["counts_toward_total"]])
 flags = crime_rows.groupby("crime_head", observed=True)["cases"].transform(iqr_flags).astype(bool)
 outliers = crime_rows[flags].sort_values("cases", ascending=False)
 print(f"Flagged {len(outliers):,} of {len(crime_rows):,} rows ({100*len(outliers)/len(crime_rows):.1f}%) as within-head outliers")
@@ -888,10 +876,13 @@ Two things to keep in mind when reading the official-data plots:
 1. **Reporting eras are not directly comparable.** The 2001–2014 historical IPC table, the 2017–2022 NCRB
    district tables (IPC + SLL + women + cyber) and the 2024 BNS tables use different crime heads. There is no
    data for 2015, 2016 or 2023.
-2. **`Total / subtotal` rows are excluded** from sums, so cases are not counted twice.
+2. **Only rows with `counts_toward_total == True` are summed.** That drops the `total_*` heads, parent heads
+   whose sub-heads are also stored (e.g. `rape` = `other_rape` + `custodial_rape`) and the `CRIME_AGAINST_WOMEN` /
+   `CYBER` views, which repeat IPC/BNS/SLL heads. Filtering only on `Total / subtotal` (an earlier version of this
+   notebook) still counted parents and sub-heads twice: 2001 summed to 67,911 against the official 59,977.
 """)
 code(r"""
-crime_rows = as_plain(ocs[ocs["crime_category"] != "Total / subtotal"])
+crime_rows = as_plain(ocs[ocs["counts_toward_total"]])
 units_only = crime_rows[crime_rows["unit_type"] != "State"]
 
 # 12.1 Temporal trend by source table
@@ -967,7 +958,7 @@ latest = units_only[units_only["year"] == 2022].groupby(["police_unit", "unit_ty
     .sum().astype(float).reset_index().sort_values("cases", ascending=False)
 fig, ax = plt.subplots(figsize=(11, 9))
 sns.barplot(data=latest, y="police_unit", x="cases", hue="unit_type", dodge=False, ax=ax)
-ax.set_title("Recorded cases by police unit, 2022 (IPC + SLL + women + cyber tables)")
+ax.set_title("Recorded cases by police unit, 2022 (IPC + SLL leaf heads, counts_toward_total rows)")
 save_fig(fig, "11_cases_by_unit_2022")
 plt.show()
 """)

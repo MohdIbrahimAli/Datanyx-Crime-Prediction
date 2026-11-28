@@ -225,3 +225,6 @@ __marimo__/
 # App database (rebuilt by backend/database/seed.py)
 data/app.db
 data/app.db-journal
+
+# HTTP cache for news full-text fetching (regenerated)
+data/raw/_cache/

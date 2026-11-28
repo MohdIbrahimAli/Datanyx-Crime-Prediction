@@ -106,3 +106,63 @@ def test_is_recent():
     assert is_recent({"published_at": now_utc_iso()}, 30)
     assert not is_recent({"published_at": "2017-12-13T08:00:00Z"}, 30)
     assert is_recent({"published_at": ""}, 30)
+
+
+# --- audit fixes: real offending titles from data/raw/raw_news.csv ---------------------------------------------
+
+def test_title_suffix_only_stripped_for_publishers():
+    t = "Cyberabad Police Arrest Mother - Son For Cheating Woman Of Rs 10 Lakh Via Instagram"
+    assert title_key(t).startswith("cyberabad police arrest mother son for cheating")
+    assert title_key(t + " - Deccan Chronicle") == title_key(t)
+    assert title_key("Man held - Obscure Daily", {"obscure daily"}) == title_key("Man held")
+    assert title_key("Man held - Obscure Daily") != title_key("Man held")
+
+
+def test_append_new_keeps_dash_titles_distinct(tmp_path):
+    path = tmp_path / "raw.csv"
+    a = make_record(source_type="rss", source_name="deccanchronicle.com", feed_url="f", url="https://d.com/1",
+                    title="Cyberabad Police Arrest Mother - Son For Cheating Woman Of Rs 10 Lakh")
+    b = make_record(source_type="rss", source_name="deccanchronicle.com", feed_url="f", url="https://d.com/2",
+                    title="Cyberabad Police Arrest Mother - Daughter For Cheating Woman Of Rs 10 Lakh")
+    assert append_new([a, b], path) == 2
+
+
+def test_weak_terms_need_corroboration():
+    assert find_crime_terms("16 cases booked in Kumram Bheem Asifabad district") == []
+    assert "illegal moneylending" in find_crime_terms("Drive against illegal moneylending: 16 cases booked")
+    assert find_crime_terms("Two women missing from hostel in Hyderabad") == []
+    assert "missing" in find_crime_terms("Police registered a case after girl went missing in Hyderabad")
+    assert find_crime_terms("Food safety officials seized expired items from a Hyderabad hotel") == []
+    assert "seized" in find_crime_terms("Police seized 50 kg of material in Hyderabad")
+    assert "ganja" in find_crime_terms("Ganja seized from a Hyderabad hotel")
+
+
+def test_road_accident_killed_is_not_crime():
+    cement = "Cement truck runs over two cousins on motorcycle in Chevella"
+    assert find_crime_terms(f"{cement}. Police said both were killed on the spot.") == []
+    assert not is_relevant(f"{cement}. Police said both were killed.", region_scoped=True)
+    anantapur = "Andhra Pradesh: Four killed, eight injured as Toofan vehicle collides with lorry in Anantapur"
+    assert not is_relevant(anantapur, region_scoped=True)
+    assert is_relevant("Driver arrested after lorry collision killed two in Hyderabad")
+
+
+def test_awareness_drive_is_not_crime():
+    assert not is_relevant("Kishan Reddy urges women, youth to join fight against drugs", region_scoped=True)
+    assert is_relevant("Two drug peddlers arrested in Hyderabad")
+
+
+def test_new_places():
+    for p in ["Dhoolpet", "Bandlaguda", "Kothapet", "Jadcherla", "Manuguru", "Begum Bazaar", "Kumram Bheem",
+              "Komaram Bheem", "Future City", "Malkajgiri"]:
+        assert find_places(f"Robbery reported near {p} police station") == [p]
+    from backend.ingestion.common import TELANGANA_PLACES
+    assert len(TELANGANA_PLACES) == len(set(TELANGANA_PLACES))
+
+
+def test_out_of_state_rejected_even_when_region_scoped():
+    bihar = "SC order morale booster, says wife of IAS officer lynched by Bihar mob in '94"
+    assert not is_relevant(f"{bihar}. Murder convict released.", region_scoped=True)
+    assert not is_relevant("Man murdered in Bengaluru", region_scoped=True)
+    assert not is_relevant("Cheating gang busted in Vijayawada", region_scoped=True)
+    assert is_relevant("Hyderabad man arrested in Bengaluru for fraud")  # a Telangana place is named
+    assert is_relevant("Woman cheated of Rs 10 lakh", region_scoped=True)

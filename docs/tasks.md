@@ -24,8 +24,8 @@ Statuses: `todo` · `doing` · `blocked` · `review` · `done`
 | C-3 | C | Extraction on the backfilled corpus | C-2, B-3 | news-extractor agent (any device) | todo | Validation report committed | |
 | C-4 | C | Gold set: a human verifies ~80 labels in `data/annotated/annotated_test_data.csv` | C-2 | **unclaimed (good for a teammate)** | todo | 80 rows with a `verified_by` column filled | |
 | C-5 | C | Rules extractor + TF-IDF/LR live classifier trained on LLM labels | C-3 | lead | todo | Macro-F1 on the gold set reported in `docs/evaluation.md` | |
-| D-1 | D | Gazetteer: locality → lat/lon, police unit, district (Nominatim, cached) | — | lead | todo | ≥ 150 places; spot-check 10 on a map | |
-| D-2 | D | `geocoding.py`: locality → unit → district fallback with `geo_precision` | D-1 | lead | todo | Tests pass; known Hyderabad localities resolve to the correct commissionerate | |
+| D-1 | D | Gazetteer: locality → lat/lon, police unit, district (Nominatim, cached) | — | lead | done | ≥ 150 places; spot-check 10 on a map | D: 162 places, 136 Nominatim / 26 centroid; spot-check 10 OK (d70944a) |
+| D-2 | D | `geocoding.py`: locality → unit → district fallback with `geo_precision` | D-1 | lead | done | Tests pass; known Hyderabad localities resolve to the correct commissionerate | `pytest tests/test_geocoding.py`: 13 passed (d70944a) |
 | E-1 | E | Dedup v1 on the extracted fields; evaluated on the known clusters | C-2, D-2 | lead | todo | All 8 known clusters merged; precision reported | |
 | E-2 | E | Reliability v1 + ADR 0008 | E-1 | lead | todo | Each label has its reasons; unit tests pass | |
 | F-1 | F | `data/reference/official_reference.csv` (police-review figures with URLs) | — | lead | doing | Every row has a source URL | |
@@ -40,3 +40,4 @@ Statuses: `todo` · `doing` · `blocked` · `review` · `done`
 | I-3 | I | README run steps; PR `feature/app-dashboard` → `main` | all | lead | todo | Fresh clone runs via `scripts/setup.ps1` | |
 | K-1 | K | Team OS: CLAUDE.md, docs, skills, scripts, templates | — | lead | doing | Fresh-clone portability check (PLAN verification 2b) | |
 | I-4 | I | Research frontend design resources, animation libraries and design skills in docs/frontend-design-research.md | — | research | done | Source-linked comparison, stack fit, recommended combinations and practical prompts | Primary-source review; local links and Markdown fences checked; scripts/check.ps1 passed with Ruff skipped; see research commit |
+| I-5 | I | Explore MotionSites and component/prompt catalogs; create original visual asset pack under presentation/assets/datanyx-v1 | I-4 | research | doing | Source-linked follow-up, saved artwork, format exports and usage manifest | |

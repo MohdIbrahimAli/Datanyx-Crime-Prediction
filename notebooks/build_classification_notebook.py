@@ -43,7 +43,8 @@ scores say nothing about real-world crime prevention.
   entirely inside the 2026 test window and have no history before it.
 
 The notebook picks the prediction granularity from the data (Section 4) and **reports any partition that
-cannot be filled instead of inventing it**.
+cannot be filled instead of inventing it**. The official counts used here are the `counts_toward_total` rows only
+(no parent + sub-head double counting, no women/cyber views), see `docs/adr/0009-official-counting-fix.md`.
 """)
 
 # 2 ==========================================================================================
@@ -99,7 +100,12 @@ CONFIG = {
     "SEED": 42,
     # Finest first. The first table with enough labelled rows in train AND validation is used.
     "FREQ_PREFERENCE": ["daily", "weekly", "monthly", "yearly"],
-    "MIN_LABELLED_ROWS": {"train": 50, "validation": 5},
+    # Validation may legitimately have 0 labelled rows: 2024 is a new coverage era (IPC -> BNS, SLL roughly doubled),
+    # so its baseline window holds no same-era bucket (ERAS below, docs/adr/0009).
+    "MIN_LABELLED_ROWS": {"train": 50, "validation": 0},
+    # Coverage eras of the official counts. Growth is only computed against baseline buckets of the SAME era:
+    # 2001-2014 IPC only; 2017-2022 IPC + SLL; 2024 BNS + SLL. Never compare across them (data-rules R6).
+    "ERAS": [(2001, 2014), (2017, 2022), (2024, 2099)],
     "HORIZON_STEPS": 1,                   # predict bucket t+H from information up to the end of bucket t
     "RISK_METHOD": "baseline_growth",     # or "absolute_intensity" (kept as a documented alternative)
     "BASELINE_WINDOW": 3,                 # buckets of history that form a cell's baseline
@@ -196,8 +202,9 @@ md(r"""
 ## 4. Dataset and feature inspection
 
 Every column is grouped by the role recorded in notebook 02's manifest. A frequency is usable for supervised
-learning only if it has enough **labelled** rows (observed target) in both the training and the validation
-windows defined by the required split.
+learning only if it has enough **labelled** rows (observed target) in the training window defined by the
+required split. Validation rows are counted and reported but not required: the coverage-break rule (Section 6)
+can leave the validation window with no labelled row, and that is reported, not hidden.
 """)
 code(r"""
 role_tbl = (MANIFEST.groupby(["table", "group"]).size().unstack(0).fillna(0).astype(int)
@@ -227,7 +234,7 @@ avail["usable"] = (avail["train"] >= need["train"]) & (avail["validation"] >= ne
 display(avail)
 
 usable = [f for f in CONFIG["FREQ_PREFERENCE"] if avail.loc[f, "usable"]]
-assert usable, "No feature table has enough labelled rows in both train and validation; nothing can be trained."
+assert usable, "No feature table has enough labelled rows in the training window; nothing can be trained."
 FREQ = usable[0]
 DF = TABLES[FREQ].sort_values(["h3_cell", "bucket_start"]).reset_index(drop=True)
 MAN = MANIFEST[MANIFEST["table"] == FREQ].set_index("column")
@@ -270,8 +277,22 @@ code(r"""
 H = CONFIG["HORIZON_STEPS"]
 assert H >= 1
 # The grid must be continuous (one row per cell per bucket) for row shifting to mean "H buckets earlier".
-gaps = DF.groupby("h3_cell")["feat_bucket_index"].apply(lambda s: bool((s.diff().dropna() == 1).all()))
-assert gaps.all(), "feature grid is not continuous"
+# Checked against the ACTUAL bucket dates, not against cumcount-style indices (which can never fail): every cell must
+# have exactly the expected sequence of bucket starts, and feat_bucket_index must equal the position in that sequence.
+_STEP = {"yearly": pd.DateOffset(years=1), "monthly": pd.DateOffset(months=1), "weekly": pd.Timedelta(days=7),
+         "daily": pd.Timedelta(days=1)}[FREQ]
+_expected, _cur = [], DF["bucket_start"].min()
+while _cur <= DF["bucket_start"].max():
+    _expected.append(_cur)
+    _cur = _cur + _STEP
+_expected = pd.DatetimeIndex(_expected)
+_bad = [c for c, g in DF.groupby("h3_cell")
+        if not (pd.DatetimeIndex(g.sort_values("bucket_start")["bucket_start"]).equals(_expected)
+                and (g.sort_values("bucket_start")["feat_bucket_index"].to_numpy()
+                     == g.sort_values("bucket_start")["feat_bucket_index"].iloc[0] + np.arange(len(_expected))).all())]
+assert not _bad, f"feature grid has missing or misplaced buckets for cells: {_bad}"
+print(f"grid continuity OK: {DF['h3_cell'].nunique()} cells x {len(_expected)} {FREQ} buckets "
+      f"({_expected.min().date()} to {_expected.max().date()}); unpublished buckets are present but flagged is_observed=False")
 
 FEAT_ALL = [c for c in DF.columns if c.startswith("feat_")]
 TGT_ALL = [c for c in DF.columns if c.startswith("target_")]
@@ -343,8 +364,18 @@ md(r"""
 [t − H − W + 1, t − H] (W = `BASELINE_WINDOW`). These are only buckets available at the feature cutoff.
 Δ_t is the time from the centre of those buckets to *t*, which annualises the change across reporting gaps.
 *g_t* is the cell's annualised log growth over its own recent baseline. F̂_train is the empirical CDF of
-*g* over **all training-period cell-years**, and s = (number of training cell-years with g ≤ g_t) / n_train.
-So s ∈ [0, 1] by construction.
+*g* over **training-period cell-years only**, and s = (number of reference cell-years with g ≤ g_t) / n_ref.
+So s ∈ [0, 1] by construction. **The reference is refitted for every evaluation:** for a rolling-origin fold with
+target year *v* it uses only target years < *v*; for the final models (and for validation and test rows) it uses
+the training partition only. Reusing one reference fitted on 2002–2022 for the folds would leak the held-out
+years into their own labels.
+
+**Coverage breaks.** The official counts change coverage in 2017 (SLL added to IPC) and in 2024 (IPC replaced by BNS,
+SLL roughly doubled), see `docs/adr/0009-official-counting-fix.md`. Growth across such a break compares different
+coverage, so *b_t* only uses published buckets of the **same era** as the target (`CONFIG["ERAS"]`). A target whose
+baseline window holds no same-era bucket (2017 and 2024) gets no label. It is listed in the "rows without a label"
+table and never filled. **Zero counts:** growth is undefined if the target count or the baseline is 0, so such rows
+are also left unlabelled and listed (no ±inf or NaN ever reaches the ECDF).
 
 **Interpretation.** s = 0.8 means the cell's growth over its own baseline was higher than 80 % of
 training-period cell-years. It is **relative risk** ("this area is rising unusually fast compared with its own
@@ -374,34 +405,62 @@ def label_from_score(s: np.ndarray) -> np.ndarray:
 edge = label_from_score([0.0, 0.35, 0.3500001, 0.70, 0.7000001, 1.0])
 assert list(edge) == ["Low", "Low", "Medium", "Medium", "High", "High"], edge
 
+ERAS = CONFIG["ERAS"]
+
+
+def era_of(year: int) -> int:
+    for k, (lo_y, hi_y) in enumerate(ERAS):
+        if lo_y <= year <= hi_y:
+            return k
+    return -1
+
+
 # Per-row baseline from information available at the cutoff (buckets t-H-W+1 .. t-H, published only).
+# Only buckets of the SAME coverage era as the target are used (see ERAS); the number dropped is recorded.
 rows = []
 for cell, g in DF.groupby("h3_cell"):
     g = g.set_index("feat_bucket_index")
+    yr = g["bucket_start"].dt.year
     for idx, r in g.iterrows():
-        win = [i for i in range(idx - H - W + 1, idx - H + 1) if i in g.index and g.loc[i, "is_observed"]]
+        natural = [i for i in range(idx - H - W + 1, idx - H + 1) if i in g.index and g.loc[i, "is_observed"]]
+        win = [i for i in natural if era_of(yr[i]) == era_of(yr[idx])]
         base = float(np.mean([g.loc[i, "target_count"] for i in win])) if win else np.nan
         delta = (idx - np.mean(win)) if win else np.nan
         rows.append({"h3_cell": cell, "feat_bucket_index": idx,
                      "baseline": base, "baseline_buckets": len(win), "delta": delta,
+                     "n_cross_era_dropped": len(natural) - len(win),
                      "max_baseline_index": max(win) if win else np.nan})
 BASE = pd.DataFrame(rows)
 FRAME = DF.merge(BASE, on=["h3_cell", "feat_bucket_index"], how="left", validate="one_to_one")
 FRAME["target_year"] = FRAME["bucket_start"].dt.year
 FRAME["cell_name"] = FRAME["h3_cell"].map(CELL_NAME)
 FRAME["partition"] = partition_of(FRAME["bucket_start"])
-FRAME["growth"] = np.log(FRAME["target_count"] / FRAME["baseline"]) / FRAME["delta"]
+# growth = ln(y / b) / delta, defined only for positive counts (zero-count guard: no -inf / +inf / NaN into the ECDF)
+_positive = (FRAME["target_count"] > 0) & (FRAME["baseline"] > 0)
+FRAME["growth"] = np.where(_positive, np.log(FRAME["target_count"].where(_positive) / FRAME["baseline"].where(_positive))
+                           / FRAME["delta"], np.nan)
 
 # Why a row has no label (never dropped silently).
-reason = np.select([~FRAME["is_observed"] | FRAME["target_count"].isna(), FRAME["baseline"].isna()],
-                   ["target bucket not published", "no published history in the baseline window"], default="")
+reason = np.select([~FRAME["is_observed"] | FRAME["target_count"].isna(),
+                    FRAME["baseline"].isna() & (FRAME["n_cross_era_dropped"] > 0),
+                    FRAME["baseline"].isna(),
+                    ~_positive],
+                   ["target bucket not published",
+                    "baseline window only holds buckets from another coverage era (coverage break)",
+                    "no published history in the baseline window",
+                    "zero count in target or baseline: growth undefined"], default="")
 drop_log = pd.Series(reason[reason != ""]).value_counts().rename("rows without a label").to_frame()
 display(drop_log)
 LAB = FRAME[reason == ""].copy()
+assert np.isfinite(LAB["growth"]).all(), "non-finite growth reached the label step"
+assert (LAB["target_count"] > 0).all() and (LAB["baseline"] > 0).all()
+n_era_cross = int((LAB["n_cross_era_dropped"] > 0).sum())
+assert all(era_of(LAB.loc[i, "target_year"]) >= 0 for i in LAB.index)
 
+SRC_COL = {"baseline_growth": "growth", "absolute_intensity": "target_count"}
 train_mask = LAB["partition"] == "train"
-REF = {"baseline_growth": np.sort(LAB.loc[train_mask, "growth"].to_numpy()),
-       "absolute_intensity": np.sort(LAB.loc[train_mask, "target_count"].to_numpy())}
+# FINAL reference: training partition only. Used for the final models, validation and test labels.
+REF = {m: np.sort(LAB.loc[train_mask, c].to_numpy()) for m, c in SRC_COL.items()}
 REF_META = {"fitted_on": "train", "n": int(train_mask.sum()),
             "years": [int(LAB.loc[train_mask, "target_year"].min()), int(LAB.loc[train_mask, "target_year"].max())]}
 
@@ -410,21 +469,48 @@ def ecdf_score(x, ref) -> np.ndarray:
     return np.searchsorted(ref, np.asarray(x, dtype=float), side="right") / len(ref)
 
 
-LAB["score_baseline_growth"] = ecdf_score(LAB["growth"], REF["baseline_growth"])
-LAB["score_absolute_intensity"] = ecdf_score(LAB["target_count"], REF["absolute_intensity"])
-for m in REF:
+for m, c in SRC_COL.items():
+    LAB[f"score_{m}"] = ecdf_score(LAB[c], REF[m])
     LAB[f"label_{m}"] = label_from_score(LAB[f"score_{m}"])
 
 METHOD = CONFIG["RISK_METHOD"]
-LAB["risk_score"] = LAB[f"score_{METHOD}"]
-LAB["risk_label"] = LAB[f"label_{METHOD}"]
+LAB["risk_score_final"] = LAB[f"score_{METHOD}"]
+LAB["risk_label_final"] = LAB[f"label_{METHOD}"]
+LAB["y_final"] = LAB["risk_label_final"].map(LABEL_TO_INT).astype(int)
+
+
+def fold_ref_labels(v: int):
+    # Reference fitted ONLY on training-partition target years < v. Returns (sorted reference, scores of every
+    # training row with target year <= v, reference years).
+    tr_rows = LAB[train_mask & (LAB["target_year"] < v)]
+    ref = np.sort(tr_rows[SRC_COL[METHOD]].to_numpy())
+    rows_v = LAB[train_mask & (LAB["target_year"] <= v)]
+    return ref, pd.Series(ecdf_score(rows_v[SRC_COL[METHOD]], ref), index=rows_v.index), tr_rows["target_year"]
+
+
+# "As-of" labels (risk_score / risk_label / y): the label a row gets when it is predicted. For a rolling-origin
+# CV year v that is the ECDF of years < v. Rows outside the CV years use the final reference. The evaluation
+# tables (backtest rows) therefore never use a threshold that has seen their own year.
+LAB["risk_score"] = LAB["risk_score_final"]
+FOLD_REF_META = {}
+for v in CONFIG["CV_VAL_YEARS"]:
+    ref, sc, ref_years = fold_ref_labels(v)
+    if len(ref) == 0:
+        continue
+    in_v = LAB.index[train_mask & (LAB["target_year"] == v)]
+    LAB.loc[in_v, "risk_score"] = sc.loc[in_v]
+    FOLD_REF_META[v] = {"ref_years_min": int(ref_years.min()), "ref_years_max": int(ref_years.max()), "n_ref": int(len(ref))}
+LAB["risk_label"] = label_from_score(LAB["risk_score"])
 LAB["y"] = LAB["risk_label"].map(LABEL_TO_INT).astype(int)
 assert LAB["risk_score"].between(0, 1).all()
-show_md(f"Risk method **`{METHOD}`**. Reference distribution fitted on **{REF_META['n']} training cell-years "
+show_md(f"Risk method **`{METHOD}`**. Final reference distribution fitted on **{REF_META['n']} training cell-years "
         f"({REF_META['years'][0]}–{REF_META['years'][1]})**. Labelled rows: **{len(LAB)}**, "
-        f"of which {(~train_mask).sum()} are outside the training period.")
+        f"of which {(~train_mask).sum()} are outside the training period. Coverage-break rule: baseline buckets from "
+        f"another era are never used; {int(drop_log.loc[drop_log.index.str.contains('coverage break'), 'rows without a label'].sum())} "
+        f"cell-years have no same-era baseline and are unlabelled. Each CV fold uses its own reference "
+        f"(years < fold year): {FOLD_REF_META}.")
 LAB[["h3_cell", "cell_name", "target_year", "partition", "target_count", "baseline", "delta", "growth",
-     "risk_score", "risk_label"]].head(8)
+     "risk_score_final", "risk_label_final", "risk_score", "risk_label"]].head(8)
 """)
 
 # 8 ==========================================================================================
@@ -432,7 +518,9 @@ md(r"""
 ## 8. Target distribution analysis
 
 Label balance, how labels vary by area and by year, and a comparison of the two candidate scores. Cramér's V
-between label and cell measures how much of the label is just "which district it is".
+between label and cell measures how much of the label is just "which district it is". These descriptive tables use
+the **final** reference (training partition only). The per-fold labels used inside cross-validation are tabulated in
+Section 10.
 """)
 code(r"""
 def cramers_v(a, b) -> float:
@@ -455,12 +543,12 @@ for m in REF:
 cand = pd.DataFrame(cand)
 display(cand)
 
-imb = LAB.groupby("partition")["risk_label"].value_counts().unstack().reindex(columns=CLASSES).fillna(0).astype(int)
+imb = LAB.groupby("partition")["risk_label_final"].value_counts().unstack().reindex(columns=CLASSES).fillna(0).astype(int)
 imb["majority / minority"] = (imb[CLASSES].max(axis=1) / imb[CLASSES].replace(0, np.nan).min(axis=1)).round(2)
 display(imb)
 
 fig, axes = plt.subplots(1, 3, figsize=(17, 4.4))
-sns.histplot(LAB, x="risk_score", hue="partition", bins=20, multiple="stack", ax=axes[0],
+sns.histplot(LAB, x="risk_score_final", hue="partition", bins=20, multiple="stack", ax=axes[0],
              palette={"train": "#9BB7D4", "validation": "#E0A030", "test": "#C8423B"})
 for v in (LO, HI):
     axes[0].axvline(v, ls="--", color="k", lw=1)
@@ -468,7 +556,7 @@ axes[0].set(title="Risk score distribution (thresholds dashed)", xlabel="risk sc
 (imb[CLASSES].T / imb[CLASSES].sum(axis=1)).T.plot.bar(stacked=True, ax=axes[1], color=[CLASS_COLORS[c] for c in CLASSES], rot=0)
 axes[1].set(title="Label share by partition", ylabel="share", xlabel="")
 axes[1].legend(title="", bbox_to_anchor=(1, 1))
-share = LAB.groupby("target_year")["risk_label"].value_counts(normalize=True).unstack().reindex(columns=CLASSES).fillna(0)
+share = LAB.groupby("target_year")["risk_label_final"].value_counts(normalize=True).unstack().reindex(columns=CLASSES).fillna(0)
 share.plot.area(ax=axes[2], color=[CLASS_COLORS[c] for c in CLASSES], alpha=0.85, lw=0)
 axes[2].axvline(2023.5, color="k", ls=":")
 axes[2].set(title="Label share by target year (dotted: train | validation)", xlabel="year", ylabel="share")
@@ -477,7 +565,7 @@ fig.tight_layout()
 save(fig, "target_label_distribution")
 
 fig, ax = plt.subplots(figsize=(15, 4.4))
-grid = LAB.pivot(index="cell_name", columns="target_year", values="y")
+grid = LAB.pivot(index="cell_name", columns="target_year", values="y_final")
 sns.heatmap(grid, cmap=sns.color_palette([CLASS_COLORS[c] for c in CLASSES], as_cmap=True), cbar=False,
             linewidths=0.5, linecolor="white", vmin=0, vmax=2, ax=ax)
 ax.set(title="Risk label per cell and year (green Low · amber Medium · red High; blank = no label)",
@@ -519,22 +607,19 @@ def hexmap(ax, values: pd.Series, title: str, cmap="viridis", fmt="{:.2f}", vmin
 
 
 fig, axes = plt.subplots(1, 2, figsize=(15, 6.5))
-hexmap(axes[0], LAB[LAB.partition == "train"].groupby("h3_cell")["risk_score"].mean(),
+hexmap(axes[0], LAB[LAB.partition == "train"].groupby("h3_cell")["risk_score_final"].mean(),
        "Mean risk score, training period", cmap="RdYlGn_r", vmin=0, vmax=1)
-hexmap(axes[1], LAB[LAB.partition == "train"].groupby("h3_cell")["y"].apply(lambda s: (s == HIGH).mean()),
+hexmap(axes[1], LAB[LAB.partition == "train"].groupby("h3_cell")["y_final"].apply(lambda s: (s == HIGH).mean()),
        "Share of High-risk years, training period", cmap="Reds", vmin=0, vmax=1)
 fig.suptitle("Geographic risk distribution (H3 res 5 cells over district boundaries)", fontweight="bold")
 save(fig, "geographic_risk_distribution")
 """)
 md(r"""
-**Reading the comparison.** The *absolute intensity* score ties labels closely to the district: Cramér's V
-with the cell is high, and a few large districts are High in almost every year. It also pushes most of the
-validation period into High because of the long-term upward trend. The *baseline-growth* score keeps the
-training labels close to balanced, as an ECDF does by construction, and depends much less on the district.
-Its labels move with statewide years, for example 2013–2014 rising and 2009–2010 falling, so time carries
-the signal rather than place. The validation period is still skewed towards Medium/High. That is a **real
-distribution shift** (2024 counts rose sharply, and the 2023 gap stretches the baseline), not an artefact.
-Rebalancing it would mean fitting thresholds on validation data, which is not allowed.
+**Reading the comparison.** Read the Cramér's V columns above: the *absolute intensity* score ties labels to the
+district (a large V with the cell means "which district" explains the label), and a trend in counts pushes later years
+into High. The *baseline-growth* score is balanced on the training partition by construction (it is an ECDF of the
+same rows) and its labels depend on the year more than on the district. Any imbalance in validation or test rows is a
+distribution shift, not something to correct: re-fitting thresholds on validation data is not allowed.
 """)
 
 # 9 ==========================================================================================
@@ -553,13 +638,16 @@ md(r"""
 * Features that are **constant or fully missing in training**, such as `feat_era`, which is "IPC" in all
   training years and changes exactly at validation, so it carries no learnable information.
 
-Kept: lagged and rolling history, per-category history, lagged neighbour features, and two static
-spatial-context features (`feat_n_active_neighbors`, `feat_dist_nearest_active_km`). The automated checks
+* **Static spatial-context features** (`feat_n_active_neighbors`, `feat_dist_nearest_active_km`): each is one
+  constant per cell, so with 10 cells they identify the cell exactly and act as cell IDs. They are excluded.
+
+Kept: lagged and rolling history, per-category history and lagged neighbour features. The automated checks
 follow.
 """)
 code(r"""
 TIME_IDS = ["feat_year", "feat_years_since_start", "feat_bucket_index"]
 LOC_IDS = ["feat_cell_lat", "feat_cell_lon", "feat_h3_parent_r3", "feat_h3_parent_r4", "feat_cell_area_km2"]
+STATIC_SPATIAL = ["feat_n_active_neighbors", "feat_dist_nearest_active_km"]   # constant per cell = a cell ID
 for c in FEAT_ALL:
     LAB[c] = feat_src.loc[LAB.index, c].to_numpy() if H > 1 else LAB[c]
 
@@ -567,6 +655,7 @@ tr = LAB[LAB["partition"] == "train"]
 excluded = {c: "time identifier" for c in TIME_IDS if c in FEAT_ALL}
 if not CONFIG["USE_LOCATION_IDS"]:
     excluded.update({c: "location identifier" for c in LOC_IDS if c in FEAT_ALL})
+excluded.update({c: "static per-cell value: acts as a cell ID" for c in STATIC_SPATIAL if c in FEAT_ALL})
 for c in FEAT_ALL:
     if c in excluded:
         continue
@@ -595,6 +684,18 @@ bad = [c for c in FEATURES if c.startswith("target_") or c in ("h3_cell", "bucke
 check("No target, label, score or identifier column in predictors", not bad, ", ".join(bad) or f"{len(FEATURES)} predictors")
 check("Time identifiers excluded", not set(TIME_IDS) & set(FEATURES))
 check("Location identifiers excluded", CONFIG["USE_LOCATION_IDS"] or not set(LOC_IDS) & set(FEATURES))
+check("Static per-cell spatial features excluded", not set(STATIC_SPATIAL) & set(FEATURES))
+_within_cell = DF.groupby("h3_cell")[[c for c in FEATURES if c.startswith("feat_")]].nunique(dropna=True).max()
+check("No predictor is constant within every cell (would act as a cell ID)",
+      bool((DF.groupby("h3_cell")[FEATURES].nunique(dropna=True).max() > 1).all()),
+      ", ".join(DF.groupby("h3_cell")[FEATURES].nunique(dropna=True).max().loc[lambda x: x <= 1].index) or f"{len(FEATURES)} predictors vary over time")
+check("Growth is finite for every labelled row (zero-count guard)", bool(np.isfinite(LAB["growth"]).all()))
+check("Baseline buckets share the target's coverage era",
+      bool(all(era_of(LAB.loc[i, "target_year"]) == era_of(DF.loc[DF["feat_bucket_index"] == mb, "bucket_start"].dt.year.iloc[0])
+               for i, mb in zip(LAB.index, LAB["max_baseline_index"].fillna(LAB["feat_bucket_index"])))),
+      "ERAS " + str(CONFIG["ERAS"]))
+check("Every CV-fold reference uses only target years before the fold year",
+      all(m["ref_years_max"] < v for v, m in FOLD_REF_META.items()), str(FOLD_REF_META))
 
 # Recompute the history features from the raw target series and compare (alignment / cutoff check).
 G = DF.set_index(["h3_cell", "feat_bucket_index"])["target_count"].where(DF.set_index(["h3_cell", "feat_bucket_index"])["is_observed"])
@@ -632,7 +733,7 @@ check("No predictor is a near-copy of the risk score (|ρ| < 0.95)", max(rho.val
 
 # Target construction.
 check("Baseline uses only buckets <= t-H", bool((LAB["max_baseline_index"] <= LAB["feat_bucket_index"] - H).all()))
-check("Risk-score reference fitted on training rows only",
+check("Final risk-score reference fitted on training rows only",
       REF_META["fitted_on"] == "train" and REF_META["years"][1] <= SPLIT["train_end"].year and REF_META["n"] == int((LAB.partition == "train").sum()),
       f"n={REF_META['n']}, years {REF_META['years']}")
 check("Thresholds fixed in CONFIG, not fitted on any data", True, f"{CONFIG['THRESHOLDS']}")
@@ -660,14 +761,17 @@ The required split is used unchanged: **train ≤ 2023 · validation 2024–2025
 computed on the full chronological grid **before** partitioning, as required. Each row's lags look only
 backwards, so validation rows may use training-period history and nothing flows the other way.
 
-Validation has only one published year, so **hyperparameters are tuned with rolling-origin cross-validation
-inside the training period**. For each fold year *v* in 2018–2022, a model is trained on all training rows
-with target year < *v* and scored on year *v*. The 2024 validation year then serves as an untouched hold-out
-for model comparison. Tuning on 10 validation rows would just fit noise.
+Validation has at most one published year (2024), so **hyperparameters are tuned with rolling-origin
+cross-validation inside the training period**. For each fold year *v* in 2018–2022, a model is trained on all
+training rows with target year < *v* and scored on year *v*. **Labels are per fold:** the ECDF that turns growth
+into Low / Medium / High is fitted on years < *v* only, and both the fold-train and the fold-validation rows are
+labelled with it. If the validation window has labelled rows they serve as an untouched hold-out; **under the
+coverage-break rule 2024 has none** (its baseline window holds only IPC-era years), and the table below says so.
 """)
 code(r"""
 X_COLS = FEATURES
 PART = {p: LAB[LAB["partition"] == p] for p in ["train", "validation", "test"]}
+HAS_VALIDATION = len(PART["validation"]) > 0
 span = []
 for p in ["train", "validation", "test"]:
     lo = {"train": DF["bucket_start"].min(), "validation": SPLIT["val_start"], "test": SPLIT["test_start"]}[p]
@@ -677,12 +781,13 @@ for p in ["train", "validation", "test"]:
     span.append({"partition": p, "required window": f"{lo.date()} → {hi}",
                  "labelled rows": len(g), "cells": g["h3_cell"].nunique(),
                  "target years present": ", ".join(map(str, sorted(g["target_year"].unique()))) or "none",
-                 **{c: int((g["risk_label"] == c).sum()) for c in CLASSES}})
+                 **{c: int((g["risk_label_final"] == c).sum()) for c in CLASSES}})
 SPAN = pd.DataFrame(span).set_index("partition")
 display(SPAN)
 TEST_AVAILABLE = len(PART["test"]) > 0
 missing_years = [y for y in range(SPLIT["val_start"].year, SPLIT["val_end"].year + 1) if y not in set(PART["validation"]["target_year"])]
-show_md(f"* Validation years with no published data: **{missing_years or 'none'}**.\n"
+show_md(f"* Validation years with no labelled row: **{missing_years or 'none'}**"
+        + (" (no hold-out: model comparison uses the rolling-origin backtest only)." if not HAS_VALIDATION else ".") + "\n"
         f"* Test partition: **{len(PART['test'])} labelled rows**. "
         + ("" if TEST_AVAILABLE else "The latest published official year is "
            f"{int(LAB['target_year'].max())}. No 2026 cell-year has an official count, and the 2026 news tables "
@@ -692,12 +797,18 @@ show_md(f"* Validation years with no published data: **{missing_years or 'none'}
 FOLDS = []
 for v in CONFIG["CV_VAL_YEARS"]:
     trn, val = PART["train"][PART["train"]["target_year"] < v], PART["train"][PART["train"]["target_year"] == v]
-    if len(val) == 0:
+    if len(val) == 0 or len(trn) == 0:
         continue
-    complete = set(trn["y"]) == {0, 1, 2}
-    FOLDS.append({"year": v, "train_idx": trn.index, "val_idx": val.index, "complete": complete})
+    ref, sc, _ = fold_ref_labels(v)
+    fy = pd.Series(label_from_score(sc.to_numpy()), index=sc.index).map(LABEL_TO_INT).astype(int)   # fold labels
+    assert (fy.loc[val.index] == LAB.loc[val.index, "y"]).all(), "as-of labels disagree with the fold labels"
+    complete = set(fy.loc[trn.index]) == {0, 1, 2}
+    FOLDS.append({"year": v, "train_idx": trn.index, "val_idx": val.index, "complete": complete, "y": fy, "ref": ref})
 display(pd.DataFrame([{"fold year": f["year"], "train rows": len(f["train_idx"]), "val rows": len(f["val_idx"]),
-                       "all 3 classes in fold-train": f["complete"]} for f in FOLDS]))
+                       "all 3 classes in fold-train": f["complete"], "reference n": len(f["ref"]),
+                       **{f"fold-train {c}": int((f["y"].loc[f["train_idx"]] == i).sum()) for i, c in enumerate(CLASSES)},
+                       **{f"fold-val {c}": int((f["y"].loc[f["val_idx"]] == i).sum()) for i, c in enumerate(CLASSES)}}
+                      for f in FOLDS]))
 FOLDS = [f for f in FOLDS if f["complete"]]
 assert FOLDS, "no usable rolling-origin fold"
 
@@ -706,7 +817,8 @@ for i, f in enumerate(FOLDS):
     ax.scatter(LAB.loc[f["train_idx"], "target_year"].unique(), [i] * LAB.loc[f["train_idx"], "target_year"].nunique(), color="#9BB7D4", s=30)
     ax.scatter([f["year"]], [i], color="#3A6EA5", s=60, marker="s")
 yv = sorted(PART["validation"]["target_year"].unique())
-ax.scatter(yv, [len(FOLDS)] * len(yv), color="#E0A030", s=60, marker="s")
+if len(yv):
+    ax.scatter(yv, [len(FOLDS)] * len(yv), color="#E0A030", s=60, marker="s")
 ax.set_yticks(range(len(FOLDS) + 1), [f"CV fold {f['year']}" for f in FOLDS] + ["validation hold-out"])
 ax.axvline(SPLIT["train_end"].year + 0.5, color="k", ls=":")
 ax.set(title="Chronological design (light = fit, square = evaluate)", xlabel="target year")
@@ -719,7 +831,8 @@ md(r"""
 
 Any useful model must beat simple rules that use the same information:
 * **Majority class**: always predict the most common training label.
-* **Persistence**: predict the cell's most recent label that was available at the cutoff.
+* **Persistence**: predict the cell's most recent label that was available at the cutoff. Backtest folds use that
+  fold's own labels, so the baselines face exactly the same labels as the models.
 * **Cell mode**: predict the cell's most frequent label over its history before the cutoff.
 * **Momentum rule**: apply the score's own ECDF to the last observed annual growth. This is the ECDF fitted
   on training data, applied to information available before the target period.
@@ -742,33 +855,44 @@ def metric_block(y, yhat, proba=None) -> dict:
     return out
 
 
-def prior_labels(df_idx) -> pd.DataFrame:
-    # Baseline rules computed from labels/growth of buckets <= t-H of the same cell only.
+def prior_labels(df_idx, yser, ref) -> pd.DataFrame:
+    # Baseline rules computed from labels/growth of buckets <= t-H of the same cell only. `yser` = labels under the
+    # reference in force for this evaluation (fold reference for the backtest, final reference for validation).
     rows = []
     for i in df_idx:
         r = LAB.loc[i]
         hist = LAB[(LAB["h3_cell"] == r["h3_cell"]) & (LAB["feat_bucket_index"] <= r["feat_bucket_index"] - H)]
+        hist = hist[hist.index.isin(yser.index)]
         last = hist.sort_values("feat_bucket_index").iloc[-1] if len(hist) else None
         rows.append({"idx": i,
-                     "persistence": last["y"] if last is not None else np.nan,
-                     "cell_mode": hist["y"].mode().iloc[0] if len(hist) else np.nan,
-                     "momentum": LABEL_TO_INT[label_from_score(ecdf_score([last["growth"]], REF["baseline_growth"]))[0]]
-                     if last is not None and METHOD == "baseline_growth" else np.nan})
+                     "persistence": yser.loc[last.name] if last is not None else np.nan,
+                     "cell_mode": yser.loc[hist.index].mode().iloc[0] if len(hist) else np.nan,
+                     "momentum": LABEL_TO_INT[label_from_score(ecdf_score([last[SRC_COL[METHOD]]], ref))[0]]
+                     if last is not None else np.nan})
     return pd.DataFrame(rows).set_index("idx")
 
 
-EVAL_SETS = {"backtest": pd.Index(np.concatenate([f["val_idx"] for f in FOLDS])), "validation": PART["validation"].index}
+# (eval rows, labels in force, reference in force, training rows) per evaluation unit
+EVAL_UNITS = {"backtest": [(f["val_idx"], f["y"], f["ref"], f["train_idx"]) for f in FOLDS]}
+if HAS_VALIDATION:
+    EVAL_UNITS["validation"] = [(PART["validation"].index, LAB["y_final"], REF[METHOD], PART["train"].index)]
 base_rows = []
-for name, idx in EVAL_SETS.items():
-    pri = prior_labels(idx)
-    majority = int(LAB.loc[LAB.index.isin(PART["train"].index), "y"].mode().iloc[0])
-    preds = {"majority class": pd.Series(majority, index=idx), **{k: pri[k] for k in ["persistence", "cell_mode", "momentum"]}}
-    for rule, yhat in preds.items():
+for name, units in EVAL_UNITS.items():
+    idx_all, y_true, parts = [], [], []
+    for idx, yser, ref, tr_idx in units:
+        pri = prior_labels(idx, yser, ref)
+        majority = int(yser.loc[tr_idx].mode().iloc[0])
+        parts.append(pd.DataFrame({"majority class": majority, **{k: pri[k] for k in ["persistence", "cell_mode", "momentum"]}}, index=idx))
+        y_true.append(yser.loc[idx])
+    P_ = pd.concat(parts)
+    y_ = pd.concat(y_true)
+    for rule in ["majority class", "persistence", "cell_mode", "momentum"]:
+        yhat = P_[rule]
         ok = yhat.notna()
         if ok.sum() == 0:
             continue
-        mb = metric_block(LAB.loc[idx[ok], "y"], yhat[ok].astype(int))
-        base_rows.append({"eval_set": name, "model": f"baseline: {rule}", "coverage": f"{ok.sum()}/{len(idx)}", **mb})
+        mb = metric_block(y_[ok], yhat[ok].astype(int))
+        base_rows.append({"eval_set": name, "model": f"baseline: {rule}", "coverage": f"{ok.sum()}/{len(P_)}", **mb})
 BASELINES = pd.DataFrame(base_rows)
 BASELINES.round(3)[["eval_set", "model", "coverage", "accuracy", "balanced_accuracy", "macro_f1", "high_recall", "high_precision"]]
 """)
@@ -787,8 +911,10 @@ macro-F1 across folds**, with mean log loss as the tie-break. Macro-F1 weighs ea
 model cannot win by ignoring a minority class.
 """)
 code(r"""
-def to_xy(idx):
-    return LAB.loc[idx, X_COLS], LAB.loc[idx, "y"].to_numpy()
+def to_xy(idx, fold=None):
+    # Labels: the fold's own labels inside cross-validation, the final (train-only) reference otherwise.
+    ys = fold["y"] if (fold is not None and "y" in fold) else LAB["y_final"]
+    return LAB.loc[idx, X_COLS], ys.loc[idx].to_numpy()
 
 
 def full_proba(model, X) -> np.ndarray:
@@ -808,23 +934,37 @@ def make_rf(params, n_jobs=-1):
     return RandomForestClassifier(**params, random_state=SEED, n_jobs=n_jobs)
 
 
-def cv_eval(make, params, fit_kw=None, use_weights=False):
+def cv_eval(make, params, fit_kw=None, use_weights=False, early_pair=None):
+    # early_pair = (make_early, make_fixed): XGBoost early stopping on an INNER chronological split. The latest
+    # training year of the fold is held out to choose the number of trees; the fold's scored year is never used
+    # for stopping. The model is then refitted on all fold-train rows with that fixed number of trees.
     scores, oof, extra = [], [], []
     for f in FOLDS:
-        Xt, yt = to_xy(f["train_idx"])
-        Xv, yv = to_xy(f["val_idx"])
+        Xt, yt = to_xy(f["train_idx"], f)
+        Xv, yv = to_xy(f["val_idx"], f)
         kw = {}
         if use_weights:
             kw["sample_weight"] = compute_sample_weight("balanced", yt)
-        m = make(params)
-        if fit_kw:
-            kw.update(fit_kw(Xv, yv))
-        m.fit(Xt, yt, **kw)
+        if early_pair is not None:
+            yrs = LAB.loc[f["train_idx"], "target_year"].to_numpy()
+            inner_tr, inner_ev = yrs < yrs.max(), yrs == yrs.max()
+            kw_in = {"sample_weight": compute_sample_weight("balanced", yt[inner_tr])} if use_weights else {}
+            m_in = early_pair[0](params)
+            m_in.fit(Xt[inner_tr], yt[inner_tr], eval_set=[(Xt[inner_ev], yt[inner_ev])], verbose=False, **kw_in)
+            best_it = int(m_in.best_iteration)
+            m = early_pair[1](params, best_it + 1)
+            m.fit(Xt, yt, **kw)
+            extra.append(best_it)
+        else:
+            m = make(params)
+            if fit_kw:
+                kw.update(fit_kw(Xv, yv))
+            m.fit(Xt, yt, **kw)
+            extra.append(getattr(m, "best_iteration", None))
         proba = full_proba(m, Xv)
         yhat = proba.argmax(1)
         scores.append(metric_block(yv, yhat, proba))
         oof.append(pd.DataFrame(proba, index=f["val_idx"], columns=["p_low", "p_medium", "p_high"]).assign(fold=f["year"]))
-        extra.append(getattr(m, "best_iteration", None))
     s = pd.DataFrame(scores)
     return s["macro_f1"].mean(), s["log_loss"].mean(), s["macro_f1"].std(), pd.concat(oof), extra
 
@@ -864,13 +1004,15 @@ seed is fixed.
 
 ## 15. XGBoost tuning
 
-32 configurations are sampled with a fixed seed from the grid. In each CV fold **early stopping** monitors the
-fold's own validation year, a training-period year. The final number of trees is the median best iteration
-across folds, so the 2024 hold-out is never used for stopping. Class imbalance is handled through
-`balanced_weights`, a tuned option that sets the sample weights from the training labels.
+32 configurations are sampled with a fixed seed from the grid. In each CV fold **early stopping** uses an
+**inner chronological split**: the latest year of the fold's training rows is held out to pick the number of
+trees, then the model is refitted on all fold-train rows with that many trees. The fold's scored year is never
+used for stopping, and neither is any validation or test year. The final number of trees is the median best
+iteration across folds. Class imbalance is handled through `balanced_weights`, a tuned option that sets the
+sample weights from the training labels.
 
-The search CV scores are optimistic, because the fold year that stops training also scores it. The
-fixed-tree re-score (Section 28, ablation row "chosen features") is the honest CV number.
+The CV scores are still somewhat optimistic because the same folds choose the hyperparameters. The fixed-tree
+re-score (Section 28, ablation row "chosen features") is the cleanest CV number.
 """)
 code(r"""
 def make_xgb(params, n_estimators=None, early=True):
@@ -886,8 +1028,9 @@ xgb_space = [all_xgb[i] for i in rng.choice(len(all_xgb), size=min(CONFIG["XGB_N
 t0 = time.time()
 xgb_res = []
 for params in xgb_space:
-    f1m, ll, f1s, _, iters = cv_eval(lambda p: make_xgb(p), params, fit_kw=lambda Xv, yv: {"eval_set": [(Xv, yv)], "verbose": False},
-                                     use_weights=params["balanced_weights"])
+    f1m, ll, f1s, _, iters = cv_eval(None, params, use_weights=params["balanced_weights"],
+                                     early_pair=(lambda p: make_xgb(p),
+                                                 lambda p, n: make_xgb(p, n_estimators=n, early=False)))
     xgb_res.append({**params, "cv_macro_f1": f1m, "cv_macro_f1_sd": f1s, "cv_log_loss": ll,
                     "n_trees": int(np.median([i + 1 for i in iters]))})
 XGB_SEARCH = pd.DataFrame(xgb_res).sort_values(["cv_macro_f1", "cv_log_loss"], ascending=[False, True]).reset_index(drop=True)
@@ -923,14 +1066,20 @@ md(r"""
 Both models use the same features, target, horizon and partitions. Two out-of-sample views:
 * **Backtest (rolling-origin)**: out-of-fold predictions for 2018–2022. Each year is predicted by a model
   that saw only earlier years.
-* **Validation hold-out (2024)**: predicted by the model trained on all training data (≤ 2023).
+* **Validation hold-out (2024)**: predicted by the model trained on all training data (≤ 2023). It only
+  exists if the validation window has labelled rows. Under the coverage-break rule it has none (Section 10), so
+  every metric below comes from the backtest, and "backtest+validation" equals the backtest.
+* Labels of backtest rows are the **as-of labels** of Section 7 (ECDF fitted on years before the row's year).
 """)
 code(r"""
 PRED = []
 for name, model, oof in [("Random Forest", rf_model, RF_OOF), ("XGBoost", xgb_model, XGB_OOF)]:
-    vp = pd.DataFrame(full_proba(model, LAB.loc[PART["validation"].index, X_COLS]), index=PART["validation"].index,
-                      columns=["p_low", "p_medium", "p_high"]).assign(fold="validation")
-    for subset, df in [("backtest", oof.drop(columns="fold").assign(fold=oof["fold"])), ("validation", vp)]:
+    sets = [("backtest", oof.drop(columns="fold").assign(fold=oof["fold"]))]
+    if HAS_VALIDATION:
+        vp = pd.DataFrame(full_proba(model, LAB.loc[PART["validation"].index, X_COLS]), index=PART["validation"].index,
+                          columns=["p_low", "p_medium", "p_high"]).assign(fold="validation")
+        sets.append(("validation", vp))
+    for subset, df in sets:
         PRED.append(df.assign(model=name, eval_set=subset))
 PRED = pd.concat(PRED)
 PRED = PRED.join(LAB[["h3_cell", "cell_name", "target_year", "bucket_start", "partition", "target_count", "baseline",
@@ -954,8 +1103,9 @@ cols = ["eval_set", "model", "n", "accuracy", "balanced_accuracy", "macro_f1", "
         "high_precision", "cohen_kappa", "mcc", "log_loss"]
 display(COMPARE[cols].sort_values(["eval_set", "macro_f1"], ascending=[True, False]).round(3))
 
-fig, axes = plt.subplots(1, 2, figsize=(15, 4.6), sharey=True)
-for ax, s in zip(axes, ["backtest", "validation"]):
+_sets = [x for x in ["backtest", "validation"] if x in set(COMPARE["eval_set"])]
+fig, axes = plt.subplots(1, len(_sets), figsize=(7.5 * len(_sets), 4.6), sharey=True, squeeze=False)
+for ax, s in zip(axes[0], _sets):
     d = COMPARE[COMPARE["eval_set"] == s].set_index("model")[["accuracy", "balanced_accuracy", "macro_f1", "high_recall", "high_precision"]]
     d.T.plot.bar(ax=ax, rot=20, width=0.8, color=[MODEL_COLORS.get(m, "#BBBBBB") if not m.startswith("baseline") else
                                                  {"baseline: majority class": "#DDDDDD", "baseline: persistence": "#AAAAAA",
@@ -971,8 +1121,8 @@ md(r"""
 ## 17. Model selection
 
 **Rule, fixed before looking at any results:** choose the model with the higher **macro-F1 over all
-out-of-sample predictions**, pooling backtest and validation (60 cell-years). The 2024 hold-out alone has 10
-rows, so a single misclassification moves macro-F1 by roughly 0.1. If the difference is below 0.02, prefer
+out-of-sample predictions**, pooling backtest and validation (validation is empty under the coverage-break rule,
+so this is the backtest). With so few rows a single misclassification moves macro-F1 by roughly 0.1. If the difference is below 0.02, prefer
 the model with the lower log loss on the same predictions. The test partition plays no part.
 """)
 code(r"""
@@ -995,8 +1145,8 @@ md(r"""
 
 * `random_forest_model.pkl` / `xgboost_model.pkl`: fitted on the **training partition only (≤ 2023)**. These
   are the models that produced the validation numbers above.
-* `best_model.pkl`: the selected configuration, **locked** and refitted on **train + validation (≤ 2025, so
-  in practice ≤ 2024)**, for use on future years. The risk-score reference distribution and the thresholds
+* `best_model.pkl`: the selected configuration, **locked** and refitted on **train + validation (≤ 2025; the
+  validation window has no labelled row under the coverage-break rule, so this is the training partition)**, for use on future years. The risk-score reference distribution and the thresholds
   stay fitted on training data only. No hyperparameter, threshold or class weight is re-estimated, and no
   test-period data is used.
 """)
@@ -1442,9 +1592,11 @@ def ap_high(est, X, y):
 
 def cv_permutation(make, fit_weights=False):
     res_ll, res_ap = [], []
-    for k, f in enumerate(FOLDS + [{"year": "validation", "train_idx": PART["train"].index, "val_idx": PART["validation"].index}]):
-        Xt, yt = to_xy(f["train_idx"])
-        Xv, yv = to_xy(f["val_idx"])
+    _units = FOLDS + ([{"year": "validation", "train_idx": PART["train"].index, "val_idx": PART["validation"].index}]
+                      if HAS_VALIDATION else [])
+    for k, f in enumerate(_units):
+        Xt, yt = to_xy(f["train_idx"], f)
+        Xv, yv = to_xy(f["val_idx"], f)
         m = make()
         m.fit(Xt, yt, **({"sample_weight": compute_sample_weight("balanced", yt)} if fit_weights else {}))
         res_ll.append(permutation_importance(m, Xv, yv, scoring=ll_scorer, n_repeats=CONFIG["PERM_REPEATS"], random_state=SEED + k).importances_mean)
@@ -1506,7 +1658,7 @@ show_md("**Potentially redundant pairs among the top 12 (|Spearman ρ| ≥ 0.95)
 # Identifier dependence: does adding location / time IDs change CV performance?
 abl = []
 for label, extra in [("chosen features", []), ("+ location IDs", ["feat_cell_lat", "feat_cell_lon", "feat_cell_area_km2"]),
-                     ("+ time IDs", ["feat_year"])]:
+                     ("+ time IDs", ["feat_year"]), ("+ static spatial features", STATIC_SPATIAL)]:
     X_COLS = FEATURES + extra
     abl.append({"feature set": label, "RF cv_macro_f1": cv_eval(make_rf, RF_BEST)[0],
                 "XGB cv_macro_f1": cv_eval(make_xgb_final, XGB_BEST, use_weights=XGB_BEST["balanced_weights"])[0]})
@@ -1518,8 +1670,8 @@ md(r"""
 **Identifier dependence.** Location and time IDs are excluded from the chosen models, so the models cannot
 depend on them directly. The ablation shows what adding them would do in CV. A large gain would mean the
 target is mostly "which cell / which year", which is a sign of memorisation, not transferable risk patterns.
-The two static spatial-context features (`n_active_neighbors`, `dist_nearest_active_km`) are unique per
-cell, so they could act as partial IDs. Their importance should be read with that in mind.
+The two static spatial-context features (`n_active_neighbors`, `dist_nearest_active_km`) are constant per cell,
+so they are cell IDs in disguise. They are excluded from the chosen models and appear only as the last ablation row.
 """)
 
 # 29 =========================================================================================
@@ -1528,11 +1680,12 @@ md(r"""
 
 The checks are the multiclass Brier score (sum of squared errors over 3 classes), top-label expected
 calibration error (ECE, 5 bins), a reliability diagram for High-vs-rest, and the confidence of High
-predictions. With 60 evaluation rows, reliability bins are coarse, so read them as indicative.
+predictions. With so few evaluation rows, reliability bins are coarse, so read them as indicative.
 
 **Calibration experiment, kept separate from the main results.** One temperature *T* is fitted on the
-**backtest** out-of-fold probabilities (training period) by minimising log loss. It is then applied to the
-**2024 validation** probabilities and compared with the uncalibrated values. Test data is never used. The
+**backtest** out-of-fold probabilities (training period) by minimising log loss. If the validation window has
+labelled rows it is then applied to them and compared with the uncalibrated values; under the coverage-break rule
+there are none, so the temperature is reported but not evaluated out of sample. Test data is never used. The
 exported predictions stay **uncalibrated**.
 """)
 code(r"""
@@ -1565,7 +1718,7 @@ for m, g in EVAL.groupby("model"):
     P, y = g[["p_low", "p_medium", "p_high"]].to_numpy(), g["y"].to_numpy()
     bt, vd = (g["eval_set"] == "backtest").to_numpy(), (g["eval_set"] == "validation").to_numpy()
     T = T_FIT[m] = float(minimize_scalar(lambda t: log_loss(y[bt], temp_scale(P[bt], t), labels=[0, 1, 2]), bounds=(0.2, 10), method="bounded").x)
-    for name, Pv in [("uncalibrated", P[vd]), (f"temperature T={T:.2f}", temp_scale(P[vd], T))]:
+    for name, Pv in ([("uncalibrated", P[vd]), (f"temperature T={T:.2f}", temp_scale(P[vd], T))] if vd.any() else []):
         cal.append({"model": m, "probabilities": name, "eval_rows": "validation 2024", "brier_multiclass": brier_multi(y[vd], Pv),
                     "log_loss": log_loss(y[vd], np.clip(Pv, 1e-6, 1), labels=[0, 1, 2]), "ece_top_label": ece_top(y[vd], Pv)})
     cal.append({"model": m, "probabilities": "uncalibrated", "eval_rows": "backtest+validation", "brier_multiclass": brier_multi(y, P),
@@ -1608,7 +1761,8 @@ for m in MODEL_COLORS:
     a = AUC[(AUC.model == m) & (AUC.eval_set == "all")].iloc[0]
     summ.append({"model": m, "selected": m == BEST_NAME,
                  "cv_macro_f1 (tuning)": (RF_SEARCH if m == "Random Forest" else XGB_SEARCH)["cv_macro_f1"].iloc[0],
-                 "backtest_macro_f1": r.loc["backtest", "macro_f1"], "validation_macro_f1": r.loc["validation", "macro_f1"],
+                 "backtest_macro_f1": r.loc["backtest", "macro_f1"],
+                 "validation_macro_f1": r["macro_f1"].get("validation", np.nan),
                  "pooled_accuracy": r.loc["backtest+validation", "accuracy"],
                  "pooled_balanced_accuracy": r.loc["backtest+validation", "balanced_accuracy"],
                  "pooled_macro_f1": r.loc["backtest+validation", "macro_f1"],
@@ -1621,9 +1775,10 @@ for m in MODEL_COLORS:
                  "missed_high": FA_TOTAL.loc[m, "missed_high"],
                  "test_metrics": "available" if TEST_AVAILABLE else "not available (0 labelled 2026 rows)"})
 MODEL_COMPARISON = pd.DataFrame(summ).set_index("model")
-bestbase = BASELINES[BASELINES.eval_set == "validation"].sort_values("macro_f1", ascending=False).iloc[0]
+_bb_set = "validation" if (BASELINES.eval_set == "validation").any() else "backtest"
+bestbase = BASELINES[BASELINES.eval_set == _bb_set].sort_values("macro_f1", ascending=False).iloc[0]
 display(MODEL_COMPARISON.T)
-show_md(f"Best baseline on validation: **{bestbase['model']}**, macro-F1 {bestbase['macro_f1']:.3f}, "
+show_md(f"Best baseline on {_bb_set}: **{bestbase['model']}**, macro-F1 {bestbase['macro_f1']:.3f}, "
         f"High recall {bestbase['high_recall']:.2f}.")
 """)
 md(r"""
@@ -1643,9 +1798,10 @@ md(r"""
 """)
 code(r"""
 lim = [
-    f"**No 2026 test evaluation.** The selected yearly table has 0 labelled rows in 2026, and validation covers only "
-    f"{', '.join(map(str, sorted(PART['validation']['target_year'].unique())))} (2025 is unpublished). All reliability "
-    f"analysis uses {len(EVAL) // 2} out-of-sample cell-years per model, and backtest scores are optimistic because they also guided tuning.",
+    f"**No 2026 test evaluation and no validation hold-out.** The selected yearly table has 0 labelled rows in 2026, and "
+    f"validation has {len(PART['validation'])} labelled rows (2024 is a new coverage era with no same-era baseline; 2025 is unpublished). "
+    f"All reliability analysis uses {len(EVAL) // 2} out-of-sample cell-years per model (the rolling-origin backtest), and backtest "
+    f"scores are optimistic because they also guided tuning.",
     "**Tiny sample.** 10 cells × ~20 labelled years. Per-cell and per-year metrics rest on 5–10 predictions, so a single error "
     "moves them by 10–20 points. Treat differences under ~0.1 macro-F1 as noise.",
     "**Spatial resolution.** Cells are parent-district centroids, not crime locations, so risk is district-level. H3 maps "
@@ -1654,7 +1810,8 @@ lim = [
     "**Target meaning.** The label ranks a cell's growth over its own recent baseline. It reflects relative change in "
     "*recorded* crime, which also moves with reporting practice, district reorganisation (2016–2017) and the 2024 IPC→BNS "
     "change, not only with actual crime.",
-    "**Distribution shift.** Validation labels are skewed towards Medium/High compared with training, and reporting gaps "
+    "**Coverage breaks.** Growth is only computed inside a coverage era (IPC only to 2014; IPC + SLL 2017–2022; BNS + SLL from "
+    "2024), so 2017 and 2024 cannot be labelled and the latest published year is never evaluated. Reporting gaps "
     "(2015–2016, 2023) stretch baselines over several years.",
     "**Probabilities** are model scores, not calibrated probabilities, and the risk score itself is a percentile rank, not a probability.",
     "**Not a deployment claim.** Retrospective scores do not show that the system would prevent or reduce crime.",
@@ -1724,13 +1881,14 @@ meta_common = {"features": FEATURES, "label_map": LABEL_TO_INT, "risk_method": M
 exports = [
     dump({"model": rf_model, "params": RF_BEST, "trained_on": "train (target years <= 2023)", **meta_common}, "random_forest_model.pkl"),
     dump({"model": xgb_model, "params": {**XGB_BEST, "n_estimators": XGB_TREES}, "trained_on": "train (target years <= 2023)", **meta_common}, "xgboost_model.pkl"),
-    dump({"model": best_model, "name": BEST_NAME, "trained_on": "train + validation (target years <= 2025)",
+    dump({"model": best_model, "name": BEST_NAME, "trained_on": "train + validation (target years <= 2025; validation has no labelled rows under the era rule)",
           "risk_reference_values": REF[METHOD], **meta_common}, "best_model.pkl"),
 ]
 model_cfg = {"selected_model": BEST_NAME, "selection_rule": "pooled backtest+validation macro-F1; log loss if |diff| < 0.02",
              "random_forest": RF_BEST, "xgboost": {**XGB_BEST, "n_estimators": XGB_TREES, "objective": "multi:softprob",
-                                                    "eval_metric": "mlogloss", "early_stopping": "per-fold, training-period years"},
-             "cv_folds": [f["year"] for f in FOLDS], **{k: v for k, v in meta_common.items() if k != "versions"},
+                                                    "eval_metric": "mlogloss", "early_stopping": "inner chronological split inside each CV fold (latest fold-train year)"},
+             "cv_folds": [f["year"] for f in FOLDS], "cv_fold_label_references": FOLD_REF_META, "eras": CONFIG["ERAS"],
+             **{k: v for k, v in meta_common.items() if k != "versions"},
              "versions": versions, "config": CONFIG, "test_available": TEST_AVAILABLE}
 (MODELS / "model_config.json").write_text(json.dumps(model_cfg, indent=2, default=str))
 exports.append("models/model_config.json")
@@ -1778,6 +1936,9 @@ R_METHOD = f'''# Risk-target methodology
 * Method: **{METHOD}**. g_t = ln(y_t / b_t) / Δ_t, where b_t is the mean published count in buckets [t-H-{W}+1, t-H] and Δ_t
   the distance from their centre to t. Score s = F̂_train(g_t), the empirical CDF over {REF_META['n']} training cell-years
   ({REF_META['years'][0]}–{REF_META['years'][1]}), so s ∈ [0, 1].
+* Reference refitted per evaluation: each CV fold uses target years < the fold year ({FOLD_REF_META}); validation, test and the final
+  models use the training partition only. Baseline buckets must be from the target's coverage era ({CONFIG['ERAS']}); growth is
+  undefined for zero counts, and those rows are unlabelled.
 * Labels: Low s ≤ {LO}; Medium {LO} < s ≤ {HI}; High s > {HI}. Thresholds come from CONFIG, not fitted.
 * Meaning: relative risk (growth over the cell's own baseline vs the training distribution). Not absolute intensity, not a probability.
 * Rejected: min–max scaling (unstable, out-of-range for later years); exceedance probability (no defensible predictive distribution

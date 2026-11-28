@@ -10,6 +10,7 @@ Run:  .venv/Scripts/python scripts/build_official_dataset.py
 Outputs (data/official/):
   official_crime_stats.csv     long format: one row per year x police unit x crime head (2001-2014, 2017-2022, 2024)
   telangana_crime_summary.csv  wide format: key crime heads per police unit per year + YoY change
+  total_validation.csv         per unit-year check: sum of counts_toward_total rows vs the official total head
 """
 from __future__ import annotations
 
@@ -399,6 +400,69 @@ def add_descriptive_columns(long: pd.DataFrame) -> pd.DataFrame:
     return out[front + [c for c in out.columns if c not in front]]
 
 
+# --- counts_toward_total: which rows may be summed ---------------------------------------------
+# NCRB tables store totals, parent heads AND their sub-heads side by side, and the women/cyber files
+# repeat heads of the IPC/BNS/SLL tables. Summing every row therefore double counts (docs/data-rules.md
+# R1, R2; docs/adr/0009). `counts_toward_total` is True only for rows that can be added to a total:
+#   1. total heads                      -> False (they are totals): crime_head matches ^total_ or _total$
+#   2. parent heads with sub-heads      -> False (the sub-heads are stored in the same dataset/year/unit)
+#   3. CRIME_AGAINST_WOMEN and CYBER    -> False (views that repeat IPC/BNS/SLL heads)
+#   4. IPC_HISTORICAL/IPC/BNS/SLL leaf heads -> True
+# Rule 2 is an explicit table, checked against the data: dropping these parents makes every
+# 2001-2014 unit-year sum equal the published total head exactly (see total_validation.csv).
+TOTAL_HEAD_RE = r"^total_|_total$"
+VIEW_DATASETS = {"CRIME_AGAINST_WOMEN", "CYBER"}
+# IPC_HISTORICAL parent heads, by year range -> heads whose sub-heads are also stored.
+HIST_PARENT_HEADS = {
+    # 2001-2013 (30 heads): rape = other_rape + custodial_rape; kidnapping_abduction = its two sub-heads;
+    # theft = auto_theft + other_theft
+    (2001, 2013): ["rape", "kidnapping_abduction", "theft"],
+    # 2014 (88 heads): nested heads. kidnapping_abduction_total (also a total head) is the sum of
+    # kidnapping_abduction + 4 sub-heads, so it is dropped but `kidnapping_abduction` itself is a leaf here.
+    (2014, 2014): [
+        "assault_on_women_with_intent_to_outrage_her_modesty", "causing_death_by_negligence",
+        "counterfeit_currency_bank_notes", "counterfeiting", "criminal_trespass_burglary", "dacoity",
+        "grievous_hurt", "insult_to_the_modesty_of_women", "offences_against_state",
+        "offences_promoting_enmity_between_different_groups", "rape", "rape_other_than_custodial",
+        "riots", "riots_caste_conflict", "theft",
+    ],
+}
+# 2017+ IPC/BNS/SLL tables list leaf heads only (no total or parent column); there is no official
+# total to validate them against, so they are summed as stored.
+IPC_FAMILY = ["IPC_HISTORICAL", "IPC", "BNS"]  # datasets validated against an official total head
+OFFICIAL_TOTAL_HEADS = ["total_ipc_crimes", "total_cognizable_ipc_crimes"]
+
+
+def add_counts_toward_total(long: pd.DataFrame) -> pd.DataFrame:
+    is_total = long["crime_head"].str.contains(TOTAL_HEAD_RE, regex=True)
+    is_view = long["dataset"].isin(VIEW_DATASETS)
+    is_parent = pd.Series(False, index=long.index)
+    for (y0, y1), heads in HIST_PARENT_HEADS.items():
+        is_parent |= (long["dataset"] == "IPC_HISTORICAL") & long["year"].between(y0, y1) & long["crime_head"].isin(heads)
+    out = long.copy()
+    out["counts_toward_total"] = ~(is_total | is_parent | is_view)
+    return out
+
+
+def build_total_validation(long: pd.DataFrame) -> pd.DataFrame:
+    """Per police unit and year: sum of counts_toward_total rows (IPC family only) vs the official total head."""
+    fam = long[long["dataset"].isin(IPC_FAMILY)]
+    keys = ["year", "police_unit"]
+    comp = fam[fam["counts_toward_total"]].groupby(keys, as_index=False)["cases"].sum().rename(columns={"cases": "computed_sum"})
+    off = (fam[fam["crime_head"].isin(OFFICIAL_TOTAL_HEADS)].groupby(keys, as_index=False)["cases"].sum()
+           .rename(columns={"cases": "official_total"}))
+    v = comp.merge(off, on=keys, how="left")
+    # statewide row = sum of units, compared with the sum of the unit official totals (only if every unit has one)
+    st = v.groupby("year", as_index=False).agg(computed_sum=("computed_sum", "sum"),
+                                              official_total=("official_total", lambda s: s.sum(min_count=len(s))))
+    st["police_unit"] = "ALL UNITS (sum)"
+    v = pd.concat([v, st[v.columns]], ignore_index=True)
+    v["diff_pct"] = ((v["computed_sum"] - v["official_total"]) / v["official_total"] * 100).round(4)
+    v["ok"] = pd.array([pd.NA if pd.isna(d) else bool(abs(d) <= 1.0) for d in v["diff_pct"]], dtype="boolean")
+    v["note"] = v["official_total"].map(lambda t: "" if pd.notna(t) else "no official total available")
+    return v.sort_values(["year", "police_unit"]).reset_index(drop=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--download", action="store_true", help="re-download raw NCRB files first")
@@ -410,8 +474,13 @@ def main() -> None:
     current = load_telangana()
     long = (pd.concat([load_historical()[current.columns], current], ignore_index=True)
             .sort_values(["year", "police_unit", "dataset", "crime_head"]).reset_index(drop=True))
-    long = add_descriptive_columns(long)
+    long = add_counts_toward_total(add_descriptive_columns(long))
     long.to_csv(OUT / "official_crime_stats.csv", index=False)
+    validation = build_total_validation(long)
+    validation.to_csv(OUT / "total_validation.csv", index=False)
+    checked = validation[validation["ok"].notna() & (validation["police_unit"] != "ALL UNITS (sum)")]
+    print(f"total_validation.csv: {int(checked['ok'].sum())}/{len(checked)} unit-years within 1% of the official total; "
+          f"{int(validation['official_total'].isna().sum())} rows have no official total")
     summary = build_summary(long)
     summary.to_csv(OUT / "telangana_crime_summary.csv", index=False)
     print(f"official_crime_stats.csv: {len(long):,} rows | telangana_crime_summary.csv: {len(summary):,} rows")

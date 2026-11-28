@@ -1,0 +1,11 @@
+month,source,requests,failed_requests,splits,fetched,kept,new
+2024-01,google_news,20,0,3,481,92,43
+2024-02,google_news,22,0,4,601,158,64
+2024-03,google_news,20,0,3,464,143,18
+2024-04,google_news,14,0,0,209,70,39
+2024-05,google_news,14,0,0,170,45,32
+2024-06,google_news,24,0,5,624,219,81
+2024-07,google_news,14,0,0,217,110,75
+2024-08,google_news,20,0,3,477,159,82
+2024-09,google_news,28,0,7,793,255,86
+2024-10,google_news,24,0,5,681,216,89

@@ -16,7 +16,8 @@
     "victim_age_group": "category",
     "place_of_occurrence": "category",
     "cases": "Int32",
-    "source_file": "category"
+    "source_file": "category",
+    "counts_toward_total": "bool"
   },
   "telangana_crime_summary_clean.csv": {
     "year": "Int16",

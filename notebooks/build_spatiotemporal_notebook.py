@@ -217,12 +217,14 @@ print(f"{unit_geo['police_unit'].nunique()} police units -> {len(parent_coords)}
       f"units without coordinates: {missing_units or 'none'}")
 
 # category coverage: which categories NCRB published in which year (needed to tell 0 from 'not reported')
-CATEGORY_COVERAGE = (off_raw[off_raw["crime_category"] != "Total / subtotal"]
+# Only rows with counts_toward_total are summed: total_* heads, parent heads whose sub-heads are also stored and
+# the CRIME_AGAINST_WOMEN / CYBER views are excluded (docs/data-rules.md R1, R2; docs/adr/0009).
+CATEGORY_COVERAGE = (off_raw[off_raw["counts_toward_total"]]
                      .groupby(["year", "crime_category"]).size().unstack(fill_value=0) > 0)
 """)
 code(r"""
 # ---- Official records: one row per (year, police unit, crime head, victim/place attributes) with cases > 0 ----
-off = off_raw[(off_raw["crime_category"] != "Total / subtotal") & (off_raw["cases"] > 0)].copy()
+off = off_raw[off_raw["counts_toward_total"] & (off_raw["cases"] > 0)].copy()
 off = off.merge(unit_geo[["police_unit"] + geo_cols], on="police_unit", how="left", validate="many_to_one")
 key = off[["year", "police_unit", "dataset", "crime_head", "victim_gender", "victim_age_group",
            "place_of_occurrence"]].astype(str).agg("|".join, axis=1)
@@ -271,14 +273,52 @@ Only **local, verifiable administrative data** is used. No geocoding service is 
 code(r"""
 # locality / new-district name -> parent (pre-2016) district.  Reviewed administrative mapping.
 ADMIN_ALIASES = {
+    # --- Cyberabad / Rachakonda-side suburbs and mandals: Ranga Reddy district before 2016 ---
     "Rangareddy": "Ranga Reddy", "Medchal": "Ranga Reddy", "Malkajgiri": "Ranga Reddy", "Keesara": "Ranga Reddy",
     "Shamshabad": "Ranga Reddy", "Chevella": "Ranga Reddy", "Gachibowli": "Ranga Reddy", "Madhapur": "Ranga Reddy",
     "HITEC City": "Ranga Reddy", "Vanasthalipuram": "Ranga Reddy", "Cyberabad": "Ranga Reddy",
-    "Rachakonda": "Ranga Reddy", "Secunderabad": "Hyderabad", "Chikkadpally": "Hyderabad",
+    "Rachakonda": "Ranga Reddy",   # NCRB Rachakonda -> Ranga Reddy as documented (data rules R7)
+    "Kondapur": "Ranga Reddy", "Kukatpally": "Ranga Reddy", "Miyapur": "Ranga Reddy", "Chandanagar": "Ranga Reddy",
+    "KPHB": "Ranga Reddy", "LB Nagar": "Ranga Reddy", "L.B. Nagar": "Ranga Reddy", "Uppal": "Ranga Reddy",
+    "Hayathnagar": "Ranga Reddy", "Nacharam": "Ranga Reddy", "Ghatkesar": "Ranga Reddy", "Kompally": "Ranga Reddy",
+    "Alwal": "Ranga Reddy", "Rajendranagar": "Ranga Reddy", "Narsingi": "Ranga Reddy", "Manikonda": "Ranga Reddy",
+    "Kokapet": "Ranga Reddy", "Nanakramguda": "Ranga Reddy", "Financial District": "Ranga Reddy",
+    "Bachupally": "Ranga Reddy", "Bachupalli": "Ranga Reddy", "Nizampet": "Ranga Reddy",
+    "Quthbullapur": "Ranga Reddy", "Jeedimetla": "Ranga Reddy", "Balanagar": "Ranga Reddy",
+    "Moosapet": "Ranga Reddy", "Kushaiguda": "Ranga Reddy", "Saroornagar": "Ranga Reddy", "Meerpet": "Ranga Reddy",
+    "Pahadishareef": "Ranga Reddy", "Shamirpet": "Ranga Reddy", "Ibrahimpatnam": "Ranga Reddy",
+    "Maheshwaram": "Ranga Reddy", "Tukkuguda": "Ranga Reddy", "Raidurg": "Ranga Reddy",
+    "Serilingampally": "Ranga Reddy", "Lingampally": "Ranga Reddy", "Dundigal": "Ranga Reddy",
+    "Bollaram": "Ranga Reddy", "Pet Basheerabad": "Ranga Reddy", "Jawaharnagar": "Ranga Reddy",
+    "Attapur": "Ranga Reddy", "Future City": "Ranga Reddy", "Vikarabad": "Ranga Reddy",
+    # --- Hyderabad city (old Hyderabad district) ---
+    "Secunderabad": "Hyderabad", "Chikkadpally": "Hyderabad", "Banjara Hills": "Hyderabad",
+    "Jubilee Hills": "Hyderabad", "Ameerpet": "Hyderabad", "Begumpet": "Hyderabad", "Punjagutta": "Hyderabad",
+    "Somajiguda": "Hyderabad", "Charminar": "Hyderabad", "Old City": "Hyderabad", "Falaknuma": "Hyderabad",
+    "Chandrayangutta": "Hyderabad", "Santoshnagar": "Hyderabad", "Malakpet": "Hyderabad", "Tarnaka": "Hyderabad",
+    "Bowenpally": "Hyderabad", "Musheerabad": "Hyderabad", "Abids": "Hyderabad", "Koti": "Hyderabad",
+    "Nampally": "Hyderabad", "Mehdipatnam": "Hyderabad", "Tolichowki": "Hyderabad", "Golconda": "Hyderabad",
+    "Langar Houz": "Hyderabad", "Amberpet": "Hyderabad", "Narayanguda": "Hyderabad", "Himayatnagar": "Hyderabad",
+    "Basheerbagh": "Hyderabad", "Lakdikapul": "Hyderabad", "Khairatabad": "Hyderabad", "Saifabad": "Hyderabad",
+    "Marredpally": "Hyderabad", "Trimulgherry": "Hyderabad", "Lalaguda": "Hyderabad", "Chilkalguda": "Hyderabad",
+    "Gopalapuram": "Hyderabad", "Kachiguda": "Hyderabad", "Bahadurpura": "Hyderabad", "Kalapathar": "Hyderabad",
+    "Dabeerpura": "Hyderabad", "Mirchowk": "Hyderabad", "Hussaini Alam": "Hyderabad", "Shalibanda": "Hyderabad",
+    "Kamatipura": "Hyderabad", "Chatrinaka": "Hyderabad", "Reinbazar": "Hyderabad", "Dhoolpet": "Hyderabad",
+    "Begum Bazaar": "Hyderabad", "Asifnagar": "Hyderabad", "Humayun Nagar": "Hyderabad", "Masab Tank": "Hyderabad",
+    "Film Nagar": "Hyderabad",
+    # --- post-2016 districts and towns -> their pre-2016 parent district ---
     "Hanamkonda": "Warangal", "Kazipet": "Warangal", "Mancherial": "Adilabad", "Asifabad": "Adilabad",
     "Kothagudem": "Khammam", "Gadwal": "Mahabubnagar", "Bhupalpally": "Warangal", "Jagtial": "Karimnagar",
-    "Ramagundam": "Karimnagar", "Sircilla": "Karimnagar", "Bhuvanagiri": "Ranga Reddy", "Yadadri": "Ranga Reddy",
+    "Ramagundam": "Karimnagar", "Sircilla": "Karimnagar", "Mahbubnagar": "Mahabubnagar",
+    "Kumram Bheem": "Adilabad", "Komaram Bheem": "Adilabad", "Jayashankar Bhupalpally": "Warangal", "Patancheru": "Medak", "Zaheerabad": "Medak",
+    "Shadnagar": "Mahabubnagar", "Jadcherla": "Mahabubnagar", "Manuguru": "Khammam", "Miryalaguda": "Nalgonda",
+    "Kodad": "Nalgonda", "Bodhan": "Nizamabad", "Bellampalli": "Adilabad",
+    # Bhongir (Yadadri Bhuvanagiri) was part of Nalgonda before 2016, NOT Ranga Reddy (an earlier version was wrong)
+    "Bhuvanagiri": "Nalgonda", "Yadadri": "Nalgonda", "Yadadri Bhuvanagiri": "Nalgonda",
 }
+# Places in backend/ingestion/common.py TELANGANA_PLACES left UNMAPPED on purpose (not confident which pre-2016
+# district they sat in, so the record keeps its text place but gets no point): Dilsukhnagar, Habsiguda, Bolarum,
+# Sanathnagar, Erragadda, Borabanda, Sainikpuri, ECIL, Bandlaguda, Kothapet. "Telangana" is state level (no point).
 district_to_parent = dict(unit_geo[["district_name", "parent_district_pre2016"]].drop_duplicates().values)
 district_to_parent.update({p: p for p in parent_coords.index})
 STATE_LEVEL = {"Telangana"}
@@ -763,21 +803,20 @@ bucket can mean two different things, and they are kept apart:
 | Source not collecting / not published (NCRB 2015, 2016, 2023; news before continuous coverage) | **NaN** | False |
 | A category NCRB did not publish that year (e.g. cyber crime before 2017) | category column **NaN** | True |
 
-**News coverage window.** RSS feeds only keep recent items. The window is therefore the longest run of
-consecutive days with at least one article, ending on the last collected day. Articles before it stay in the
-indexed file but are outside the grid. The last day is partial (collection stopped mid-day). Its
+**News coverage window.** RSS feeds only keep recent items. The window is therefore the full span from the
+first to the last article date. Days inside the span with no article are true zeros (collection was running);
+nothing before the first article is assumed. Every valid article lies inside the grid. The last day is partial (collection stopped mid-day). Its
 `coverage_fraction` < 1 marks it, and weekly/monthly buckets get the share of their days that was observed.
 
 The grid size is checked against `MAX_GRID_ROWS` **before** the Cartesian product is built.
 """)
 code(r"""
 def news_observation_window(recs: pd.DataFrame) -> tuple[pd.Timestamp, pd.Timestamp, float]:
+    # Full span from the first to the last article day. A day inside the span with no article is a true zero
+    # (the feeds were collecting); the earlier version kept only the last unbroken run of days, so one quiet
+    # day discarded all earlier history.
     days = recs["bucket_time"].dt.normalize()
-    present = set(days)
-    last = days.max()
-    start = last
-    while start - pd.Timedelta(days=1) in present:
-        start -= pd.Timedelta(days=1)
+    start, last = days.min(), days.max()
     last_ts = recs["bucket_time"].max()
     last_day_fraction = round((last_ts - last).total_seconds() / 86400, 3)
     return start, last, last_day_fraction
@@ -1409,9 +1448,19 @@ for name, f in FEATURES.items():
     v(name, "identifiers have no NaN", f[["h3_cell", "bucket_start", "freq"]].notna().all().all())
 v("records", "every valid record has an H3 cell", records.loc[records.geo_status.eq("valid"), H3_COL].notna().all())
 v("records", "no H3 cell on an invalid record", records.loc[~records.geo_status.eq("valid"), H3_COL].isna().all())
-v("records", "official cases preserved",
-  official_valid["incident_count"].sum() == ST["yearly"]["count_total"].sum(),
-  f"{official_valid['incident_count'].sum():,} cases")
+# Independent reference: recompute from the uncleaned source file and the official total heads, not from our own sums.
+src = pd.read_csv(ROOT / "data" / "official" / "official_crime_stats.csv",
+                  usecols=["year", "dataset", "crime_head", "cases", "counts_toward_total"])
+src_by_year = src[src["counts_toward_total"]].groupby("year")["cases"].sum()
+grid_by_year = ST["yearly"].groupby("year")["count_total"].sum()
+v("records", "official yearly count_total == counts_toward_total sum of source file",
+  (grid_by_year.reindex(src_by_year.index).fillna(0).astype(int) == src_by_year).all(),
+  f"{int(grid_by_year.sum()):,} cases over {len(grid_by_year)} years")
+tot_heads = src[src["crime_head"].isin(["total_ipc_crimes", "total_cognizable_ipc_crimes"])].groupby("year")["cases"].sum()
+hist_years = [y for y in tot_heads.index if y in grid_by_year.index]
+v("records", "2001-2014 yearly count_total == official total head (<=1%)",
+  all(abs(grid_by_year[y] - tot_heads[y]) / tot_heads[y] <= 0.01 for y in hist_years),
+  "; ".join(f"{y}: {int(grid_by_year[y]):,} vs {int(tot_heads[y]):,}" for y in hist_years[:3]) + " ...")
 validation = pd.DataFrame(val)
 display(validation)
 assert validation["passed"].all(), validation[~validation["passed"]]
