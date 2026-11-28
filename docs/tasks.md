@@ -10,9 +10,9 @@ Statuses: `todo` · `doing` · `blocked` · `review` · `done`
 
 | ID | WS | Task | Depends | Owner | Status | Done when | Verified by |
 |---|---|---|---|---|---|---|---|
-| A-1 | A | Backend: models, seed, all routes in `docs/api-contract.md`, API tests | — | app owner | doing | `pytest tests/test_api.py` green; seed prints row counts | |
-| A-2 | A | Pages: Live Map, Alerts, Trends, Model Lab, Methodology | A-1 | app owner | doing | build + lint pass; browser walkthrough | |
-| A-3 | A | Apply the master-plan corrections (data rules, schema fields, `official_reference`, ingest indicator) | A-1 | app owner | todo | Corrections A.1–A.5 in `docs/PLAN.md` met | |
+| A-1 | A | Backend: models, seed, all routes in `docs/api-contract.md`, API tests | — | app owner | done | `pytest tests/test_api.py` green; seed prints row counts | `pytest` 33 passed; seed prints row counts (4 s) |
+| A-2 | A | Pages: Live Map, Alerts, Trends, Model Lab, Methodology | A-1 | app owner | done | build + lint pass; browser walkthrough | build + lint pass; browser walkthrough of all 6 pages at 1440 px and 375 px (no overflow) |
+| A-3 | A | Apply the master-plan corrections (data rules, schema fields, `official_reference`, ingest indicator) | A-1 | app owner | done | Corrections A.1–A.5 in `docs/PLAN.md` met | A.1–A.5 checked: contract rules, jsonl fallback, `/api/official-reference` (16 rows, blanks null), ingest indicator, confirmed+likely default |
 | A-4 | A | Re-seed with corrected official outputs and extracted incidents | H-3, C-3 | app owner | todo | UI numbers match the regenerated files | |
 | B-1 | B | Ingestion fixes: title-suffix bug, over-broad terms, missing places, out-of-state rejects, tests | — | lead | todo | New tests pass; re-filtering the 65 articles drops the known false positives | |
 | B-2 | B | Resolve Google News redirect URLs + fetch full text (cached) | B-1 | lead | todo | ≥ 80% of articles have `full_text` | |
