@@ -1,0 +1,399 @@
+year,police_unit,computed_sum,official_total,diff_pct,ok,note
+2001,ALL UNITS (sum),59977,59977.0,0.0,True,
+2001,Adilabad,4154,4154.0,0.0,True,
+2001,Hyderabad Commissionerate,11831,11831.0,0.0,True,
+2001,Karimnagar,5811,5811.0,0.0,True,
+2001,Khammam,4582,4582.0,0.0,True,
+2001,Mahabubnagar,4819,4819.0,0.0,True,
+2001,Medak,3532,3532.0,0.0,True,
+2001,Nalgonda,5002,5002.0,0.0,True,
+2001,Nizamabad,3621,3621.0,0.0,True,
+2001,Railway Police Secunderabad,439,439.0,0.0,True,
+2001,Ranga Reddy,9867,9867.0,0.0,True,
+2001,Warangal,6319,6319.0,0.0,True,
+2002,ALL UNITS (sum),68532,68532.0,0.0,True,
+2002,Adilabad,4675,4675.0,0.0,True,
+2002,Hyderabad Commissionerate,14413,14413.0,0.0,True,
+2002,Karimnagar,7086,7086.0,0.0,True,
+2002,Khammam,5646,5646.0,0.0,True,
+2002,Mahabubnagar,5354,5354.0,0.0,True,
+2002,Medak,4208,4208.0,0.0,True,
+2002,Nalgonda,5290,5290.0,0.0,True,
+2002,Nizamabad,4417,4417.0,0.0,True,
+2002,Railway Police Secunderabad,444,444.0,0.0,True,
+2002,Ranga Reddy,10602,10602.0,0.0,True,
+2002,Warangal,6397,6397.0,0.0,True,
+2003,ALL UNITS (sum),78202,78202.0,0.0,True,
+2003,Adilabad,4881,4881.0,0.0,True,
+2003,Cyberabad Commissionerate,10305,10305.0,0.0,True,
+2003,Hyderabad Commissionerate,20252,20252.0,0.0,True,
+2003,Karimnagar,7709,7709.0,0.0,True,
+2003,Khammam,5179,5179.0,0.0,True,
+2003,Mahabubnagar,5390,5390.0,0.0,True,
+2003,Medak,4818,4818.0,0.0,True,
+2003,Nalgonda,5651,5651.0,0.0,True,
+2003,Nizamabad,4674,4674.0,0.0,True,
+2003,Railway Police Secunderabad,536,536.0,0.0,True,
+2003,Ranga Reddy,1980,1980.0,0.0,True,
+2003,Warangal,6827,6827.0,0.0,True,
+2004,ALL UNITS (sum),78335,78335.0,0.0,True,
+2004,Adilabad,5011,5011.0,0.0,True,
+2004,Cyberabad Commissionerate,9911,9911.0,0.0,True,
+2004,Hyderabad Commissionerate,18868,18868.0,0.0,True,
+2004,Karimnagar,8048,8048.0,0.0,True,
+2004,Khammam,5928,5928.0,0.0,True,
+2004,Mahabubnagar,4545,4545.0,0.0,True,
+2004,Medak,4789,4789.0,0.0,True,
+2004,Nalgonda,6009,6009.0,0.0,True,
+2004,Nizamabad,4804,4804.0,0.0,True,
+2004,Railway Police Secunderabad,465,465.0,0.0,True,
+2004,Ranga Reddy,2240,2240.0,0.0,True,
+2004,Warangal,7717,7717.0,0.0,True,
+2005,ALL UNITS (sum),79615,79615.0,0.0,True,
+2005,Adilabad,5033,5033.0,0.0,True,
+2005,Cyberabad Commissionerate,12079,12079.0,0.0,True,
+2005,Hyderabad Commissionerate,17276,17276.0,0.0,True,
+2005,Karimnagar,8875,8875.0,0.0,True,
+2005,Khammam,5757,5757.0,0.0,True,
+2005,Mahabubnagar,5624,5624.0,0.0,True,
+2005,Medak,4024,4024.0,0.0,True,
+2005,Nalgonda,6570,6570.0,0.0,True,
+2005,Nizamabad,5059,5059.0,0.0,True,
+2005,Railway Police Secunderabad,508,508.0,0.0,True,
+2005,Ranga Reddy,2127,2127.0,0.0,True,
+2005,Warangal,6683,6683.0,0.0,True,
+2006,ALL UNITS (sum),87630,87630.0,0.0,True,
+2006,Adilabad,6122,6122.0,0.0,True,
+2006,Cyberabad Commissionerate,14226,14226.0,0.0,True,
+2006,Hyderabad Commissionerate,17295,17295.0,0.0,True,
+2006,Karimnagar,8141,8141.0,0.0,True,
+2006,Khammam,5961,5961.0,0.0,True,
+2006,Mahabubnagar,6320,6320.0,0.0,True,
+2006,Medak,5602,5602.0,0.0,True,
+2006,Nalgonda,7933,7933.0,0.0,True,
+2006,Nizamabad,5812,5812.0,0.0,True,
+2006,Railway Police Secunderabad,311,311.0,0.0,True,
+2006,Ranga Reddy,2028,2028.0,0.0,True,
+2006,Warangal,7879,7879.0,0.0,True,
+2007,ALL UNITS (sum),87607,87607.0,0.0,True,
+2007,Adilabad,5685,5685.0,0.0,True,
+2007,Cyberabad Commissionerate,14236,14236.0,0.0,True,
+2007,Hyderabad Commissionerate,17391,17391.0,0.0,True,
+2007,Karimnagar,8535,8535.0,0.0,True,
+2007,Khammam,6215,6215.0,0.0,True,
+2007,Mahabubnagar,6389,6389.0,0.0,True,
+2007,Medak,6070,6070.0,0.0,True,
+2007,Nalgonda,7960,7960.0,0.0,True,
+2007,Nizamabad,5178,5178.0,0.0,True,
+2007,Railway Police Secunderabad,445,445.0,0.0,True,
+2007,Ranga Reddy,2170,2170.0,0.0,True,
+2007,Warangal,7333,7333.0,0.0,True,
+2008,ALL UNITS (sum),88249,88249.0,0.0,True,
+2008,Adilabad,5300,5300.0,0.0,True,
+2008,Cyberabad Commissionerate,14173,14173.0,0.0,True,
+2008,Hyderabad Commissionerate,18567,18567.0,0.0,True,
+2008,Karimnagar,8337,8337.0,0.0,True,
+2008,Khammam,5834,5834.0,0.0,True,
+2008,Mahabubnagar,6661,6661.0,0.0,True,
+2008,Medak,5989,5989.0,0.0,True,
+2008,Nalgonda,8026,8026.0,0.0,True,
+2008,Nizamabad,5709,5709.0,0.0,True,
+2008,Railway Police Secunderabad,476,476.0,0.0,True,
+2008,Ranga Reddy,2419,2419.0,0.0,True,
+2008,Warangal,6758,6758.0,0.0,True,
+2009,ALL UNITS (sum),88598,88598.0,0.0,True,
+2009,Adilabad,5312,5312.0,0.0,True,
+2009,Cyberabad Commissionerate,14841,14841.0,0.0,True,
+2009,Hyderabad Commissionerate,17840,17840.0,0.0,True,
+2009,Karimnagar,7902,7902.0,0.0,True,
+2009,Khammam,6228,6228.0,0.0,True,
+2009,Mahabubnagar,6972,6972.0,0.0,True,
+2009,Medak,5887,5887.0,0.0,True,
+2009,Nalgonda,8617,8617.0,0.0,True,
+2009,Nizamabad,4890,4890.0,0.0,True,
+2009,Railway Police Secunderabad,588,588.0,0.0,True,
+2009,Ranga Reddy,2042,2042.0,0.0,True,
+2009,Warangal,7479,7479.0,0.0,True,
+2010,ALL UNITS (sum),85638,85638.0,0.0,True,
+2010,Adilabad,4955,4955.0,0.0,True,
+2010,Cyberabad Commissionerate,16348,16348.0,0.0,True,
+2010,Hyderabad Commissionerate,17549,17549.0,0.0,True,
+2010,Karimnagar,8320,8320.0,0.0,True,
+2010,Khammam,5571,5571.0,0.0,True,
+2010,Mahabubnagar,6704,6704.0,0.0,True,
+2010,Medak,5269,5269.0,0.0,True,
+2010,Nalgonda,7736,7736.0,0.0,True,
+2010,Nizamabad,5815,5815.0,0.0,True,
+2010,Railway Police Secunderabad,462,462.0,0.0,True,
+2010,Ranga Reddy,1676,1676.0,0.0,True,
+2010,Warangal,2717,2717.0,0.0,True,
+2010,Warangal Urban,2516,2516.0,0.0,True,
+2011,ALL UNITS (sum),90410,90410.0,0.0,True,
+2011,Adilabad,5121,5121.0,0.0,True,
+2011,Cyberabad Commissionerate,17645,17645.0,0.0,True,
+2011,Hyderabad Commissionerate,15657,15657.0,0.0,True,
+2011,Karimnagar,8973,8973.0,0.0,True,
+2011,Khammam,5961,5961.0,0.0,True,
+2011,Mahabubnagar,6675,6675.0,0.0,True,
+2011,Medak,5669,5669.0,0.0,True,
+2011,Nalgonda,7640,7640.0,0.0,True,
+2011,Nizamabad,6391,6391.0,0.0,True,
+2011,Railway Police Secunderabad,573,573.0,0.0,True,
+2011,Ranga Reddy,1792,1792.0,0.0,True,
+2011,Warangal,4516,4516.0,0.0,True,
+2011,Warangal Urban,3797,3797.0,0.0,True,
+2012,ALL UNITS (sum),93059,93059.0,0.0,True,
+2012,Adilabad,5710,5710.0,0.0,True,
+2012,Cyberabad Commissionerate,17979,17979.0,0.0,True,
+2012,Hyderabad Commissionerate,15992,15992.0,0.0,True,
+2012,Karimnagar,8991,8991.0,0.0,True,
+2012,Khammam,6041,6041.0,0.0,True,
+2012,Mahabubnagar,6485,6485.0,0.0,True,
+2012,Medak,6070,6070.0,0.0,True,
+2012,Nalgonda,8934,8934.0,0.0,True,
+2012,Nizamabad,5542,5542.0,0.0,True,
+2012,Railway Police Secunderabad,916,916.0,0.0,True,
+2012,Ranga Reddy,2094,2094.0,0.0,True,
+2012,Warangal,4722,4722.0,0.0,True,
+2012,Warangal Urban,3583,3583.0,0.0,True,
+2013,ALL UNITS (sum),108171,108171.0,0.0,True,
+2013,Adilabad,6381,6381.0,0.0,True,
+2013,Cyberabad Commissionerate,19992,19992.0,0.0,True,
+2013,Hyderabad Commissionerate,16355,16355.0,0.0,True,
+2013,Karimnagar,8836,8836.0,0.0,True,
+2013,Khammam,10607,10607.0,0.0,True,
+2013,Mahabubnagar,8092,8092.0,0.0,True,
+2013,Medak,7054,7054.0,0.0,True,
+2013,Nalgonda,10291,10291.0,0.0,True,
+2013,Nizamabad,7662,7662.0,0.0,True,
+2013,Railway Police Secunderabad,849,849.0,0.0,True,
+2013,Ranga Reddy,2191,2191.0,0.0,True,
+2013,Warangal,5421,5421.0,0.0,True,
+2013,Warangal Urban,4440,4440.0,0.0,True,
+2014,ALL UNITS (sum),106830,106830.0,0.0,True,
+2014,Adilabad,6036,6036.0,0.0,True,
+2014,Cyberabad Commissionerate,19311,19311.0,0.0,True,
+2014,Hyderabad Commissionerate,18940,18940.0,0.0,True,
+2014,Karimnagar,9382,9382.0,0.0,True,
+2014,Khammam,11022,11022.0,0.0,True,
+2014,Mahabubnagar,7533,7533.0,0.0,True,
+2014,Medak,6931,6931.0,0.0,True,
+2014,Nalgonda,9254,9254.0,0.0,True,
+2014,Nizamabad,7053,7053.0,0.0,True,
+2014,Railway Police Secunderabad,860,860.0,0.0,True,
+2014,Ranga Reddy,2309,2309.0,0.0,True,
+2014,Warangal,4407,4407.0,0.0,True,
+2014,Warangal Urban,3792,3792.0,0.0,True,
+2017,ALL UNITS (sum),119858,,,,no official total available
+2017,Adilabad,1727,,,,no official total available
+2017,Bhadradri Kothagudem,3862,,,,no official total available
+2017,Cyberabad Commissionerate,20063,,,,no official total available
+2017,Hyderabad Commissionerate,14462,,,,no official total available
+2017,Jagitial,2218,,,,no official total available
+2017,Jayashankar Bhupalapally,2227,,,,no official total available
+2017,Jogulamba Gadwal,1649,,,,no official total available
+2017,Kamareddy,1891,,,,no official total available
+2017,Karimnagar Commissionerate,3741,,,,no official total available
+2017,Khammam Commissionerate,6241,,,,no official total available
+2017,Kumuram Bheem Asifabad,1111,,,,no official total available
+2017,Mahabubabad,2375,,,,no official total available
+2017,Mahabubnagar,2867,,,,no official total available
+2017,Medak,1611,,,,no official total available
+2017,Nagarkurnool,1913,,,,no official total available
+2017,Nalgonda,4848,,,,no official total available
+2017,Nirmal,1715,,,,no official total available
+2017,Nizamabad Commissionerate,3507,,,,no official total available
+2017,Rachakonda Commissionerate,15233,,,,no official total available
+2017,Railway Police Secunderabad,1188,,,,no official total available
+2017,Rajanna Sircilla,1672,,,,no official total available
+2017,Ramagundam Commissionerate,5003,,,,no official total available
+2017,Sangareddy,3130,,,,no official total available
+2017,Siddipet Commissionerate,2651,,,,no official total available
+2017,Suryapet,4129,,,,no official total available
+2017,Vikarabad,1555,,,,no official total available
+2017,Wanaparthy,1085,,,,no official total available
+2017,Warangal Commissionerate,6184,,,,no official total available
+2018,ALL UNITS (sum),113951,,,,no official total available
+2018,Adilabad,1619,,,,no official total available
+2018,Bhadradri Kothagudem,3094,,,,no official total available
+2018,Cyberabad Commissionerate,16412,,,,no official total available
+2018,Hyderabad Commissionerate,14332,,,,no official total available
+2018,Jagitial,2415,,,,no official total available
+2018,Jayashankar Bhupalapally,2397,,,,no official total available
+2018,Jogulamba Gadwal,1421,,,,no official total available
+2018,Kamareddy,1988,,,,no official total available
+2018,Karimnagar Commissionerate,3668,,,,no official total available
+2018,Khammam Commissionerate,5314,,,,no official total available
+2018,Kumuram Bheem Asifabad,1585,,,,no official total available
+2018,Mahabubabad,2062,,,,no official total available
+2018,Mahabubnagar,2820,,,,no official total available
+2018,Medak,1760,,,,no official total available
+2018,Nagarkurnool,1810,,,,no official total available
+2018,Nalgonda,4831,,,,no official total available
+2018,Nirmal,1424,,,,no official total available
+2018,Nizamabad Commissionerate,3663,,,,no official total available
+2018,Rachakonda Commissionerate,15419,,,,no official total available
+2018,Railway Police Secunderabad,1254,,,,no official total available
+2018,Rajanna Sircilla,1503,,,,no official total available
+2018,Ramagundam Commissionerate,4808,,,,no official total available
+2018,Sangareddy,3031,,,,no official total available
+2018,Siddipet Commissionerate,2939,,,,no official total available
+2018,Suryapet,3734,,,,no official total available
+2018,Vikarabad,1702,,,,no official total available
+2018,Wanaparthy,1130,,,,no official total available
+2018,Warangal Commissionerate,5816,,,,no official total available
+2019,ALL UNITS (sum),118338,,,,no official total available
+2019,Adilabad,1460,,,,no official total available
+2019,Bhadradri Kothagudem,3473,,,,no official total available
+2019,Cyberabad Commissionerate,16178,,,,no official total available
+2019,Hyderabad Commissionerate,15333,,,,no official total available
+2019,Jagitial,2893,,,,no official total available
+2019,Jayashankar Bhupalapally,1443,,,,no official total available
+2019,Jogulamba Gadwal,1444,,,,no official total available
+2019,Kamareddy,2251,,,,no official total available
+2019,Karimnagar Commissionerate,3277,,,,no official total available
+2019,Khammam Commissionerate,5014,,,,no official total available
+2019,Kumuram Bheem Asifabad,1306,,,,no official total available
+2019,Mahabubabad,1713,,,,no official total available
+2019,Mahabubnagar,1998,,,,no official total available
+2019,Medak,1890,,,,no official total available
+2019,Mulugu,748,,,,no official total available
+2019,Nagarkurnool,1753,,,,no official total available
+2019,Nalgonda,4780,,,,no official total available
+2019,Narayanpet,853,,,,no official total available
+2019,Nirmal,1469,,,,no official total available
+2019,Nizamabad Commissionerate,4203,,,,no official total available
+2019,Rachakonda Commissionerate,16156,,,,no official total available
+2019,Railway Police Secunderabad,1459,,,,no official total available
+2019,Rajanna Sircilla,1825,,,,no official total available
+2019,Ramagundam Commissionerate,5029,,,,no official total available
+2019,Sangareddy,3665,,,,no official total available
+2019,Siddipet Commissionerate,3502,,,,no official total available
+2019,Suryapet,3825,,,,no official total available
+2019,Vikarabad,2097,,,,no official total available
+2019,Wanaparthy,1082,,,,no official total available
+2019,Warangal Commissionerate,6219,,,,no official total available
+2020,ALL UNITS (sum),135885,,,,no official total available
+2020,Adilabad,1822,,,,no official total available
+2020,Bhadradri Kothagudem,3991,,,,no official total available
+2020,Cyberabad Commissionerate,19307,,,,no official total available
+2020,Hyderabad Commissionerate,15978,,,,no official total available
+2020,Jagitial,3944,,,,no official total available
+2020,Jayashankar Bhupalapally,1943,,,,no official total available
+2020,Jogulamba Gadwal,1730,,,,no official total available
+2020,Kamareddy,2988,,,,no official total available
+2020,Karimnagar Commissionerate,3557,,,,no official total available
+2020,Khammam Commissionerate,5814,,,,no official total available
+2020,Kumuram Bheem Asifabad,2938,,,,no official total available
+2020,Mahabubabad,2003,,,,no official total available
+2020,Mahabubnagar,1966,,,,no official total available
+2020,Medak,2530,,,,no official total available
+2020,Mulugu,844,,,,no official total available
+2020,Nagarkurnool,2981,,,,no official total available
+2020,Nalgonda,4587,,,,no official total available
+2020,Narayanpet,1094,,,,no official total available
+2020,Nirmal,1544,,,,no official total available
+2020,Nizamabad Commissionerate,4367,,,,no official total available
+2020,Rachakonda Commissionerate,16154,,,,no official total available
+2020,Railway Police Secunderabad,316,,,,no official total available
+2020,Rajanna Sircilla,3089,,,,no official total available
+2020,Ramagundam Commissionerate,6438,,,,no official total available
+2020,Sangareddy,3479,,,,no official total available
+2020,Siddipet Commissionerate,4520,,,,no official total available
+2020,Suryapet,5178,,,,no official total available
+2020,Vikarabad,2738,,,,no official total available
+2020,Wanaparthy,1503,,,,no official total available
+2020,Warangal Commissionerate,6542,,,,no official total available
+2021,ALL UNITS (sum),146131,,,,no official total available
+2021,Adilabad,1351,,,,no official total available
+2021,Bhadradri Kothagudem,3915,,,,no official total available
+2021,Cyberabad Commissionerate,25200,,,,no official total available
+2021,Hyderabad Commissionerate,17951,,,,no official total available
+2021,Jagitial,4411,,,,no official total available
+2021,Jayashankar Bhupalapally,1562,,,,no official total available
+2021,Jogulamba Gadwal,1604,,,,no official total available
+2021,Kamareddy,3430,,,,no official total available
+2021,Karimnagar Commissionerate,3551,,,,no official total available
+2021,Khammam Commissionerate,5254,,,,no official total available
+2021,Kumuram Bheem Asifabad,1373,,,,no official total available
+2021,Mahabubabad,2083,,,,no official total available
+2021,Mahabubnagar,2281,,,,no official total available
+2021,Medak,2464,,,,no official total available
+2021,Mulugu,932,,,,no official total available
+2021,Nagarkurnool,2345,,,,no official total available
+2021,Nalgonda,7202,,,,no official total available
+2021,Narayanpet,1059,,,,no official total available
+2021,Nirmal,1723,,,,no official total available
+2021,Nizamabad Commissionerate,3946,,,,no official total available
+2021,Rachakonda Commissionerate,18356,,,,no official total available
+2021,Railway Police Secunderabad,478,,,,no official total available
+2021,Rajanna Sircilla,2883,,,,no official total available
+2021,Ramagundam Commissionerate,5938,,,,no official total available
+2021,Sangareddy,3271,,,,no official total available
+2021,Siddipet Commissionerate,4593,,,,no official total available
+2021,Suryapet,4685,,,,no official total available
+2021,Vikarabad,3096,,,,no official total available
+2021,Wanaparthy,1254,,,,no official total available
+2021,Warangal Commissionerate,7940,,,,no official total available
+2022,ALL UNITS (sum),151849,,,,no official total available
+2022,Adilabad,1951,,,,no official total available
+2022,Bhadradri Kothagudem,4249,,,,no official total available
+2022,Cyberabad Commissionerate,22000,,,,no official total available
+2022,Hyderabad Commissionerate,20668,,,,no official total available
+2022,Jagitial,3699,,,,no official total available
+2022,Jayashankar Bhupalapally,1636,,,,no official total available
+2022,Jogulamba Gadwal,1347,,,,no official total available
+2022,Kamareddy,3561,,,,no official total available
+2022,Karimnagar Commissionerate,3561,,,,no official total available
+2022,Khammam Commissionerate,5419,,,,no official total available
+2022,Kumuram Bheem Asifabad,1443,,,,no official total available
+2022,Mahabubabad,2421,,,,no official total available
+2022,Mahabubnagar,2867,,,,no official total available
+2022,Medak,2594,,,,no official total available
+2022,Mulugu,978,,,,no official total available
+2022,Nagarkurnool,2420,,,,no official total available
+2022,Nalgonda,5785,,,,no official total available
+2022,Narayanpet,1275,,,,no official total available
+2022,Nirmal,1642,,,,no official total available
+2022,Nizamabad Commissionerate,5097,,,,no official total available
+2022,Rachakonda Commissionerate,22634,,,,no official total available
+2022,Railway Police Secunderabad,869,,,,no official total available
+2022,Rajanna Sircilla,2460,,,,no official total available
+2022,Ramagundam Commissionerate,5265,,,,no official total available
+2022,Sangareddy,3828,,,,no official total available
+2022,Siddipet Commissionerate,4033,,,,no official total available
+2022,Suryapet,5654,,,,no official total available
+2022,Vikarabad,2382,,,,no official total available
+2022,Wanaparthy,1155,,,,no official total available
+2022,Warangal Commissionerate,8956,,,,no official total available
+2024,ALL UNITS (sum),190704,,,,no official total available
+2024,Adilabad,2534,,,,no official total available
+2024,Bhadradri Kothagudem,4295,,,,no official total available
+2024,Cyberabad Commissionerate,37502,,,,no official total available
+2024,Hyderabad Commissionerate,27031,,,,no official total available
+2024,Jagitial,4582,,,,no official total available
+2024,Jayashankar Bhupalapally,2110,,,,no official total available
+2024,Jogulamba Gadwal,1650,,,,no official total available
+2024,Kamareddy,3925,,,,no official total available
+2024,Karimnagar Commissionerate,5582,,,,no official total available
+2024,Khammam Commissionerate,6757,,,,no official total available
+2024,Kumuram Bheem Asifabad,1287,,,,no official total available
+2024,Mahabubabad,2477,,,,no official total available
+2024,Mahabubnagar,3146,,,,no official total available
+2024,Medak,3595,,,,no official total available
+2024,Mulugu,1396,,,,no official total available
+2024,Nagarkurnool,2527,,,,no official total available
+2024,Nalgonda,5971,,,,no official total available
+2024,Narayanpet,1379,,,,no official total available
+2024,Nirmal,2602,,,,no official total available
+2024,Nizamabad Commissionerate,6135,,,,no official total available
+2024,Rachakonda Commissionerate,24884,,,,no official total available
+2024,Railway Police Secunderabad,1111,,,,no official total available
+2024,Rajanna Sircilla,3420,,,,no official total available
+2024,Ramagundam Commissionerate,6289,,,,no official total available
+2024,Sangareddy,4274,,,,no official total available
+2024,Siddipet Commissionerate,4555,,,,no official total available
+2024,Suryapet,5304,,,,no official total available
+2024,Vikarabad,2509,,,,no official total available
+2024,Wanaparthy,1745,,,,no official total available
+2024,Warangal Commissionerate,10130,,,,no official total available

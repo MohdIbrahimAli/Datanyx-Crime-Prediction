@@ -1,0 +1,47 @@
+# Code owners by workstream.
+# Handles are not known yet. Owners fill their handles in docs/ownership.md, then replace each
+# placeholder below (for example @OWNER_A with a real GitHub handle) and remove the leading "# " on that line.
+# Until then every line is a comment, so GitHub requests no reviewers.
+#
+# ws-A app (DB, API, UI)
+# /backend/api/              @OWNER_A
+# /backend/database/         @OWNER_A
+# /backend/main.py           @OWNER_A
+# /frontend/                 @OWNER_A
+# /tests/test_api.py         @OWNER_A
+#
+# ws-B news ingestion and backfill
+# /backend/ingestion/        @OWNER_B
+# /tests/test_ingestion.py   @OWNER_B
+#
+# ws-C extraction (LLM batch)
+# /data/processed/extracted/ @OWNER_C
+#
+# ws-D geocoding
+# /backend/analytics/geocoding.py @OWNER_D
+# /data/reference/gazetteer.csv   @OWNER_D
+#
+# ws-E dedup, reliability, live classifier
+# /backend/nlp/              @OWNER_E
+#
+# ws-F official reference and news-vs-official comparison
+# /backend/analytics/comparison.py @OWNER_F
+# /data/reference/official_reference.csv @OWNER_F
+#
+# ws-G alerts
+# /backend/analytics/alerts.py     @OWNER_G
+#
+# ws-H official data correctness and notebook regeneration
+# /scripts/build_official_dataset.py @OWNER_H
+# /data/official/                    @OWNER_H
+# /notebooks/                        @OWNER_H
+#
+# ws-I demo, docs, delivery
+# /docs/                     @OWNER_I
+# /README.md                 @OWNER_I
+#
+# ws-K team process
+# /.github/                  @OWNER_K
+# /.claude/                  @OWNER_K
+# /scripts/*.ps1             @OWNER_K
+# /CONTRIBUTING.md           @OWNER_K

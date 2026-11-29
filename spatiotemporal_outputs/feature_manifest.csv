@@ -1,0 +1,292 @@
+table,column,role,group,dtype,non_null_pct
+daily,h3_cell,identifier,identifier,str,100.0
+daily,bucket_start,identifier,identifier,datetime64[ns],100.0
+daily,bucket_end,identifier,identifier,datetime64[ns],100.0
+daily,freq,identifier,identifier,str,100.0
+daily,is_observed,meta,meta,bool,100.0
+daily,coverage_fraction,meta,meta,float64,100.0
+daily,target_count,target,target,float64,100.0
+daily,target_cyber_crime,target,target,float64,100.0
+daily,target_economic_fraud_organised,target,target,float64,100.0
+daily,target_narcotics_excise,target,target,float64,100.0
+daily,target_other_regulatory,target,target,float64,100.0
+daily,target_sexual_offences,target,target,float64,100.0
+daily,target_unclassified,target,target,float64,100.0
+daily,target_violent_bodily_harm,target,target,float64,100.0
+daily,feat_year,predictor,temporal (calendar),int32,100.0
+daily,feat_month,predictor,temporal (calendar),int32,100.0
+daily,feat_quarter,predictor,temporal (calendar),int32,100.0
+daily,feat_season,predictor,temporal (calendar),str,100.0
+daily,feat_iso_week,predictor,temporal (calendar),int64,100.0
+daily,feat_weekday,predictor,temporal (calendar),int32,100.0
+daily,feat_is_weekend,predictor,temporal (calendar),bool,100.0
+daily,feat_bucket_index,predictor,temporal (calendar),int64,100.0
+daily,feat_lag1_count,predictor,historical (lagged),float64,80.0
+daily,feat_lag2_count,predictor,historical (lagged),float64,60.0
+daily,feat_lag3_count,predictor,historical (lagged),float64,40.0
+daily,feat_lag7_count,predictor,historical (lagged),float64,0.0
+daily,feat_roll3_mean,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_sum,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_max,predictor,historical (lagged),float64,80.0
+daily,feat_hist_obs_w3,predictor,historical (lagged),float64,100.0
+daily,feat_roll7_mean,predictor,historical (lagged),float64,80.0
+daily,feat_roll7_sum,predictor,historical (lagged),float64,80.0
+daily,feat_roll7_max,predictor,historical (lagged),float64,80.0
+daily,feat_hist_obs_w7,predictor,historical (lagged),float64,100.0
+daily,feat_expanding_mean,predictor,historical (lagged),float64,80.0
+daily,feat_trend_short_minus_long,predictor,historical (lagged),float64,80.0
+daily,feat_trend_lag1_minus_lag2,predictor,historical (lagged),float64,60.0
+daily,feat_buckets_since_last_incident,predictor,historical (lagged),float64,42.0
+daily,feat_lag1_count_cyber_crime,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_mean_count_cyber_crime,predictor,historical (lagged),float64,80.0
+daily,feat_lag1_prop_cyber_crime,predictor,historical (lagged),float64,34.0
+daily,feat_lag1_count_economic_fraud_organised,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_mean_count_economic_fraud_organised,predictor,historical (lagged),float64,80.0
+daily,feat_lag1_prop_economic_fraud_organised,predictor,historical (lagged),float64,34.0
+daily,feat_lag1_count_narcotics_excise,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_mean_count_narcotics_excise,predictor,historical (lagged),float64,80.0
+daily,feat_lag1_prop_narcotics_excise,predictor,historical (lagged),float64,34.0
+daily,feat_lag1_count_other_regulatory,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_mean_count_other_regulatory,predictor,historical (lagged),float64,80.0
+daily,feat_lag1_prop_other_regulatory,predictor,historical (lagged),float64,34.0
+daily,feat_lag1_count_sexual_offences,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_mean_count_sexual_offences,predictor,historical (lagged),float64,80.0
+daily,feat_lag1_prop_sexual_offences,predictor,historical (lagged),float64,34.0
+daily,feat_lag1_count_unclassified,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_mean_count_unclassified,predictor,historical (lagged),float64,80.0
+daily,feat_lag1_prop_unclassified,predictor,historical (lagged),float64,34.0
+daily,feat_lag1_count_violent_bodily_harm,predictor,historical (lagged),float64,80.0
+daily,feat_roll3_mean_count_violent_bodily_harm,predictor,historical (lagged),float64,80.0
+daily,feat_lag1_prop_violent_bodily_harm,predictor,historical (lagged),float64,34.0
+daily,feat_lag1_n_active_categories,predictor,historical (lagged),float64,80.0
+daily,feat_lag1_share_night_publications,predictor,historical (lagged),float64,34.0
+daily,feat_nbr_lag1_sum,predictor,neighbour (lagged),float64,40.0
+daily,feat_nbr_lag1_mean,predictor,neighbour (lagged),float64,40.0
+daily,feat_nbr_roll3_mean_sum,predictor,neighbour (lagged),float64,40.0
+daily,feat_own_minus_nbr_lag1_mean,predictor,neighbour (lagged),float64,40.0
+daily,feat_cell_lat,predictor,spatial (static),float64,100.0
+daily,feat_cell_lon,predictor,spatial (static),float64,100.0
+daily,feat_cell_area_km2,predictor,spatial (static),float64,100.0
+daily,feat_h3_parent_r3,predictor,spatial (static),str,100.0
+daily,feat_h3_parent_r4,predictor,spatial (static),str,100.0
+daily,feat_n_active_neighbors,predictor,spatial (static),int64,100.0
+daily,feat_dist_nearest_active_km,predictor,spatial (static),float64,100.0
+weekly,h3_cell,identifier,identifier,str,100.0
+weekly,bucket_start,identifier,identifier,datetime64[ns],100.0
+weekly,bucket_end,identifier,identifier,datetime64[ns],100.0
+weekly,freq,identifier,identifier,str,100.0
+weekly,is_observed,meta,meta,bool,100.0
+weekly,coverage_fraction,meta,meta,float64,100.0
+weekly,target_count,target,target,float64,100.0
+weekly,target_cyber_crime,target,target,float64,100.0
+weekly,target_economic_fraud_organised,target,target,float64,100.0
+weekly,target_narcotics_excise,target,target,float64,100.0
+weekly,target_other_regulatory,target,target,float64,100.0
+weekly,target_sexual_offences,target,target,float64,100.0
+weekly,target_unclassified,target,target,float64,100.0
+weekly,target_violent_bodily_harm,target,target,float64,100.0
+weekly,feat_year,predictor,temporal (calendar),int32,100.0
+weekly,feat_month,predictor,temporal (calendar),int32,100.0
+weekly,feat_quarter,predictor,temporal (calendar),int32,100.0
+weekly,feat_season,predictor,temporal (calendar),str,100.0
+weekly,feat_iso_week,predictor,temporal (calendar),int64,100.0
+weekly,feat_bucket_index,predictor,temporal (calendar),int64,100.0
+weekly,feat_lag1_count,predictor,historical (lagged),float64,0.0
+weekly,feat_lag2_count,predictor,historical (lagged),float64,0.0
+weekly,feat_lag3_count,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_mean,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_sum,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_max,predictor,historical (lagged),float64,0.0
+weekly,feat_hist_obs_w2,predictor,historical (lagged),float64,100.0
+weekly,feat_roll4_mean,predictor,historical (lagged),float64,0.0
+weekly,feat_roll4_sum,predictor,historical (lagged),float64,0.0
+weekly,feat_roll4_max,predictor,historical (lagged),float64,0.0
+weekly,feat_hist_obs_w4,predictor,historical (lagged),float64,100.0
+weekly,feat_expanding_mean,predictor,historical (lagged),float64,0.0
+weekly,feat_trend_short_minus_long,predictor,historical (lagged),float64,0.0
+weekly,feat_trend_lag1_minus_lag2,predictor,historical (lagged),float64,0.0
+weekly,feat_buckets_since_last_incident,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_count_cyber_crime,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_mean_count_cyber_crime,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_prop_cyber_crime,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_count_economic_fraud_organised,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_mean_count_economic_fraud_organised,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_prop_economic_fraud_organised,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_count_narcotics_excise,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_mean_count_narcotics_excise,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_prop_narcotics_excise,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_count_other_regulatory,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_mean_count_other_regulatory,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_prop_other_regulatory,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_count_sexual_offences,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_mean_count_sexual_offences,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_prop_sexual_offences,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_count_unclassified,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_mean_count_unclassified,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_prop_unclassified,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_count_violent_bodily_harm,predictor,historical (lagged),float64,0.0
+weekly,feat_roll2_mean_count_violent_bodily_harm,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_prop_violent_bodily_harm,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_n_active_categories,predictor,historical (lagged),float64,0.0
+weekly,feat_lag1_share_night_publications,predictor,historical (lagged),float64,0.0
+weekly,feat_nbr_lag1_sum,predictor,neighbour (lagged),float64,0.0
+weekly,feat_nbr_lag1_mean,predictor,neighbour (lagged),float64,0.0
+weekly,feat_nbr_roll2_mean_sum,predictor,neighbour (lagged),float64,0.0
+weekly,feat_own_minus_nbr_lag1_mean,predictor,neighbour (lagged),float64,0.0
+weekly,feat_cell_lat,predictor,spatial (static),float64,100.0
+weekly,feat_cell_lon,predictor,spatial (static),float64,100.0
+weekly,feat_cell_area_km2,predictor,spatial (static),float64,100.0
+weekly,feat_h3_parent_r3,predictor,spatial (static),str,100.0
+weekly,feat_h3_parent_r4,predictor,spatial (static),str,100.0
+weekly,feat_n_active_neighbors,predictor,spatial (static),int64,100.0
+weekly,feat_dist_nearest_active_km,predictor,spatial (static),float64,100.0
+monthly,h3_cell,identifier,identifier,str,100.0
+monthly,bucket_start,identifier,identifier,datetime64[ns],100.0
+monthly,bucket_end,identifier,identifier,datetime64[ns],100.0
+monthly,freq,identifier,identifier,str,100.0
+monthly,is_observed,meta,meta,bool,100.0
+monthly,coverage_fraction,meta,meta,float64,100.0
+monthly,target_count,target,target,float64,100.0
+monthly,target_cyber_crime,target,target,float64,100.0
+monthly,target_economic_fraud_organised,target,target,float64,100.0
+monthly,target_narcotics_excise,target,target,float64,100.0
+monthly,target_other_regulatory,target,target,float64,100.0
+monthly,target_sexual_offences,target,target,float64,100.0
+monthly,target_unclassified,target,target,float64,100.0
+monthly,target_violent_bodily_harm,target,target,float64,100.0
+monthly,feat_year,predictor,temporal (calendar),int32,100.0
+monthly,feat_month,predictor,temporal (calendar),int32,100.0
+monthly,feat_quarter,predictor,temporal (calendar),int32,100.0
+monthly,feat_season,predictor,temporal (calendar),str,100.0
+monthly,feat_bucket_index,predictor,temporal (calendar),int64,100.0
+monthly,feat_lag1_count,predictor,historical (lagged),float64,0.0
+monthly,feat_lag2_count,predictor,historical (lagged),float64,0.0
+monthly,feat_lag3_count,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_mean,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_sum,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_max,predictor,historical (lagged),float64,0.0
+monthly,feat_hist_obs_w3,predictor,historical (lagged),float64,100.0
+monthly,feat_expanding_mean,predictor,historical (lagged),float64,0.0
+monthly,feat_trend_lag1_minus_lag2,predictor,historical (lagged),float64,0.0
+monthly,feat_buckets_since_last_incident,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_count_cyber_crime,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_mean_count_cyber_crime,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_prop_cyber_crime,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_count_economic_fraud_organised,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_mean_count_economic_fraud_organised,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_prop_economic_fraud_organised,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_count_narcotics_excise,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_mean_count_narcotics_excise,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_prop_narcotics_excise,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_count_other_regulatory,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_mean_count_other_regulatory,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_prop_other_regulatory,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_count_sexual_offences,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_mean_count_sexual_offences,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_prop_sexual_offences,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_count_unclassified,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_mean_count_unclassified,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_prop_unclassified,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_count_violent_bodily_harm,predictor,historical (lagged),float64,0.0
+monthly,feat_roll3_mean_count_violent_bodily_harm,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_prop_violent_bodily_harm,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_n_active_categories,predictor,historical (lagged),float64,0.0
+monthly,feat_lag1_share_night_publications,predictor,historical (lagged),float64,0.0
+monthly,feat_nbr_lag1_sum,predictor,neighbour (lagged),float64,0.0
+monthly,feat_nbr_lag1_mean,predictor,neighbour (lagged),float64,0.0
+monthly,feat_nbr_roll3_mean_sum,predictor,neighbour (lagged),float64,0.0
+monthly,feat_own_minus_nbr_lag1_mean,predictor,neighbour (lagged),float64,0.0
+monthly,feat_cell_lat,predictor,spatial (static),float64,100.0
+monthly,feat_cell_lon,predictor,spatial (static),float64,100.0
+monthly,feat_cell_area_km2,predictor,spatial (static),float64,100.0
+monthly,feat_h3_parent_r3,predictor,spatial (static),str,100.0
+monthly,feat_h3_parent_r4,predictor,spatial (static),str,100.0
+monthly,feat_n_active_neighbors,predictor,spatial (static),int64,100.0
+monthly,feat_dist_nearest_active_km,predictor,spatial (static),float64,100.0
+yearly,h3_cell,identifier,identifier,str,100.0
+yearly,bucket_start,identifier,identifier,datetime64[us],100.0
+yearly,bucket_end,identifier,identifier,datetime64[us],100.0
+yearly,freq,identifier,identifier,str,100.0
+yearly,is_observed,meta,meta,bool,100.0
+yearly,coverage_fraction,meta,meta,float64,100.0
+yearly,target_count,target,target,float64,87.5
+yearly,target_crimes_against_sc_st,target,target,float64,29.2
+yearly,target_cyber_crime,target,target,float64,29.2
+yearly,target_domestic_dowry,target,target,float64,87.5
+yearly,target_economic_fraud_organised,target,target,float64,87.5
+yearly,target_narcotics_excise,target,target,float64,29.2
+yearly,target_negligence_traffic,target,target,float64,87.5
+yearly,target_other_regulatory,target,target,float64,87.5
+yearly,target_property_crime,target,target,float64,87.5
+yearly,target_public_order_security,target,target,float64,87.5
+yearly,target_sexual_offences,target,target,float64,87.5
+yearly,target_violent_bodily_harm,target,target,float64,87.5
+yearly,target_violent,target,target,float64,87.5
+yearly,target_non_violent,target,target,float64,87.5
+yearly,feat_year,predictor,temporal (calendar),int32,100.0
+yearly,feat_era,predictor,temporal (calendar),str,100.0
+yearly,feat_years_since_start,predictor,temporal (calendar),int32,100.0
+yearly,feat_bucket_index,predictor,temporal (calendar),int64,100.0
+yearly,feat_lag1_count,predictor,historical (lagged),float64,83.3
+yearly,feat_lag2_count,predictor,historical (lagged),float64,83.3
+yearly,feat_lag3_count,predictor,historical (lagged),float64,79.2
+yearly,feat_roll3_mean,predictor,historical (lagged),float64,95.8
+yearly,feat_roll3_sum,predictor,historical (lagged),float64,95.8
+yearly,feat_roll3_max,predictor,historical (lagged),float64,95.8
+yearly,feat_hist_obs_w3,predictor,historical (lagged),float64,100.0
+yearly,feat_roll5_mean,predictor,historical (lagged),float64,95.8
+yearly,feat_roll5_sum,predictor,historical (lagged),float64,95.8
+yearly,feat_roll5_max,predictor,historical (lagged),float64,95.8
+yearly,feat_hist_obs_w5,predictor,historical (lagged),float64,100.0
+yearly,feat_expanding_mean,predictor,historical (lagged),float64,95.8
+yearly,feat_trend_short_minus_long,predictor,historical (lagged),float64,95.8
+yearly,feat_trend_lag1_minus_lag2,predictor,historical (lagged),float64,75.0
+yearly,feat_buckets_since_last_incident,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_count_crimes_against_sc_st,predictor,historical (lagged),float64,25.0
+yearly,feat_roll3_mean_count_crimes_against_sc_st,predictor,historical (lagged),float64,29.2
+yearly,feat_lag1_prop_crimes_against_sc_st,predictor,historical (lagged),float64,25.0
+yearly,feat_lag1_count_cyber_crime,predictor,historical (lagged),float64,25.0
+yearly,feat_roll3_mean_count_cyber_crime,predictor,historical (lagged),float64,29.2
+yearly,feat_lag1_prop_cyber_crime,predictor,historical (lagged),float64,25.0
+yearly,feat_lag1_count_domestic_dowry,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_domestic_dowry,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_domestic_dowry,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_count_economic_fraud_organised,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_economic_fraud_organised,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_economic_fraud_organised,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_count_narcotics_excise,predictor,historical (lagged),float64,25.0
+yearly,feat_roll3_mean_count_narcotics_excise,predictor,historical (lagged),float64,29.2
+yearly,feat_lag1_prop_narcotics_excise,predictor,historical (lagged),float64,25.0
+yearly,feat_lag1_count_negligence_traffic,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_negligence_traffic,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_negligence_traffic,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_count_other_regulatory,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_other_regulatory,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_other_regulatory,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_count_property_crime,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_property_crime,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_property_crime,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_count_public_order_security,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_public_order_security,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_public_order_security,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_count_sexual_offences,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_sexual_offences,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_sexual_offences,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_count_violent_bodily_harm,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_violent_bodily_harm,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_violent_bodily_harm,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_count_violent,predictor,historical (lagged),float64,83.3
+yearly,feat_roll3_mean_count_violent,predictor,historical (lagged),float64,95.8
+yearly,feat_lag1_prop_violent,predictor,historical (lagged),float64,83.3
+yearly,feat_lag1_n_active_categories,predictor,historical (lagged),float64,83.3
+yearly,feat_nbr_lag1_sum,predictor,neighbour (lagged),float64,41.7
+yearly,feat_nbr_lag1_mean,predictor,neighbour (lagged),float64,41.7
+yearly,feat_nbr_roll3_mean_sum,predictor,neighbour (lagged),float64,47.9
+yearly,feat_own_minus_nbr_lag1_mean,predictor,neighbour (lagged),float64,41.7
+yearly,feat_cell_lat,predictor,spatial (static),float64,100.0
+yearly,feat_cell_lon,predictor,spatial (static),float64,100.0
+yearly,feat_cell_area_km2,predictor,spatial (static),float64,100.0
+yearly,feat_h3_parent_r3,predictor,spatial (static),str,100.0
+yearly,feat_h3_parent_r4,predictor,spatial (static),str,100.0
+yearly,feat_n_active_neighbors,predictor,spatial (static),int64,100.0
+yearly,feat_dist_nearest_active_km,predictor,spatial (static),float64,100.0

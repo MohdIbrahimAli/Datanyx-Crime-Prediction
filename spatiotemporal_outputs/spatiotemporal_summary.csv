@@ -1,0 +1,5 @@
+table,cells,buckets,grid_rows,observed_rows,unobserved_rows,true_zero_rows,sparsity_pct,identifier,meta,predictor,target,source,h3_resolution,neighbor_k,period_start,period_end,total_incidents
+daily,10,5,50,50,0,31,62.0,4,2,58,8,news,5,5,2026-11-24,2026-11-28,52.0
+weekly,10,1,10,10,0,2,20.0,4,2,55,8,news,5,5,2026-11-23,2026-11-29,52.0
+monthly,10,1,10,10,0,2,20.0,4,2,49,8,news,5,5,2026-11-01,2026-11-30,52.0
+yearly,10,24,240,210,30,0,0.0,4,2,67,14,official_ncrb,5,5,2001-01-01,2024-12-31,2699508.0

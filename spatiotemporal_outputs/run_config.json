@@ -1,0 +1,101 @@
+{
+  "H3_RESOLUTIONS": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "PRIMARY_RES": 5,
+  "NEIGHBOR_K": 5,
+  "LOCAL_TZ": "Asia/Kolkata",
+  "NEWS_FREQS": [
+    "D",
+    "W",
+    "M"
+  ],
+  "OFFICIAL_FREQ": "Y",
+  "LAGS": {
+    "D": [
+      1,
+      2,
+      3,
+      7
+    ],
+    "W": [
+      1,
+      2,
+      3
+    ],
+    "M": [
+      1,
+      2,
+      3
+    ],
+    "Y": [
+      1,
+      2,
+      3
+    ]
+  },
+  "ROLL_WINDOWS": {
+    "D": [
+      3,
+      7
+    ],
+    "W": [
+      2,
+      4
+    ],
+    "M": [
+      3
+    ],
+    "Y": [
+      3,
+      5
+    ]
+  },
+  "MAX_GRID_ROWS": 5000000,
+  "TG_BBOX": {
+    "lat": [
+      15.8,
+      19.95
+    ],
+    "lon": [
+      77.2,
+      81.35
+    ]
+  },
+  "coarser_res": [
+    3,
+    4
+  ],
+  "news_window": [
+    "2026-11-24",
+    "2026-11-28"
+  ],
+  "h3_version": "4.5.1",
+  "inputs_md5": {
+    "official_crime_stats_clean.csv": "e6131bb6813b7392b821940139b92371",
+    "raw_news_clean.csv": "49131971014d7526044e810369428f04",
+    "telangana_crime_summary_clean.csv": "0f6fcc73557d845bdfa0d05df4806046"
+  },
+  "plots": [
+    "spatiotemporal_outputs/plots/01_h3_resolution_comparison.png",
+    "spatiotemporal_outputs/plots/02_news_temporal_distributions.png",
+    "spatiotemporal_outputs/plots/03_points_and_h3_grid.png",
+    "spatiotemporal_outputs/plots/04_density_and_ranking.png",
+    "spatiotemporal_outputs/plots/05_category_mix_by_cell.png",
+    "spatiotemporal_outputs/plots/06_hotspot_gi_star.png",
+    "spatiotemporal_outputs/plots/h3_crime_map.html",
+    "spatiotemporal_outputs/plots/07_crime_count_over_time.png",
+    "spatiotemporal_outputs/plots/08_weekday_vs_weekend.png",
+    "spatiotemporal_outputs/plots/09_cell_year_heatmap.png",
+    "spatiotemporal_outputs/plots/10_cell_day_heatmap.png",
+    "spatiotemporal_outputs/plots/11_category_trends_by_cell.png",
+    "spatiotemporal_outputs/plots/12_spatial_share_change.png",
+    "spatiotemporal_outputs/plots/13_feature_correlation.png",
+    "spatiotemporal_outputs/plots/14_lag_relationships.png",
+    "spatiotemporal_outputs/plots/15_neighbor_and_distributions.png",
+    "spatiotemporal_outputs/plots/16_historical_trends.png"
+  ]
+}

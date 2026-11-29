@@ -1,0 +1,3635 @@
+{
+ "Abids, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Abids, Ward 77 Jambagh, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Nampally mandal, Hyderabad, Telangana, 500001, India",
+   "importance": 0.37154897114460894,
+   "lat": "17.3894783",
+   "lon": "78.4771820",
+   "type": "suburb"
+  }
+ ],
+ "Adilabad, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Adilabad, Adilabad Urban Mandal, Adilabad, Telangana, 504001, India",
+   "importance": 0.5098365582325449,
+   "lat": "19.6759452",
+   "lon": "78.5339895",
+   "type": "city"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Adilabad, Telangana, India",
+   "importance": 0.4433474690348318,
+   "lat": "19.5457038",
+   "lon": "78.6086759",
+   "type": "administrative"
+  }
+ ],
+ "Alwal, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Alwal, Ward 134 Alwal, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Alwal mandal, Medchal–Malkajgiri, Telangana, 500010, India",
+   "importance": 0.3687910674753876,
+   "lat": "17.5022292",
+   "lon": "78.5088584",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "alwal, Alwal, Ward 134 Alwal, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Alwal mandal, Medchal–Malkajgiri, Telangana, 500010, India",
+   "importance": 0.08005369878690773,
+   "lat": "17.5018763",
+   "lon": "78.5090947",
+   "type": "neighbourhood"
+  }
+ ],
+ "Amberpet, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Amberpet mandal, Hyderabad, Telangana, India",
+   "importance": 0.3694915076724792,
+   "lat": "17.3861776",
+   "lon": "78.5114709",
+   "type": "administrative"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Ward 83 Amberpet, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Amberpet mandal, Hyderabad, Telangana, 500013, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.3856990",
+   "lon": "78.5218948",
+   "type": "administrative"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Ward 84 Bagh Amberpet, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Amberpet mandal, Hyderabad, Telangana, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.3978928",
+   "lon": "78.5175088",
+   "type": "administrative"
+  }
+ ],
+ "Ameerpet, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Ameerpet, Ward 98 Ameerpet, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Ameerpet mandal, Hyderabad, Telangana, 500038, India",
+   "importance": 0.3699543402288119,
+   "lat": "17.4375012",
+   "lon": "78.4482505",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Ameerpet, Ameerpet Road - Panjagutta Main Road, Yellareddyguda, Somajiguda, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Ameerpet mandal, Hyderabad, Telangana, 500073, India",
+   "importance": 0.2548773901198179,
+   "lat": "17.4354849",
+   "lon": "78.4447024",
+   "type": "stop"
+  },
+  {
+   "category": "railway",
+   "display_name": "Ameerpet (Red Line), Ameerpet Road - Panjagutta Main Road, Srinivas Nagar, Ameerpet, Ward 98 Ameerpet, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Ameerpet mandal, Hyderabad, Telangana, 500073, India",
+   "importance": 0.2548773901198179,
+   "lat": "17.4357214",
+   "lon": "78.4447933",
+   "type": "station"
+  },
+  {
+   "category": "railway",
+   "display_name": "Ameerpet (Blue Line), Ameerpet Road - Panjagutta Main Road, Yellareddyguda, Somajiguda, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Ameerpet mandal, Hyderabad, Telangana, 500073, India",
+   "importance": 0.2548773901198179,
+   "lat": "17.4352864",
+   "lon": "78.4447834",
+   "type": "station"
+  },
+  {
+   "category": "railway",
+   "display_name": "Ameerpet, Ameerpet Road - Panjagutta Main Road, Srinivas Nagar, Ameerpet, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Ameerpet mandal, Hyderabad, Telangana, 500073, India",
+   "importance": 0.2548773901198179,
+   "lat": "17.4355002",
+   "lon": "78.4447343",
+   "type": "stop"
+  }
+ ],
+ "Asifabad, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Asifabad, Asifabad mandal, Kumuram Bheem Asifabad, Telangana, 504293, India",
+   "importance": 0.3015950553092256,
+   "lat": "19.3593461",
+   "lon": "79.2960404",
+   "type": "town"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Kumuram Bheem Asifabad, Telangana, India",
+   "importance": 0.4156939097669075,
+   "lat": "19.3338189",
+   "lon": "79.4219793",
+   "type": "administrative"
+  }
+ ],
+ "Asifnagar, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Asifnagar Road, Gudimalkapur, Ward 70 Mehdipatnam, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500006, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3935200",
+   "lon": "78.4443020",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Asifnagar Road, Humayun Nagar, Mallepally, Ward 73 Vijay Nagar Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500028, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3943422",
+   "lon": "78.4409618",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Asifnagar Road, Venkatadri Colony, Mallepally, Ward 73 Vijay Nagar Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500006, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3927066",
+   "lon": "78.4462012",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Asifnagar Road, Murad Nagar, Gudimalkapur, Ward 70 Mehdipatnam, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500006, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3923960",
+   "lon": "78.4468451",
+   "type": "secondary"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Vikas Vidyalaya High School , Asifnagar, Katha Road, Murad Nagar, Gudimalkapur, Ward 70 Mehdipatnam, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500006, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3916425",
+   "lon": "78.4440107",
+   "type": "university"
+  }
+ ],
+ "Asifnagar, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "Asifnagar Road, Gudimalkapur, Ward 70 Mehdipatnam, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500006, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3935200",
+   "lon": "78.4443020",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Asifnagar Road, Humayun Nagar, Mallepally, Ward 73 Vijay Nagar Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500028, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3943422",
+   "lon": "78.4409618",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Asifnagar Road, Venkatadri Colony, Mallepally, Ward 73 Vijay Nagar Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500006, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3927066",
+   "lon": "78.4462012",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Asifnagar Road, Murad Nagar, Gudimalkapur, Ward 70 Mehdipatnam, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500006, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3923960",
+   "lon": "78.4468451",
+   "type": "secondary"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Vikas Vidyalaya High School , Asifnagar, Katha Road, Murad Nagar, Gudimalkapur, Ward 70 Mehdipatnam, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500006, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3916425",
+   "lon": "78.4440107",
+   "type": "university"
+  }
+ ],
+ "Attapur, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Attapur, Ward 61 Attapur, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Rajendranagar mandal, Ranga Reddy, Telangana, 500048, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3672244",
+   "lon": "78.4307278",
+   "type": "suburb"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Attapur, Old Mumbai Highway, Anand Nagar, Lingampally, Ward 106 Serilingampally, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500019, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4807899",
+   "lon": "78.3224815",
+   "type": "childcare"
+  }
+ ],
+ "Bachupally, Hyderabad, Telangana": [
+  {
+   "category": "office",
+   "display_name": "akashra junior college, bachupally, Nizampet Road, Nizampet, Bachupally mandal, Hyderabad, Medchal–Malkajgiri, Telangana, 500090, India",
+   "importance": 4.207446402681037e-05,
+   "lat": "17.5366480",
+   "lon": "78.3644736",
+   "type": "educational_institution"
+  }
+ ],
+ "Bachupally, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Bachupally mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.2400461562523842,
+   "lat": "17.5410548",
+   "lon": "78.3635484",
+   "type": "administrative"
+  }
+ ],
+ "Bahadurpura, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Bahadurpura, Ward 56 Kishanbagh, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, 500064, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3570672",
+   "lon": "78.4545419",
+   "type": "suburb"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Bahadurpura mandal, Hyderabad, Telangana, 500064, India",
+   "importance": 0.24006836270695045,
+   "lat": "17.3495073",
+   "lon": "78.4525762",
+   "type": "administrative"
+  }
+ ],
+ "Balanagar, Hyderabad, Telangana": [
+  {
+   "category": "railway",
+   "display_name": "Balanagar, Kukkatpally Main Road - Mumbai Highway, Habeeb Nagar, Ward 115 Balaji Nagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500047, India",
+   "importance": 0.22274623325780465,
+   "lat": "17.4768224",
+   "lon": "78.4219645",
+   "type": "station"
+  },
+  {
+   "category": "craft",
+   "display_name": "Balanagar, Balanagar Cross Road, Idpl, Ward 120 Balanagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500037, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4657110",
+   "lon": "78.4495252",
+   "type": "shoemaker"
+  },
+  {
+   "category": "railway",
+   "display_name": "Balanagar, Kukkatpally Main Road - Mumbai Highway, Sangeet Nagar, Ward 121 Kukatpally, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500047, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4767602",
+   "lon": "78.4221009",
+   "type": "stop"
+  },
+  {
+   "category": "railway",
+   "display_name": "Balanagar, Kukkatpally Main Road - Mumbai Highway, Habeeb Nagar, Ward 115 Balaji Nagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500047, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4770298",
+   "lon": "78.4216187",
+   "type": "stop"
+  }
+ ],
+ "Bandlaguda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Bandlaguda, Ward 11 Nagole, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500068, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3714879",
+   "lon": "78.5727265",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "Bandlaguda, Chandrayangutta, Ward 43 Chandrayangutta, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500005, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.3145960",
+   "lon": "78.4701106",
+   "type": "neighbourhood"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bandlaguda, Nagole-Bandlaguda Main Road, Geetha Nagar, Bandlaguda, Ward 11 Nagole, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500068, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3714708",
+   "lon": "78.5694911",
+   "type": "bus_stop"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Bandlaguda, Hydrabad Paper mill Road, Patancheru, Ward 113 Patancheruvu, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Patancheruvu mandal, Sangareddy, Telangana, 502319, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5291099",
+   "lon": "78.2780119",
+   "type": "childcare"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Bandlaguda mandal, Hyderabad, Telangana, 500005, India",
+   "importance": 0.24006836270695045,
+   "lat": "17.3227386",
+   "lon": "78.4830742",
+   "type": "administrative"
+  }
+ ],
+ "Banjara Hills, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Banjara Hills, Ward 92 Venkateshwara Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Shaikpet mandal, Hyderabad, Telangana, 500034, India",
+   "importance": 0.3834517876427295,
+   "lat": "17.4177464",
+   "lon": "78.4399014",
+   "type": "suburb"
+  }
+ ],
+ "Basheerbagh, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Basheerbagh, Bade Ustad Ghulam Ali Khan Marg, Gagan Mahal, Basheer Bagh, Ward 79 Himayath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500063, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4050023",
+   "lon": "78.4769104",
+   "type": "bus_stop"
+  },
+  {
+   "category": "place",
+   "display_name": "Basheerbagh Jn, Hyderguda, Ward 79 Himayath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500001, India",
+   "importance": 0.06673502937361715,
+   "lat": "17.4010906",
+   "lon": "78.4758795",
+   "type": "locality"
+  },
+  {
+   "category": "highway",
+   "display_name": "Basheerbagh road, Basheer Bagh, Ward 79 Himayath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500063, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4025126",
+   "lon": "78.4760363",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Basheerbagh road, Hyderguda, Ward 78 Gunfoundry, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500001, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4001219",
+   "lon": "78.4752724",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Basheerbagh road, Basheer Bagh, Ward 78 Gunfoundry, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500001, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4001641",
+   "lon": "78.4751041",
+   "type": "secondary"
+  }
+ ],
+ "Begum Bazaar, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Begum Bazaar, Ward 50 Begum Bazar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Nampally mandal, Hyderabad, Telangana, 500012, India",
+   "importance": 0.36736730413826313,
+   "lat": "17.3730788",
+   "lon": "78.4705549",
+   "type": "suburb"
+  }
+ ],
+ "Begumpet, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Begumpet, Ward 149 Begumpet, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500016, India",
+   "importance": 0.3801813898984569,
+   "lat": "17.4461950",
+   "lon": "78.4630160",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Begumpet, brahmanwadi street number 1, Uma Nagar, Ameerpet, Ward 149 Begumpet, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Ameerpet mandal, Hyderabad, Telangana, 500016, India",
+   "importance": 0.29823583006172555,
+   "lat": "17.4386323",
+   "lon": "78.4580666",
+   "type": "stop"
+  },
+  {
+   "category": "railway",
+   "display_name": "Begumpet, brahmanwadi street number 1, Uma Nagar, Ameerpet, Ward 149 Begumpet, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Ameerpet mandal, Hyderabad, Telangana, 500016, India",
+   "importance": 0.29823583006172555,
+   "lat": "17.4386951",
+   "lon": "78.4580969",
+   "type": "station"
+  },
+  {
+   "category": "railway",
+   "display_name": "Begumpet, Begumpet Railway Flyover, Kundanbagh, Ameerpet, Ward 98 Ameerpet, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Ameerpet mandal, Hyderabad, Telangana, 500016, India",
+   "importance": 0.21584611680957558,
+   "lat": "17.4375841",
+   "lon": "78.4569060",
+   "type": "stop"
+  }
+ ],
+ "Bellampalli, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Bellampalli, Bellampalle mandal, Mancherial, Telangana, 504251, India",
+   "importance": 0.2432038182346074,
+   "lat": "19.0639032",
+   "lon": "79.4873121",
+   "type": "town"
+  },
+  {
+   "category": "railway",
+   "display_name": "Bellampalli, NH363, Bellampalli, Bellampalle mandal, Mancherial, Telangana, 504251, India",
+   "importance": 0.10540294855860563,
+   "lat": "19.0523476",
+   "lon": "79.4859366",
+   "type": "station"
+  }
+ ],
+ "Bhadradri Kothagudem, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Bhadradri Kothagudem, Telangana, India",
+   "importance": 0.42418037968838074,
+   "lat": "17.7166633",
+   "lon": "80.5712609",
+   "type": "administrative"
+  }
+ ],
+ "Bhongir, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Bhongir, Bhongiri mandal, Yadadri Bhuvanagiri, Telangana, 508116, India",
+   "importance": 0.3272701010450185,
+   "lat": "17.5172789",
+   "lon": "78.8863383",
+   "type": "town"
+  },
+  {
+   "category": "railway",
+   "display_name": "Bhongir, Bhuvanagiri Main Road, Bhongir, Bhongiri mandal, Yadadri Bhuvanagiri, Telangana, 508116, India",
+   "importance": 0.2636224323479305,
+   "lat": "17.5239764",
+   "lon": "78.8983620",
+   "type": "station"
+  }
+ ],
+ "Bhupalpally, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Bhupalpally, Bhupalpally mandal, Jayashankar Bhupalapally, Telangana, 506169, India",
+   "importance": 0.244781979759108,
+   "lat": "18.4381466",
+   "lon": "79.8684969",
+   "type": "town"
+  }
+ ],
+ "Bodhan, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Bodhan, Bodhan mandal, Nizamabad, Telangana, 503185, India",
+   "importance": 0.30723887866744215,
+   "lat": "18.6536941",
+   "lon": "77.8936802",
+   "type": "town"
+  }
+ ],
+ "Bolarum, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Bolarum, Ward 133 Macha Bolarum, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Alwal mandal, Medchal–Malkajgiri, Telangana, 500010, India",
+   "importance": 0.37878580059237354,
+   "lat": "17.5298230",
+   "lon": "78.5155062",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Bolarum, Bolarum to Kompally Road, Brindavan Colony, Bolarum, Ward 133 Macha Bolarum, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Alwal mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 0.2844781372993679,
+   "lat": "17.5330679",
+   "lon": "78.5154568",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "Bolarum, Rasoolpura, Tirumalagiri mandal, Hyderabad, Telangana, 500003, India",
+   "importance": 0.08005369878690773,
+   "lat": "17.4489143",
+   "lon": "78.4830907",
+   "type": "neighbourhood"
+  }
+ ],
+ "Bollaram, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Bollaram Road, CG Employees Colony, Miyapur, Ward 108 Miyapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500049, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.5109384",
+   "lon": "78.3615562",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bollaram Road, Miyapur, Ward 108 Miyapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500049, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4971794",
+   "lon": "78.3617266",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bollaram Road, Miyapur, Miyapur, Ward 108 Miyapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500049, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.5027436",
+   "lon": "78.3645810",
+   "type": "residential"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bollaram Road, Miyapur, Naren Convention, Miyapur, Ward 108 Miyapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500049, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.5022945",
+   "lon": "78.3644540",
+   "type": "service"
+  }
+ ],
+ "Bollaram, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Bollaram, Jinnaram mandal, Sangareddy, Telangana, 502325, India",
+   "importance": 0.1467087411306935,
+   "lat": "17.5542504",
+   "lon": "78.3530366",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "Bollaram, Nagi Reddypet mandal, Kamareddy, Telangana, 503122, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.1609088",
+   "lon": "78.0699201",
+   "type": "village"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Bollaram, Vemulawada Rural mandal, Rajanna Sircilla, Telangana, 505403, India",
+   "importance": 2.2816052490989812e-05,
+   "lat": "18.4954149",
+   "lon": "78.7945139",
+   "type": "childcare"
+  }
+ ],
+ "Borabanda, Hyderabad, Telangana": [
+  {
+   "category": "railway",
+   "display_name": "Borabanda, Borabanda Railway station road, Allapur, Ward 116 Allapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500018, India",
+   "importance": 0.24930035976498935,
+   "lat": "17.4590687",
+   "lon": "78.4078664",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "Borabanda, Ward 103 Borabanda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500114, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4516700",
+   "lon": "78.4154210",
+   "type": "suburb"
+  }
+ ],
+ "Bowenpally, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Bowenpally, Old Airport Road, Vayu Nagar, Rasoolpura, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Tirumalagiri mandal, Hyderabad, Telangana, 500011, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.4617293",
+   "lon": "78.4733842",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bowenpally, Nizamabad Road, Vayu Nagar, Rasoolpura, Tirumalagiri mandal, Hyderabad, Telangana, 500011, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.4651690",
+   "lon": "78.4729384",
+   "type": "bus_stop"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Bowenpally Post office, Nizamabad Road, Vayu Nagar, Rasoolpura, Tirumalagiri mandal, Hyderabad, Telangana, 500011, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.4660997",
+   "lon": "78.4727373",
+   "type": "post_office"
+  },
+  {
+   "category": "leisure",
+   "display_name": "Bowenpally, Hasmathpet bus stop road, HAL Colony, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500015, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.4755371",
+   "lon": "78.4792282",
+   "type": "pitch"
+  },
+  {
+   "category": "landuse",
+   "display_name": "Old Bowenpally Qabristan, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.08005369878690773,
+   "lat": "17.4772245",
+   "lon": "78.4849389",
+   "type": "cemetery"
+  }
+ ],
+ "Bowenpally, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "Bowenpally, Old Airport Road, Vayu Nagar, Rasoolpura, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Tirumalagiri mandal, Hyderabad, Telangana, 500011, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.4617293",
+   "lon": "78.4733842",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bowenpally, Nizamabad Road, Vayu Nagar, Rasoolpura, Tirumalagiri mandal, Hyderabad, Telangana, 500011, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.4651690",
+   "lon": "78.4729384",
+   "type": "bus_stop"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Bowenpally Post office, Nizamabad Road, Vayu Nagar, Rasoolpura, Tirumalagiri mandal, Hyderabad, Telangana, 500011, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.4660997",
+   "lon": "78.4727373",
+   "type": "post_office"
+  },
+  {
+   "category": "leisure",
+   "display_name": "Bowenpally, Hasmathpet bus stop road, HAL Colony, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500015, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.4755371",
+   "lon": "78.4792282",
+   "type": "pitch"
+  },
+  {
+   "category": "landuse",
+   "display_name": "Old Bowenpally Qabristan, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.08005369878690773,
+   "lat": "17.4772245",
+   "lon": "78.4849389",
+   "type": "cemetery"
+  }
+ ],
+ "Chandanagar, Hyderabad, Telangana": [
+  {
+   "category": "railway",
+   "display_name": "Chandanagar, MMTS Road, HUDA Colony, Chandanagar, Ward 109 Hafeezpet, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500050, India",
+   "importance": 0.2827546027204031,
+   "lat": "17.4872976",
+   "lon": "78.3322142",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "Chandanagar, Ward 109 Hafeezpet, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500019, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4936092",
+   "lon": "78.3246428",
+   "type": "suburb"
+  }
+ ],
+ "Chandrayangutta, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Chandrayangutta, Ward 43 Chandrayangutta, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500005, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3246955",
+   "lon": "78.4813558",
+   "type": "suburb"
+  }
+ ],
+ "Charminar, Hyderabad, Telangana": [
+  {
+   "category": "historic",
+   "display_name": "Charminar, Charminar Circle, Laad Bazaar, Khilwat, Ward 49 Ghansi Bazar, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, 500002, India",
+   "importance": 0.4381868346284336,
+   "lat": "17.3616024",
+   "lon": "78.4746421",
+   "type": "monument"
+  },
+  {
+   "category": "railway",
+   "display_name": "Charminar (u/c), Darul Shifa Road, Alijah Kotla, Purani Haveli, Ward 32 Patthergatti, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Charminar mandal, Hyderabad, Telangana, 500005, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3619252",
+   "lon": "78.4799909",
+   "type": "station"
+  }
+ ],
+ "Chatrinaka, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Chatrinaka, Ward 45 Jangammet, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500065, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.3420099",
+   "lon": "78.4777649",
+   "type": "neighbourhood"
+  }
+ ],
+ "Chevella, Hyderabad, Telangana": [],
+ "Chevella, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Chevella, Alladurg mandal, Medak, Telangana, 502269, India",
+   "importance": 0.14670416800183103,
+   "lat": "17.9376421",
+   "lon": "77.9117316",
+   "type": "village"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Chevella mandal, Ranga Reddy, Telangana, 501503, India",
+   "importance": 0.04539457909600718,
+   "lat": "17.3062296",
+   "lon": "78.1370079",
+   "type": "administrative"
+  }
+ ],
+ "Chikkadpally, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Chikkadpally, Ward 87 Ramnagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500027, India",
+   "importance": 0.36712697163315744,
+   "lat": "17.4009390",
+   "lon": "78.4976319",
+   "type": "suburb"
+  }
+ ],
+ "Chilkalguda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Chilkalguda, Ward 144 Mettuguda, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Malkajgiri mandal, Medchal–Malkajgiri, Telangana, 500020, India",
+   "importance": 0.36541948668891217,
+   "lat": "17.4315325",
+   "lon": "78.5071619",
+   "type": "suburb"
+  }
+ ],
+ "Dabeerpura, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Dabeerpura, Ward 28 Azampura, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Charminar mandal, Hyderabad, Telangana, 500023, India",
+   "importance": 0.36640063663752165,
+   "lat": "17.3678430",
+   "lon": "78.4871899",
+   "type": "suburb"
+  }
+ ],
+ "Dhoolpet, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Dhoolpet, Goshamahal, Ward 51 Goshamahal, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Nampally mandal, Hyderabad, Telangana, 500012, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.3721615",
+   "lon": "78.4605351",
+   "type": "neighbourhood"
+  }
+ ],
+ "Dilsukhnagar, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Dilsukhnagar, Vijaywada Highway, Madhurapuri, Gaddiannaram, Ward 25 Moosarambagh, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3684433",
+   "lon": "78.5228597",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Dilsukhnagar, Vijaywada Highway, Madhurapuri, Gaddiannaram, Ward 23 Gaddiannaram, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3684307",
+   "lon": "78.5234283",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "TGSRTC Dilsukhnagar Bus Depot Inner Road, TGSRTC Bus Depot , Dilshuknagar, Dilsukh Nagar, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3712784",
+   "lon": "78.5255327",
+   "type": "service"
+  },
+  {
+   "category": "highway",
+   "display_name": "TGSRTC Dilsukhnagar Bus Stand Inner Road, Durga Nagar, Dilsukh Nagar, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3690865",
+   "lon": "78.5251265",
+   "type": "service"
+  },
+  {
+   "category": "highway",
+   "display_name": "TGSRTC Dilsukhnagar Bus Station Inner Road, Lalitha Nagar, Dilsukh Nagar, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3687935",
+   "lon": "78.5249680",
+   "type": "service"
+  }
+ ],
+ "Dilsukhnagar, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "Dilsukhnagar, Vijaywada Highway, Madhurapuri, Gaddiannaram, Ward 23 Gaddiannaram, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3684129",
+   "lon": "78.5245602",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Dilsukhnagar, Vijaywada Highway, Madhurapuri, Gaddiannaram, Ward 25 Moosarambagh, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3684433",
+   "lon": "78.5228597",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "TGSRTC Dilsukhnagar Bus Depot Inner Road, TGSRTC Bus Depot , Dilshuknagar, Dilsukh Nagar, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3712784",
+   "lon": "78.5255327",
+   "type": "service"
+  },
+  {
+   "category": "highway",
+   "display_name": "TGSRTC Dilsukhnagar Bus Stand Inner Road, Durga Nagar, Dilsukh Nagar, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3690865",
+   "lon": "78.5251265",
+   "type": "service"
+  },
+  {
+   "category": "highway",
+   "display_name": "TGSRTC Dilsukhnagar Bus Station Inner Road, Lalitha Nagar, Dilsukh Nagar, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3687935",
+   "lon": "78.5249680",
+   "type": "service"
+  }
+ ],
+ "Dundigal, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "Government Unani Dispensary, Dundigal, towards alwal, Vasavi Nagar, Alwal, Ward 134 Alwal, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Alwal mandal, Medchal–Malkajgiri, Telangana, 500015, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5062095",
+   "lon": "78.5051076",
+   "type": "doctors"
+  }
+ ],
+ "Dundigal, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Dundigal, Dundigal mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.14670416800183103,
+   "lat": "17.6075319",
+   "lon": "78.4141732",
+   "type": "village"
+  },
+  {
+   "category": "highway",
+   "display_name": "dundigal, MLRITM Road, Dundigal, Dundigal mandal, Medchal–Malkajgiri, Telangana, 500043, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "17.6069417",
+   "lon": "78.4159776",
+   "type": "bus_stop"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Dundigal mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.24003750133516438,
+   "lat": "17.5822625",
+   "lon": "78.4132273",
+   "type": "administrative"
+  }
+ ],
+ "ECIL, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, Kushaiguda, Ward 3 Cherlapally, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500040, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4638135",
+   "lon": "78.5760920",
+   "type": "tertiary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, Nirmal Nagar, Sainikpuri, Ward 1 Kapra, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Kapra mandal, Medchal–Malkajgiri, Telangana, 500094, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4873751",
+   "lon": "78.5433703",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, Bhavani Nagar, Ward 2 Dr A S Rao Nagar, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Kapra mandal, Medchal–Malkajgiri, Telangana, 500062, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4761022",
+   "lon": "78.5676025",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, DAE Colony, Ward 2 Dr A S Rao Nagar, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Kapra mandal, Medchal–Malkajgiri, Telangana, 500062, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4765725",
+   "lon": "78.5670355",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Moula-ali - SP Nagar - ECIL Road, APHB Colony, Ward 138 Moula Ali, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500040, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4640196",
+   "lon": "78.5619593",
+   "type": "primary"
+  }
+ ],
+ "ECIL, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, Ward 4 Meerpet H.B Colony, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500040, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4498367",
+   "lon": "78.5806980",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, DAE Colony, Ward 2 Dr A S Rao Nagar, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Kapra mandal, Medchal–Malkajgiri, Telangana, 500062, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4765725",
+   "lon": "78.5670355",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, Nirmal Nagar, AS Rao Nagar, Ward 136 Neredmet, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Malkajgiri mandal, Medchal–Malkajgiri, Telangana, 500094, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4913981",
+   "lon": "78.5350221",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, Anupuram, Ward 2 Dr A S Rao Nagar, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Kapra mandal, Medchal–Malkajgiri, Telangana, 500062, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4783560",
+   "lon": "78.5604984",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Sainikpuri-ECIL Main Road, Malkajgiri mandal, Medchal–Malkajgiri, Telangana, 500094, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4982599",
+   "lon": "78.5308375",
+   "type": "residential"
+  }
+ ],
+ "Erragadda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Erragadda, Ward 101 Erragadda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500045, India",
+   "importance": 0.36760675791195535,
+   "lat": "17.4487999",
+   "lon": "78.4356074",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Erragadda, Sanath Nagar Road, Sanath Nagar, Ward 100 Sanath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500018, India",
+   "importance": 0.21822785325192331,
+   "lat": "17.4573276",
+   "lon": "78.4334618",
+   "type": "station"
+  }
+ ],
+ "Falaknuma, Hyderabad, Telangana": [
+  {
+   "category": "railway",
+   "display_name": "Falaknuma, Quadri chaman road, Jangamet, Ward 45 Jangammet, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500065, India",
+   "importance": 0.2562004762132184,
+   "lat": "17.3326604",
+   "lon": "78.4751984",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "Falaknuma, Ward 46 Falaknuma, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500053, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3336530",
+   "lon": "78.4677481",
+   "type": "suburb"
+  }
+ ],
+ "Film Nagar, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Film Nagar, Navirman Nagar, Ward 95 Jubilee Hills, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Shaikpet mandal, Hyderabad, Telangana, 500096, India",
+   "importance": 0.3761123463663757,
+   "lat": "17.4140574",
+   "lon": "78.4105031",
+   "type": "neighbourhood"
+  }
+ ],
+ "Financial District, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "Zero40 Financial District, Prism road, Ward 105 Gachibowli, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Gandipet mandal, Ranga Reddy, Telangana, 500107, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4199667",
+   "lon": "78.3286906",
+   "type": "pub"
+  }
+ ],
+ "Financial District, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Financial District, Gandipet mandal, Ranga Reddy, Telangana, 500008, India",
+   "importance": 0.1467203654535744,
+   "lat": "17.4129831",
+   "lon": "78.3386350",
+   "type": "suburb"
+  }
+ ],
+ "Future City, Hyderabad, Telangana": [],
+ "Future City, Telangana, India": [],
+ "Gachibowli, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Gachibowli, Ward 105 Gachibowli, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500032, India",
+   "importance": 0.38382602028473783,
+   "lat": "17.4436222",
+   "lon": "78.3519638",
+   "type": "suburb"
+  }
+ ],
+ "Gadwal, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Gadwal, Gadwal mandal, Jogulamba Gadwal, Telangana, 509125, India",
+   "importance": 0.34045234732906265,
+   "lat": "16.2347032",
+   "lon": "77.7946371",
+   "type": "town"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Jogulamba Gadwal, Telangana, India",
+   "importance": 0.35557074529832616,
+   "lat": "16.0999202",
+   "lon": "77.7341584",
+   "type": "administrative"
+  }
+ ],
+ "Ghatkesar, Hyderabad, Telangana": [],
+ "Ghatkesar, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Ghatkesar mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.37441119788714866,
+   "lat": "17.4510837",
+   "lon": "78.6843022",
+   "type": "administrative"
+  }
+ ],
+ "Golconda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Golconda, Ward 67 Golconda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Golconda mandal, Hyderabad, Telangana, 500008, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3873294",
+   "lon": "78.4057336",
+   "type": "suburb"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Golconda mandal, Hyderabad, Telangana, 500048, India",
+   "importance": 0.24006836270695045,
+   "lat": "17.3823146",
+   "lon": "78.4120254",
+   "type": "administrative"
+  }
+ ],
+ "Gopalapuram, Hyderabad, Telangana": [],
+ "Gopalapuram, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Gopalapuram, Huzur nagar mandal, Suryapet, Telangana, 508204, India",
+   "importance": 0.14670580376897838,
+   "lat": "16.9166209",
+   "lon": "79.8456755",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Gopalapuram, Duggondi mandal, Warangal, Telangana, 506333, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.0231803",
+   "lon": "79.8188495",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Gopalapuram, Pentlavelli mandal, Nagarkurnool, Telangana, 509326, India",
+   "importance": 0.14670416800183103,
+   "lat": "16.0658980",
+   "lon": "78.2125282",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Gopalapuram, Chandaipet, Chegunta mandal, Medak, Telangana, 502247, India",
+   "importance": 0.13337083466849772,
+   "lat": "17.9184573",
+   "lon": "78.5100083",
+   "type": "hamlet"
+  },
+  {
+   "category": "place",
+   "display_name": "Gopalapuram, Dammapeta mandal, Bhadradri Kothagudem, Telangana, 507306, India",
+   "importance": 0.13337083466849772,
+   "lat": "17.2907130",
+   "lon": "80.9993316",
+   "type": "hamlet"
+  }
+ ],
+ "HITEC City, Hyderabad, Telangana": [
+  {
+   "category": "railway",
+   "display_name": "HITEC City, Cyber Towers - Madhapur Main Road, Vittal Rao Nagar, Madhapur, Ward 104 Kondapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500081, India",
+   "importance": 0.20813244289121335,
+   "lat": "17.4490055",
+   "lon": "78.3831376",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "HITEC City, Ward 107 Madhapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500081, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4508058",
+   "lon": "78.3834535",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "HITEC City, Hitec - Kukatpally Main Road, Khanmet, Kondapur, Ward 116 Allapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500084, India",
+   "importance": 0.11734328469919902,
+   "lat": "17.4698143",
+   "lon": "78.3853779",
+   "type": "station"
+  }
+ ],
+ "Habsiguda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Habsiguda, Ward 8 Habsiguda, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500076, India",
+   "importance": 0.3668857539234569,
+   "lat": "17.4154761",
+   "lon": "78.5426918",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Habsiguda, Habsiguda Main Road, Kakatiya Nagar, Habsiguda, Ward 8 Habsiguda, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500007, India",
+   "importance": 0.205345191009919,
+   "lat": "17.4201800",
+   "lon": "78.5405480",
+   "type": "station"
+  }
+ ],
+ "Hanamkonda, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Hanamkonda, Hanamkonda mandal, Hanumakonda, Telangana, 506001, India",
+   "importance": 0.31673068536229987,
+   "lat": "18.0068629",
+   "lon": "79.5578719",
+   "type": "town"
+  }
+ ],
+ "Hayathnagar, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Hayathnagar mandal, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Ranga Reddy, Telangana, India",
+   "importance": 0.3733250944850813,
+   "lat": "17.3281147",
+   "lon": "78.6045399",
+   "type": "administrative"
+  }
+ ],
+ "Himayatnagar, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Himayatnagar mandal, Hyderabad, Telangana, India",
+   "importance": 0.24006836270695045,
+   "lat": "17.4039821",
+   "lon": "78.4881942",
+   "type": "administrative"
+  }
+ ],
+ "Humayun Nagar, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Humayun Nagar, Mallepally, Ward 73 Vijay Nagar Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500028, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.3971110",
+   "lon": "78.4447655",
+   "type": "neighbourhood"
+  }
+ ],
+ "Hussaini Alam, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Hussaini Alam, Ward 52 Puranapool, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, 500264, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3618860",
+   "lon": "78.4667506",
+   "type": "suburb"
+  }
+ ],
+ "Ibrahimpatnam, Hyderabad, Telangana": [],
+ "Ibrahimpatnam, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Ibrahimpatnam, Ibrahimpatnam mandal, Ranga Reddy, Telangana, 501506, India",
+   "importance": 0.37838153675224867,
+   "lat": "17.1952924",
+   "lon": "78.6508564",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Ibrahimpatnam, Ibrahimpatnam mandal, Jagtial, Telangana, 505450, India",
+   "importance": 0.14670666742961772,
+   "lat": "18.9057181",
+   "lon": "78.5832738",
+   "type": "village"
+  }
+ ],
+ "Jadcherla, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Jadcherla, Jadcherla mandal, Mahabubnagar, Telangana, 509302, India",
+   "importance": 0.2763378134411431,
+   "lat": "16.7699159",
+   "lon": "78.1377227",
+   "type": "town"
+  }
+ ],
+ "Jagitial, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "Area Hospital Jagitial, Yawar Road, Jagtial, Jagtial mandal, Jagtial, Telangana, 505327, India",
+   "importance": 4.200579842827523e-05,
+   "lat": "18.7908955",
+   "lon": "78.9118341",
+   "type": "hospital"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Sri Sai Nursing Home - Jagitial, JambiGadde, Jagtial, Jagtial mandal, Karimnagar, Telangana, 505327, India",
+   "importance": 4.200579842827523e-05,
+   "lat": "18.7971269",
+   "lon": "78.9224727",
+   "type": "hospital"
+  }
+ ],
+ "Jawaharnagar, Hyderabad, Telangana": [
+  {
+   "category": "leisure",
+   "display_name": "JawaharNagar Colony Park, Ward 148 Ramgopalpet, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Secunderabad mandal, Hyderabad, Telangana, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.4377540",
+   "lon": "78.4845463",
+   "type": "park"
+  }
+ ],
+ "Jawaharnagar, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "Jawaharnagar ( Parsharam-II ), Ram nagar road, Ramagundam, Ramagundam mandal, Peddapalli, Telangana, 505209, India",
+   "importance": 4.5396353093721176e-05,
+   "lat": "18.7418995",
+   "lon": "79.5203003",
+   "type": "childcare"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Jawaharnagar (Ambedkernagar-3), Ram nagar road, Ramagundam, Ramagundam mandal, Peddapalli, Telangana, 505209, India",
+   "importance": 4.5396353093721176e-05,
+   "lat": "18.7407965",
+   "lon": "79.5200146",
+   "type": "childcare"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Jawaharnagar, swapna colony to poosala Rd, Swapna colony, Sultanabad, Sultanabad mandal, Peddapalli, Telangana, 505185, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "18.5278418",
+   "lon": "79.3145979",
+   "type": "childcare"
+  },
+  {
+   "category": "leisure",
+   "display_name": "JawaharNagar Colony Park, Ward 148 Ramgopalpet, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Secunderabad mandal, Hyderabad, Telangana, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.4377540",
+   "lon": "78.4845463",
+   "type": "park"
+  }
+ ],
+ "Jayashankar Bhupalpally, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "State Bank Of India, Gurrampet, Gurrampet, Bhupalpally mandal, Jayashankar Bhupalapally, Telangana, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "18.3598495",
+   "lon": "79.9311384",
+   "type": "bank"
+  }
+ ],
+ "Jeedimetla, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "Jeedimetla (Basthi Dawakhana), Jeedimetla Main Road, IDA Jeedimetla, Ward 130 Subash Nagar, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500055, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5196870",
+   "lon": "78.4468876",
+   "type": "health_post"
+  },
+  {
+   "category": "place",
+   "display_name": "Jeedimetla Village, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500067, India",
+   "importance": 0.36712697163315744,
+   "lat": "17.5096516",
+   "lon": "78.4786567",
+   "type": "suburb"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.5127528",
+   "lon": "78.4750848",
+   "type": "administrative"
+  }
+ ],
+ "Jogulamba Gadwal, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Jogulamba Gadwal, Telangana, India",
+   "importance": 0.35557074529832616,
+   "lat": "16.0999202",
+   "lon": "77.7341584",
+   "type": "administrative"
+  }
+ ],
+ "Jubilee Hills, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Jubilee Hills, Ward 95 Jubilee Hills, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Shaikpet mandal, Hyderabad, Telangana, 500033, India",
+   "importance": 0.3811603398772719,
+   "lat": "17.4308362",
+   "lon": "78.4102882",
+   "type": "suburb"
+  }
+ ],
+ "KPHB, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "KPHB, Nizampet - JNTU Road Mumbai Highway, KPHB Colony, Ward 115 Balaji Nagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500072, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4939602",
+   "lon": "78.4008412",
+   "type": "bus_station"
+  },
+  {
+   "category": "railway",
+   "display_name": "KPHB Colony, Nizampet - JNTU Road Mumbai Highway, Satavahana Nagar, Ward 123 Hydernagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500072, India",
+   "importance": 0.21584611680957558,
+   "lat": "17.4938025",
+   "lon": "78.4017651",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "KPHB Colony, Ward 115 Balaji Nagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500072, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4922068",
+   "lon": "78.3973638",
+   "type": "suburb"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Ward 114 KPHB Colony, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.4849451",
+   "lon": "78.3875197",
+   "type": "administrative"
+  }
+ ],
+ "Kachiguda, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Ward 80 Kachiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500027, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.3900402",
+   "lon": "78.4946205",
+   "type": "administrative"
+  },
+  {
+   "category": "highway",
+   "display_name": "Kachiguda Station Road, Chappal Bazaar, Barkatpura, Ward 80 Kachiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500027, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3904534",
+   "lon": "78.4912234",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Kachiguda Station Road, Chappal Bazaar, Kacheguda, Ward 80 Kachiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500027, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3899032",
+   "lon": "78.4946940",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Kachiguda Station Road, Ratna Nagar, Kacheguda, Ward 80 Kachiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500027, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3893150",
+   "lon": "78.4977614",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Kachiguda Station Road, Kacheguda, Ward 80 Kachiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500027, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3893995",
+   "lon": "78.4972390",
+   "type": "secondary"
+  }
+ ],
+ "Kalapathar, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "Kalapathar(Mini), Nawab Sahab Kunta Rd, Falaknuma, Ward 54 Jahanuma, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500064, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3455257",
+   "lon": "78.4600720",
+   "type": "childcare"
+  }
+ ],
+ "Kalapathar, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "Kalapathar(Mini), Nawab Sahab Kunta Rd, Falaknuma, Ward 54 Jahanuma, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500064, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3455257",
+   "lon": "78.4600720",
+   "type": "childcare"
+  }
+ ],
+ "Kamareddy, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Kamareddy, Telangana, India",
+   "importance": 0.4153489193248191,
+   "lat": "18.3165510",
+   "lon": "78.0539381",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Kamareddy, Kamareddy mandal, Kamareddy, Telangana, 503111, India",
+   "importance": 0.31074813956852465,
+   "lat": "18.3222091",
+   "lon": "78.3387118",
+   "type": "town"
+  }
+ ],
+ "Kamatipura, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "kamatipura, Doodhbowli, Ward 53 Doodh Bowli, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, 500064, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3563416",
+   "lon": "78.4610234",
+   "type": "residential"
+  }
+ ],
+ "Kamatipura, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "kamatipura, Doodhbowli, Ward 53 Doodh Bowli, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, 500064, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.3563416",
+   "lon": "78.4610234",
+   "type": "residential"
+  }
+ ],
+ "Karimnagar, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Karimnagar, Karimnagar mandal, Karimnagar, Telangana, 505001, India",
+   "importance": 0.4775790568334427,
+   "lat": "18.4348122",
+   "lon": "79.1328042",
+   "type": "city"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Karimnagar, Telangana, India",
+   "importance": 0.4407397730785795,
+   "lat": "18.4075996",
+   "lon": "79.2182933",
+   "type": "administrative"
+  }
+ ],
+ "Kazipet, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Kazipet, Khaazipet mandal, Hanumakonda, Telangana, 506003, India",
+   "importance": 0.31017616620231897,
+   "lat": "17.9807175",
+   "lon": "79.5131833",
+   "type": "town"
+  }
+ ],
+ "Keesara, Hyderabad, Telangana": [],
+ "Keesara, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Keesara, Keesara mandal, Medchal–Malkajgiri, Telangana, 501303, India",
+   "importance": 0.3697233328141787,
+   "lat": "17.5249309",
+   "lon": "78.6665345",
+   "type": "town"
+  }
+ ],
+ "Khairatabad, Hyderabad, Telangana": [
+  {
+   "category": "railway",
+   "display_name": "Khairatabad, Khairatabad Flyover, Khairatabad, Ward 91 Khairatabad, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.25352702198722055,
+   "lat": "17.4129744",
+   "lon": "78.4610582",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "Khairatabad, Ward 91 Khairatabad, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.22489365626900393,
+   "lat": "17.4117706",
+   "lon": "78.4622003",
+   "type": "suburb"
+  }
+ ],
+ "Khammam, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Khammam, Khammam Urban mandal, Khammam, Telangana, 507003, India",
+   "importance": 0.46306549857676693,
+   "lat": "17.2465351",
+   "lon": "80.1500326",
+   "type": "city"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Khammam, Telangana, India",
+   "importance": 0.4576144686094317,
+   "lat": "17.1729189",
+   "lon": "80.4057537",
+   "type": "administrative"
+  }
+ ],
+ "Kodad, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Kodada, Kodad mandal, Suryapet, Telangana, 508206, India",
+   "importance": 0.29960026554141705,
+   "lat": "16.9947802",
+   "lon": "79.9749826",
+   "type": "town"
+  }
+ ],
+ "Kokapet, Hyderabad, Telangana": [],
+ "Kokapet, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Kokapet, Manchirevula, Gandipet mandal, Ranga Reddy, Telangana, 500075, India",
+   "importance": 0.36736730413826313,
+   "lat": "17.3948624",
+   "lon": "78.3365214",
+   "type": "suburb"
+  }
+ ],
+ "Komaram Bheem, Hyderabad, Telangana": [],
+ "Kompally, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Bolarum to Kompally Road, Ward 133 Macha Bolarum, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Dundigal mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 0.053387032120241054,
+   "lat": "17.5398444",
+   "lon": "78.5000154",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bolarum to Kompally Road, Brindavan Colony, Bolarum, Ward 133 Macha Bolarum, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Alwal mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 0.053387032120241054,
+   "lat": "17.5354868",
+   "lon": "78.5096979",
+   "type": "secondary"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Kompally tanda, Nizamabad Road, Caton Residential Township, Jeedimetla Village, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.5282237",
+   "lon": "78.4762932",
+   "type": "childcare"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Kompally - III, Bolarum to Kompally Road, Ward 133 Macha Bolarum, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Dundigal mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.5435795",
+   "lon": "78.4932837",
+   "type": "childcare"
+  }
+ ],
+ "Kompally, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "kompally, Nizamabad Road, Dundigal mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.5447029",
+   "lon": "78.4918420",
+   "type": "bus_stop"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Kompally, Mallampet Road, Kandipalli, Lingaipalle, Papannapet mandal, Medak, Telangana, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "18.0823869",
+   "lon": "78.0039970",
+   "type": "place_of_worship"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bolarum to Kompally Road, Ward 133 Macha Bolarum, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Dundigal mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 0.053387032120241054,
+   "lat": "17.5398444",
+   "lon": "78.5000154",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bolarum to Kompally Road, Brindavan Colony, Bolarum, Ward 133 Macha Bolarum, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Alwal mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 0.053387032120241054,
+   "lat": "17.5354868",
+   "lon": "78.5096979",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Bolarum to Kompally Road, Dundigal mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 0.053387032120241054,
+   "lat": "17.5427235",
+   "lon": "78.4921134",
+   "type": "secondary"
+  }
+ ],
+ "Kondapur, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Kondapur, Ward 107 Madhapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500084, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4587912",
+   "lon": "78.3730556",
+   "type": "suburb"
+  }
+ ],
+ "Kothagudem, Telangana, India": [
+  {
+   "category": "railway",
+   "display_name": "Bhadrachalam Road, NH30, Kothagudem, Kothagudem mandal, Bhadradri Kothagudem, Telangana, 507101, India",
+   "importance": 0.24632300460320036,
+   "lat": "17.5512916",
+   "lon": "80.6144535",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "Kothagudem, Kothagudem mandal, Bhadradri Kothagudem, Telangana, 507101, India",
+   "importance": 0.1600375013351644,
+   "lat": "17.5477152",
+   "lon": "80.6137392",
+   "type": "town"
+  },
+  {
+   "category": "place",
+   "display_name": "Kothagudem, Khammam Urban mandal, Khammam, Telangana, 507318, India",
+   "importance": 0.14672038529030285,
+   "lat": "17.2176321",
+   "lon": "80.1682156",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Kothagudem, Rebbena mandal, Kumuram Bheem Asifabad, Telangana, 504273, India",
+   "importance": 0.14670546654459446,
+   "lat": "19.3242550",
+   "lon": "79.4999564",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Kothagudem, Karakagudem mandal, Bhadradri Kothagudem, Telangana, 507117, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.0725019",
+   "lon": "80.4632127",
+   "type": "village"
+  }
+ ],
+ "Kothapet, Hyderabad, Telangana": [
+  {
+   "category": "building",
+   "display_name": "swetha function hall, kothapet, Maruthi Nagar Road, Ward 21 Kothapet, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3732599",
+   "lon": "78.5414597",
+   "type": "yes"
+  },
+  {
+   "category": "building",
+   "display_name": "ZPHS, kothapet, Maruthi Nagar Road, Ward 21 Kothapet, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3750102",
+   "lon": "78.5406040",
+   "type": "yes"
+  },
+  {
+   "category": "amenity",
+   "display_name": "kothapet, new maruthi nagar, New Maruti Nagar, Chaitanyapuri, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3758319",
+   "lon": "78.5409138",
+   "type": "restaurant"
+  },
+  {
+   "category": "amenity",
+   "display_name": "chicken center, kothapet, new maruthi nagar, New Maruti Nagar, Chaitanyapuri, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3757467",
+   "lon": "78.5409698",
+   "type": "fast_food"
+  },
+  {
+   "category": "landuse",
+   "display_name": "vaishnavi enclave appartments, kothapet, new maruthi nagar, New Maruti Nagar, Chaitanyapuri, Ward 22 Chaitanyapuri, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500035, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3770021",
+   "lon": "78.5413901",
+   "type": "residential"
+  }
+ ],
+ "Kothapet, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Kothapet, Warangal mandal, Warangal, Telangana, 506006, India",
+   "importance": 0.14672436942092007,
+   "lat": "18.0271389",
+   "lon": "79.6531104",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Kothapet, Jannaram mandal, Mancherial, Telangana, India",
+   "importance": 0.14670416800183103,
+   "lat": "19.1733862",
+   "lon": "78.9511213",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Kothapet, Khanapur mandal, Nirmal, Telangana, 504203, India",
+   "importance": 0.14670416800183103,
+   "lat": "19.0552645",
+   "lon": "78.6913193",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Kothapet, Sultanabad mandal, Peddapalli, Telangana, 505185, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.5564476",
+   "lon": "79.3271960",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Kothapet, Pillutla, Shivampet mandal, Medak, Telangana, 502313, India",
+   "importance": 0.13337083466849772,
+   "lat": "17.8222647",
+   "lon": "78.3304326",
+   "type": "hamlet"
+  }
+ ],
+ "Koti, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Koti, Ward 77 Jambagh, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Nampally mandal, Hyderabad, Telangana, 500001, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3847309",
+   "lon": "78.4836642",
+   "type": "suburb"
+  }
+ ],
+ "Kukatpally, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Kukatpally, Ward 122 Vivekananda Nagar Colony, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500072, India",
+   "importance": 0.37978567549726355,
+   "lat": "17.4930841",
+   "lon": "78.4054408",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Kukatpally, Kukkatpally Main Road - Mumbai Highway, Sumitra Nagar, Kukatpally, Ward 122 Vivekananda Nagar Colony, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500047, India",
+   "importance": 0.21584611680957558,
+   "lat": "17.4850883",
+   "lon": "78.4116380",
+   "type": "station"
+  }
+ ],
+ "Kumram Bheem, Hyderabad, Telangana": [],
+ "Kumuram Bheem Asifabad, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Kumuram Bheem Asifabad, Telangana, India",
+   "importance": 0.4156939097669075,
+   "lat": "19.3338189",
+   "lon": "79.4219793",
+   "type": "administrative"
+  }
+ ],
+ "Kushaiguda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Kushaiguda, Ward 3 Cherlapally, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Kapra mandal, Medchal–Malkajgiri, Telangana, 500103, India",
+   "importance": 0.3649233439058235,
+   "lat": "17.4825451",
+   "lon": "78.5726444",
+   "type": "suburb"
+  }
+ ],
+ "LB Nagar, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "LB Nagar, Ward 18 Lingojiguda, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500074, India",
+   "importance": 0.3708703066864196,
+   "lat": "17.3501617",
+   "lon": "78.5510938",
+   "type": "suburb"
+  }
+ ],
+ "Lakdikapul, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Lakdikapul Road, Saifabad, Ward 91 Khairatabad, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4056719",
+   "lon": "78.4634764",
+   "type": "trunk"
+  },
+  {
+   "category": "highway",
+   "display_name": "Lakdikapul Road, Nampally, Ward 75 Red Hills, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4038227",
+   "lon": "78.4639018",
+   "type": "trunk"
+  },
+  {
+   "category": "highway",
+   "display_name": "Lakdikapul Road, Lakdi-ka-pul, Ward 91 Khairatabad, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4070523",
+   "lon": "78.4608981",
+   "type": "trunk"
+  }
+ ],
+ "Lakdikapul, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "Lakdikapul Road, Red Hills, Nampally, Ward 75 Red Hills, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4031045",
+   "lon": "78.4658813",
+   "type": "trunk"
+  },
+  {
+   "category": "highway",
+   "display_name": "Lakdikapul Road, Saifabad, Ward 91 Khairatabad, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4042226",
+   "lon": "78.4646599",
+   "type": "trunk"
+  },
+  {
+   "category": "highway",
+   "display_name": "Lakdikapul Road, Nampally, Ward 75 Red Hills, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4038757",
+   "lon": "78.4642706",
+   "type": "trunk"
+  },
+  {
+   "category": "highway",
+   "display_name": "Lakdikapul Road, Lakdi-ka-pul, Ward 91 Khairatabad, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4068731",
+   "lon": "78.4614597",
+   "type": "trunk"
+  }
+ ],
+ "Lalaguda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Lalaguda, Marredpally mandal, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Telangana, 500017, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.4405722",
+   "lon": "78.5321477",
+   "type": "neighbourhood"
+  },
+  {
+   "category": "railway",
+   "display_name": "Lalaguda Gate, Marredpally-Tukaram Gate main road, Fateh Nagar, Ward 142 Addagutta, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Malkajgiri mandal, Medchal–Malkajgiri, Telangana, 500017, India",
+   "importance": 0.2659205816262254,
+   "lat": "17.4408124",
+   "lon": "78.5247765",
+   "type": "halt"
+  }
+ ],
+ "Langar Houz, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Ward 66 Langar Houz, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Gandipet mandal, Ranga Reddy, Telangana, 500048, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.3827733",
+   "lon": "78.3925350",
+   "type": "administrative"
+  }
+ ],
+ "Lingampally, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Lingampally, Ward 106 Serilingampally, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500019, India",
+   "importance": 0.37244305375643855,
+   "lat": "17.4881832",
+   "lon": "78.3161120",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "Lingampally, Barkatpura, Ward 80 Kachiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500027, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.3923945",
+   "lon": "78.4916581",
+   "type": "neighbourhood"
+  }
+ ],
+ "Madhapur, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Madhapur, Ward 104 Kondapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500081, India",
+   "importance": 0.3759021037005979,
+   "lat": "17.4408924",
+   "lon": "78.3916304",
+   "type": "suburb"
+  }
+ ],
+ "Mahabubabad, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Mahabubabad, Telangana, India",
+   "importance": 0.4164918895942647,
+   "lat": "17.7138983",
+   "lon": "80.0413425",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Mahabubabad, Mahabubabad mandal, Mahabubabad, Telangana, 506101, India",
+   "importance": 0.2954185985350713,
+   "lat": "17.5957490",
+   "lon": "79.9999224",
+   "type": "town"
+  }
+ ],
+ "Mahabubnagar, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Mahabubnagar, Telangana, India",
+   "importance": 0.43987337935374904,
+   "lat": "16.6965686",
+   "lon": "77.9591146",
+   "type": "administrative"
+  }
+ ],
+ "Maheshwaram, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Maheshwaram Lines, Ward 42 Barkas, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bandlaguda mandal, Hyderabad, Telangana, 500005, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.3158544",
+   "lon": "78.4828417",
+   "type": "neighbourhood"
+  }
+ ],
+ "Malakpet, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Malakpet, Ward 27 Akbarbagh, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Amberpet mandal, Hyderabad, Telangana, 500036, India",
+   "importance": 0.3701845356649174,
+   "lat": "17.3736706",
+   "lon": "78.4996484",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Malakpet, Railway Station Lane, Kala Daira, Dabeerpura, Ward 28 Azampura, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Amberpet mandal, Hyderabad, Telangana, 500023, India",
+   "importance": 0.26704010519783294,
+   "lat": "17.3765035",
+   "lon": "78.4948263",
+   "type": "station"
+  }
+ ],
+ "Malkajgiri, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Malkajgiri, Hyderabad, Malkajgiri mandal, Medchal–Malkajgiri, Telangana, 500047, India",
+   "importance": 0.16006836270695046,
+   "lat": "17.4511764",
+   "lon": "78.5368997",
+   "type": "town"
+  },
+  {
+   "category": "railway",
+   "display_name": "Malkajgiri, street number 16, Mallikarjuna Nagar, Ward 141 Gautham Nagar, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Malkajgiri mandal, Medchal–Malkajgiri, Telangana, 500017, India",
+   "importance": 0.11734328469919902,
+   "lat": "17.4483438",
+   "lon": "78.5289727",
+   "type": "station"
+  }
+ ],
+ "Mancherial, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Mancherial, Telangana, India",
+   "importance": 0.41958999249091855,
+   "lat": "18.9812967",
+   "lon": "79.5198096",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Mancherial, Mancherial mandal, Mancherial, Telangana, 504208, India",
+   "importance": 0.3245597611328047,
+   "lat": "18.8761795",
+   "lon": "79.4449696",
+   "type": "town"
+  }
+ ],
+ "Manikonda, Hyderabad, Telangana": [
+  {
+   "category": "landuse",
+   "display_name": "Puppalaguda village, Manikonda, Ibrahim Bagh, Hyderabad, Gandipet mandal, Ranga Reddy, Telangana, 500089, India",
+   "importance": 0.08005369878690773,
+   "lat": "17.3999951",
+   "lon": "78.3861689",
+   "type": "residential"
+  },
+  {
+   "category": "natural",
+   "display_name": "Manikonda Cheruvu, Manikonda, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Gandipet mandal, Ranga Reddy, Telangana, India",
+   "importance": 0.10673502937361713,
+   "lat": "17.4135407",
+   "lon": "78.3744251",
+   "type": "water"
+  }
+ ],
+ "Manikonda, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Manikonda, Gandipet mandal, Ranga Reddy, Telangana, 500089, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4037073",
+   "lon": "78.3766148",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "Manikonda, Gandipet mandal, Ranga Reddy, Telangana, 500104, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.4146380",
+   "lon": "78.3766586",
+   "type": "neighbourhood"
+  },
+  {
+   "category": "landuse",
+   "display_name": "Puppalaguda village, Manikonda, Ibrahim Bagh, Hyderabad, Gandipet mandal, Ranga Reddy, Telangana, 500089, India",
+   "importance": 0.08005369878690773,
+   "lat": "17.3999951",
+   "lon": "78.3861689",
+   "type": "residential"
+  }
+ ],
+ "Manuguru, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Manuguru, Manuguru mandal, Bhadradri Kothagudem, Telangana, 507117, India",
+   "importance": 0.29396319343666205,
+   "lat": "17.9383442",
+   "lon": "80.8179917",
+   "type": "town"
+  }
+ ],
+ "Marredpally, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Marredpally mandal, Secunderabad, Hyderabad, Telangana, 500003, India",
+   "importance": 0.24006836270695045,
+   "lat": "17.4507936",
+   "lon": "78.5048972",
+   "type": "administrative"
+  }
+ ],
+ "Masab Tank, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Masab Tank, Ward 74 Ahmed Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500028, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4029622",
+   "lon": "78.4507540",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "Masab Tank, Ex Service Men Colony, Masab Tank, Ward 74 Ahmed Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500028, India",
+   "importance": 0.06673502937361715,
+   "lat": "17.4003845",
+   "lon": "78.4489409",
+   "type": "locality"
+  },
+  {
+   "category": "amenity",
+   "display_name": "masab tank, Masab Tank Road, Shanti Nagar, Masab Tank, Ward 75 Red Hills, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4044134",
+   "lon": "78.4558744",
+   "type": "college"
+  }
+ ],
+ "Medak, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Medak, Telangana, India",
+   "importance": 0.444243590667141,
+   "lat": "17.9375095",
+   "lon": "78.2117450",
+   "type": "administrative"
+  }
+ ],
+ "Medchal, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Medchal, Medchal mandal, Medchal–Malkajgiri, Telangana, 501401, India",
+   "importance": 0.37653081765694324,
+   "lat": "17.6339929",
+   "lon": "78.4843146",
+   "type": "village"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.4032238424858545,
+   "lat": "17.5349835",
+   "lon": "78.5246387",
+   "type": "administrative"
+  }
+ ],
+ "Meerpet, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Ward 4 Meerpet H.B Colony, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.4546432",
+   "lon": "78.5715499",
+   "type": "administrative"
+  },
+  {
+   "category": "building",
+   "display_name": "Meerpet Ward office, A.P.H.B Colony Main Road, Mangapuram Colony, Ward 4 Meerpet H.B Colony, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500040, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4580965",
+   "lon": "78.5646487",
+   "type": "public"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Petyaari Pet Clinic Grooming and Diagnostics, H 8-147, near Gayathri Nagar, Kharmanghat, Jillelaguda, near HDFC Bank and Union Bank, Meerpet,, Inner Ring Road, Mythripuram, Karmanghat, Ward 17 Champapet, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Balapur mandal, Ranga Reddy, Telangana, 500079, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3376801",
+   "lon": "78.5322366",
+   "type": "veterinary"
+  }
+ ],
+ "Mehdipatnam, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Mehdipatnam, Ward 70 Mehdipatnam, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500008, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3942627",
+   "lon": "78.4342514",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "mehdipatnam, Ward 71 Gudimalkapur, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500264, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.3771550",
+   "lon": "78.4399776",
+   "type": "neighbourhood"
+  },
+  {
+   "category": "highway",
+   "display_name": "Mehdipatnam, Golkonda Road, P&T Colony, Mehdipatnam, Ward 70 Mehdipatnam, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500028, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3946168",
+   "lon": "78.4392847",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Mehdipatnam, Golkonda Road, Ward 69 Nanal Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Asif Nagar mandal, Hyderabad, Telangana, 500028, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3956739",
+   "lon": "78.4412338",
+   "type": "bus_stop"
+  }
+ ],
+ "Mirchowk, Hyderabad, Telangana": [],
+ "Mirchowk, Telangana, India": [],
+ "Miryalaguda, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Miryalaguda, Miryalaguda mandal, Nalgonda, Telangana, 508207, India",
+   "importance": 0.2772938966131108,
+   "lat": "16.8710119",
+   "lon": "79.5617353",
+   "type": "city"
+  },
+  {
+   "category": "railway",
+   "display_name": "Miryalaguda, NH167, Miryalaguda, Miryalaguda mandal, Nalgonda, Telangana, 508207, India",
+   "importance": 0.24782860043147328,
+   "lat": "16.8601014",
+   "lon": "79.5339903",
+   "type": "station"
+  }
+ ],
+ "Miyapur, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Miyapur, Ward 108 Miyapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500049, India",
+   "importance": 0.38584692642506985,
+   "lat": "17.4981608",
+   "lon": "78.3567628",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Miyapur, Nizampet - Miyapur Road Mumbai Highway, Miyapur, Ward 108 Miyapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500049, India",
+   "importance": 0.22489365626900393,
+   "lat": "17.4965392",
+   "lon": "78.3730252",
+   "type": "station"
+  }
+ ],
+ "Moosapet, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Moosapet, Ward 117 Moosapet, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500114, India",
+   "importance": 0.36736730413826313,
+   "lat": "17.4685307",
+   "lon": "78.4206695",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Moosapet, Moosapet Road - Mumbai Highway, Ward 115 Balaji Nagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500018, India",
+   "importance": 0.21822785325192331,
+   "lat": "17.4719703",
+   "lon": "78.4260361",
+   "type": "station"
+  }
+ ],
+ "Mulugu, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Mulugu, Telangana, India",
+   "importance": 0.35263345776344923,
+   "lat": "18.3145348",
+   "lon": "80.3458816",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Mulugu, Mulug mandal, Mulugu, Telangana, 506343, India",
+   "importance": 0.16004000076295108,
+   "lat": "18.1932372",
+   "lon": "79.9413676",
+   "type": "town"
+  },
+  {
+   "category": "place",
+   "display_name": "Mulugu, Mulug mandal, Siddipet, Telangana, 502279, India",
+   "importance": 0.14670416800183103,
+   "lat": "17.7436949",
+   "lon": "78.6297700",
+   "type": "village"
+  }
+ ],
+ "Musheerabad, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Musheerabad, Zamistanpur, Ward 88 Bholakpur, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Musheerabad mandal, Hyderabad, Telangana, 500020, India",
+   "importance": 0.37064251329451636,
+   "lat": "17.4191423",
+   "lon": "78.4985732",
+   "type": "neighbourhood"
+  },
+  {
+   "category": "place",
+   "display_name": "Musheerabad, Ward 86 Musheerabad, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Musheerabad mandal, Hyderabad, Telangana, 500020, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4146753",
+   "lon": "78.5068215",
+   "type": "suburb"
+  }
+ ],
+ "Nacharam, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Nacharam, Ward 6 Nacharam, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500076, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4284936",
+   "lon": "78.5528098",
+   "type": "suburb"
+  }
+ ],
+ "Nagarkurnool, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Nagarkurnool, Telangana, India",
+   "importance": 0.4041879687077734,
+   "lat": "16.4157626",
+   "lon": "78.6830433",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Nagarkurnool, Nagar_Kurnool mandal, Nagarkurnool, Telangana, 509209, India",
+   "importance": 0.16004000076295108,
+   "lat": "16.4870296",
+   "lon": "78.3169003",
+   "type": "town"
+  }
+ ],
+ "Nalgonda, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Nalgonda, Nalgonda mandal, Nalgonda, Telangana, 508001, India",
+   "importance": 0.45869400735209326,
+   "lat": "17.0504406",
+   "lon": "79.2669235",
+   "type": "city"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Nalgonda, Telangana, India",
+   "importance": 0.44614411899810325,
+   "lat": "16.8579636",
+   "lon": "79.2174935",
+   "type": "administrative"
+  }
+ ],
+ "Nampally, Hyderabad, Telangana": [
+  {
+   "category": "railway",
+   "display_name": "Nampally, NH44;NH65;NH163, Fateh Maidan, Ward 78 Gunfoundry, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Nampally mandal, Hyderabad, Telangana, 500001, India",
+   "importance": 0.22697289548003588,
+   "lat": "17.3923995",
+   "lon": "78.4701477",
+   "type": "station"
+  },
+  {
+   "category": "place",
+   "display_name": "Nampally, Ward 75 Red Hills, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Nampally mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3918524",
+   "lon": "78.4660052",
+   "type": "suburb"
+  }
+ ],
+ "Nanakramguda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Nanakramguda, Ward 105 Gachibowli, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500008, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.4217796",
+   "lon": "78.3379784",
+   "type": "neighbourhood"
+  },
+  {
+   "category": "office",
+   "display_name": "google office, Nanakramguda, Road No 2, Ward 105 Gachibowli, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500032, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4174696",
+   "lon": "78.3436014",
+   "type": "company"
+  }
+ ],
+ "Narayanguda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Narayanguda, Ward 79 Himayath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Himayatnagar mandal, Hyderabad, Telangana, 500029, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3981159",
+   "lon": "78.4885006",
+   "type": "suburb"
+  }
+ ],
+ "Narayanpet, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Narayanpet, Telangana, India",
+   "importance": 0.34731627116286135,
+   "lat": "16.7005518",
+   "lon": "77.6164845",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Narayanpet, Narayanpet mandal, Narayanpet, Telangana, 509210, India",
+   "importance": 0.16004217517357136,
+   "lat": "16.7477612",
+   "lon": "77.4949954",
+   "type": "town"
+  }
+ ],
+ "Narsingi, Hyderabad, Telangana": [],
+ "Narsingi, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Narsingi, Manchirevula, Gandipet mandal, Ranga Reddy, Telangana, 500089, India",
+   "importance": 0.36760675791195535,
+   "lat": "17.3915187",
+   "lon": "78.3598924",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "Narsingi, Narsingi mandal, Medak, Telangana, 502248, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.0440017",
+   "lon": "78.4261317",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Narsingi, Papannapet mandal, Medak, Telangana, 502302, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.0191012",
+   "lon": "78.0692712",
+   "type": "village"
+  }
+ ],
+ "Nirmal, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Nirmal, Telangana, India",
+   "importance": 0.42012812644844244,
+   "lat": "19.0915210",
+   "lon": "78.3966090",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Nirmal, Nirmal mandal, Nirmal, Telangana, 504106, India",
+   "importance": 0.3294460664555125,
+   "lat": "19.0924602",
+   "lon": "78.3486041",
+   "type": "town"
+  }
+ ],
+ "Nizamabad, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Nizamabad, Nizamabad South mandal, Nizamabad, Telangana, 503001, India",
+   "importance": 0.4726742255034984,
+   "lat": "18.6731912",
+   "lon": "78.0978195",
+   "type": "city"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Nizamabad, Telangana, India",
+   "importance": 0.455650219131522,
+   "lat": "18.7248422",
+   "lon": "78.1921833",
+   "type": "administrative"
+  }
+ ],
+ "Nizampet, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Nizampet - Miyapur Road Mumbai Highway, Vasantha Nagar, Satavahana Nagar, Ward 123 Hydernagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500085, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4985520",
+   "lon": "78.3796744",
+   "type": "trunk"
+  },
+  {
+   "category": "highway",
+   "display_name": "Nizampet - JNTU Road Mumbai Highway, Vasantha Nagar, Satavahana Nagar, Ward 123 Hydernagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500085, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4977568",
+   "lon": "78.3923874",
+   "type": "trunk"
+  },
+  {
+   "category": "highway",
+   "display_name": "Nizampet Road, Nagarjuna Homes, Satavahana Nagar, Ward 123 Hydernagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500085, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.5044292",
+   "lon": "78.3874301",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Nizampet Road, Brindavan Colony, Satavahana Nagar, Bachupally mandal, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500085, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.5083951",
+   "lon": "78.3854192",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Nizampet Road, Brindavan Colony, Satavahana Nagar, Ward 123 Hydernagar, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Kukatpally mandal, Medchal–Malkajgiri, Telangana, 500085, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.5073012",
+   "lon": "78.3859434",
+   "type": "primary"
+  }
+ ],
+ "Nizampet, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Nizampet, Bachupally mandal, Medchal–Malkajgiri, Telangana, 500090, India",
+   "importance": 0.3920559394597916,
+   "lat": "17.5153970",
+   "lon": "78.3817156",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "Nizampet, Khammam, Khammam Urban mandal, Khammam, Telangana, 507202, India",
+   "importance": 0.14672038529030285,
+   "lat": "17.2468455",
+   "lon": "80.1487169",
+   "type": "suburb"
+  },
+  {
+   "category": "place",
+   "display_name": "Nizampet, Narayankhed mandal, Sangareddy, Telangana, 502271, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.0920331",
+   "lon": "77.8815974",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Nizampet, Nizampet mandal, Medak, Telangana, 502102, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.1287229",
+   "lon": "78.5317325",
+   "type": "village"
+  }
+ ],
+ "Old City, Hyderabad, Telangana": [],
+ "Old City, Telangana, India": [],
+ "Pahadishareef, Hyderabad, Telangana": [],
+ "Pahadishareef, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "Pahadishareef - II, Srisailam Highway, Wadi-E-Omar, Quba Colony, Balapur mandal, Ranga Reddy, Telangana, 500005, India",
+   "importance": 5.36987869077137e-05,
+   "lat": "17.2875100",
+   "lon": "78.4651026",
+   "type": "childcare"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Govt. Unani Dispensary, Pahadishareef, Srisailam Highway, Devender Colony, Pahadi Sharif, Balapur mandal, Ranga Reddy, Telangana, 500077, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "17.2667985",
+   "lon": "78.4666903",
+   "type": "doctors"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Pahadishareef Near pahadi bus stop Jalpally - HUA (Basthi Dawakhana), Srisailam Highway, Devender Colony, Pahadi Sharif, Balapur mandal, Ranga Reddy, Telangana, 500077, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "17.2689061",
+   "lon": "78.4729567",
+   "type": "health_post"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Pahadishareef Police Station, Srisailam Highway, Devender Colony, Pahadi Sharif, Balapur mandal, Ranga Reddy, Telangana, 501510, India",
+   "importance": 3.750133516437045e-05,
+   "lat": "17.2641465",
+   "lon": "78.4741378",
+   "type": "police"
+  }
+ ],
+ "Patancheru, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Patancheru, Ward 113 Patancheruvu, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Patancheruvu mandal, Sangareddy, Telangana, 502319, India",
+   "importance": 0.3793875555226289,
+   "lat": "17.5286092",
+   "lon": "78.2674254",
+   "type": "suburb"
+  },
+  {
+   "category": "water",
+   "display_name": "patancheru, Patancheru, Ward 113 Patancheruvu, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Patancheruvu mandal, Sangareddy, Telangana, 502319, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.5361342",
+   "lon": "78.2687903",
+   "type": "lake"
+  }
+ ],
+ "Peddapalli, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Peddapalli, Telangana, India",
+   "importance": 0.41705598036976543,
+   "lat": "18.6206531",
+   "lon": "79.4950171",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Peddapalli, Peddapalli mandal, Peddapalli, Telangana, 505172, India",
+   "importance": 0.26704010519783294,
+   "lat": "18.6177235",
+   "lon": "79.3868069",
+   "type": "town"
+  }
+ ],
+ "Pet Basheerabad, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "Pet Basheerabad - III, Nizamabad Road, PET Bashirabad, Jeedimetla Village, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5139190",
+   "lon": "78.4806686",
+   "type": "childcare"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Pet Basheerabad - II, green park main road, Green Park, Jeedimetla Village, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5085181",
+   "lon": "78.4756918",
+   "type": "childcare"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Pet Basheerabad - I, green park main road, Green Park, Jeedimetla Village, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5091957",
+   "lon": "78.4763691",
+   "type": "childcare"
+  }
+ ],
+ "Pet Basheerabad, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "Pet Basheerabad - III, Nizamabad Road, PET Bashirabad, Jeedimetla Village, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500100, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5139190",
+   "lon": "78.4806686",
+   "type": "childcare"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Pet Basheerabad - II, green park main road, Green Park, Jeedimetla Village, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5085181",
+   "lon": "78.4756918",
+   "type": "childcare"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Pet Basheerabad - I, green park main road, Green Park, Jeedimetla Village, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.5091957",
+   "lon": "78.4763691",
+   "type": "childcare"
+  }
+ ],
+ "Punjagutta, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "Punjagutta, Ameerpet Road - Panjagutta Main Road, Somajiguda, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4286964",
+   "lon": "78.4519072",
+   "type": "childcare"
+  },
+  {
+   "category": "highway",
+   "display_name": "Punjagutta Flyover, Nishat Bagh Colony, Somajiguda, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4271001",
+   "lon": "78.4525454",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Punjagutta Flyover, Nagarjuna Hills, Banjara Hills, Ward 92 Venkateshwara Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4255073",
+   "lon": "78.4487895",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Punjagutta Flyover, Nagarjuna Hills, Banjara Hills, Ward 92 Venkateshwara Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500034, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4237226",
+   "lon": "78.4483379",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Punjagutta Junction, Nishat Bagh Colony, Somajiguda, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4268561",
+   "lon": "78.4524552",
+   "type": "trunk"
+  }
+ ],
+ "Punjagutta, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "Punjagutta, Ameerpet Road - Panjagutta Main Road, Somajiguda, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4286964",
+   "lon": "78.4519072",
+   "type": "childcare"
+  },
+  {
+   "category": "highway",
+   "display_name": "Punjagutta Flyover, Nishat Bagh Colony, Somajiguda, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4271001",
+   "lon": "78.4525454",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Punjagutta Flyover, Nagarjuna Hills, Banjara Hills, Ward 92 Venkateshwara Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4255073",
+   "lon": "78.4487895",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Punjagutta Flyover, Nagarjuna Hills, Banjara Hills, Ward 92 Venkateshwara Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500034, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4237226",
+   "lon": "78.4483379",
+   "type": "primary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Punjagutta Junction, Banjara Hills, Ward 92 Venkateshwara Colony, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4267870",
+   "lon": "78.4523637",
+   "type": "trunk"
+  }
+ ],
+ "Quthbullapur, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Ward 131 Quthbullapur, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.4966655",
+   "lon": "78.4606445",
+   "type": "administrative"
+  },
+  {
+   "category": "highway",
+   "display_name": "Quthbullapur Main Road, Venkateswara Nagar, Ward 131 Quthbullapur, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.5017063",
+   "lon": "78.4541750",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Quthbullapur Main Road, Ayodhya Nagar, Qutubullapur, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.5045122",
+   "lon": "78.4587452",
+   "type": "residential"
+  },
+  {
+   "category": "highway",
+   "display_name": "Quthbullapur Main Road, Vani Nagar, Ward 131 Quthbullapur, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.4995896",
+   "lon": "78.4525101",
+   "type": "secondary"
+  },
+  {
+   "category": "highway",
+   "display_name": "Quthbullapur Main Road, Jayaram Nagar, Qutubullapur, Ward 132 Jeedimetla, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Quthbullapur mandal, Medchal–Malkajgiri, Telangana, 500009, India",
+   "importance": 0.05340169604028378,
+   "lat": "17.5026975",
+   "lon": "78.4572530",
+   "type": "secondary"
+  }
+ ],
+ "Raidurg, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Raidurg, Ward 105 Gachibowli, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500110, India",
+   "importance": 0.36664364446418835,
+   "lat": "17.4141743",
+   "lon": "78.3907158",
+   "type": "neighbourhood"
+  },
+  {
+   "category": "railway",
+   "display_name": "Raidurg, HITEC City Road, Madhapur, Ward 104 Kondapur, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500081, India",
+   "importance": 0.22898814784265079,
+   "lat": "17.4421800",
+   "lon": "78.3771819",
+   "type": "station"
+  }
+ ],
+ "Rajanna Sircilla, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Rajanna Sircilla, Telangana, India",
+   "importance": 0.38867939096549164,
+   "lat": "18.4521160",
+   "lon": "78.7645584",
+   "type": "administrative"
+  }
+ ],
+ "Rajendranagar, Hyderabad, Telangana": [
+  {
+   "category": "landuse",
+   "display_name": "TGSRTC Bus Depot , Rajendranagar, Budvel, Ward 60 Rajendra Nagar, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Rajendranagar mandal, Ranga Reddy, Telangana, 500030, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.3346211",
+   "lon": "78.4086800",
+   "type": "industrial"
+  },
+  {
+   "category": "highway",
+   "display_name": "TGSRTC Rajendranagar Bus Depot Inner Road, TGSRTC Bus Depot , Rajendranagar, Budvel, Ward 60 Rajendra Nagar, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Rajendranagar mandal, Ranga Reddy, Telangana, 500030, India",
+   "importance": 0.040068362706950474,
+   "lat": "17.3351153",
+   "lon": "78.4093729",
+   "type": "service"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Community Health Centre Rajendranagar, Rajendra nagar road, Hanuman Nagar, Rajendra Nagar, Ward 60 Rajendra Nagar, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Rajendranagar mandal, Ranga Reddy, Telangana, 500030, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3203486",
+   "lon": "78.4018045",
+   "type": "hospital"
+  },
+  {
+   "category": "building",
+   "display_name": "Government High School (ZPHS) Rajendranagar, Rajendra nagar road, Hanuman Nagar, Rajendra Nagar, Ward 60 Rajendra Nagar, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Rajendranagar mandal, Ranga Reddy, Telangana, 500030, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3263325",
+   "lon": "78.4075661",
+   "type": "yes"
+  },
+  {
+   "category": "healthcare",
+   "display_name": "Community Health Centre, Rajendranagar, Rajendra nagar road, Bansilal Nagar, Budvel, Ward 60 Rajendra Nagar, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Rajendranagar mandal, Ranga Reddy, Telangana, 500030, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3360462",
+   "lon": "78.4115280",
+   "type": "centre"
+  }
+ ],
+ "Rajendranagar, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Rajendranagar, Bommanapalli, Tekulapalle mandal, Bhadradri Kothagudem, Telangana, 507101, India",
+   "importance": 0.13337083466849772,
+   "lat": "17.5875830",
+   "lon": "80.5840218",
+   "type": "hamlet"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Rajendranagar mandal, Ranga Reddy, Telangana, India",
+   "importance": 0.3799838315762615,
+   "lat": "17.3200739",
+   "lon": "78.4185890",
+   "type": "administrative"
+  }
+ ],
+ "Ramagundam, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Ramagundam, Ramagundam mandal, Peddapalli, Telangana, 505208, India",
+   "importance": 0.3754795826599041,
+   "lat": "18.7615156",
+   "lon": "79.4787848",
+   "type": "city"
+  }
+ ],
+ "Ranga Reddy, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Ranga Reddy, Telangana, India",
+   "importance": 0.4941169814366454,
+   "lat": "17.1333954",
+   "lon": "78.3970979",
+   "type": "administrative"
+  }
+ ],
+ "Reinbazar, Hyderabad, Telangana": [],
+ "Reinbazar, Telangana, India": [],
+ "Saifabad, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Saifabad, Ward 91 Khairatabad, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500004, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4047878",
+   "lon": "78.4658367",
+   "type": "suburb"
+  }
+ ],
+ "Sainikpuri, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Sainikpuri, Ward 1 Kapra, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Kapra mandal, Medchal–Malkajgiri, Telangana, 500094, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4892154",
+   "lon": "78.5424889",
+   "type": "suburb"
+  }
+ ],
+ "Sanathnagar, Hyderabad, Telangana": [
+  {
+   "category": "leisure",
+   "display_name": "Sanathnagar Industrial Estate Park, Sanath Nagar, Ward 100 Sanath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500018, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.4569654",
+   "lon": "78.4434781",
+   "type": "park"
+  },
+  {
+   "category": "leisure",
+   "display_name": "Sanathnagar Swimming Pool, SRT, Ward 100 Sanath Nagar, Fateh Nagar, Sanath Nagar, Ward 100 Sanath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500018, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4542182",
+   "lon": "78.4454956",
+   "type": "swimming_pool"
+  }
+ ],
+ "Sanathnagar, Telangana, India": [
+  {
+   "category": "leisure",
+   "display_name": "Sanathnagar Industrial Estate Park, Sanath Nagar, Ward 100 Sanath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500018, India",
+   "importance": 0.08006836270695046,
+   "lat": "17.4569654",
+   "lon": "78.4434781",
+   "type": "park"
+  },
+  {
+   "category": "leisure",
+   "display_name": "Sanathnagar Swimming Pool, SRT, Ward 100 Sanath Nagar, Fateh Nagar, Sanath Nagar, Ward 100 Sanath Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Balanagar mandal, Medchal–Malkajgiri, Telangana, 500018, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4542182",
+   "lon": "78.4454956",
+   "type": "swimming_pool"
+  }
+ ],
+ "Sangareddy, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Sangareddy, Telangana, India",
+   "importance": 0.42407954743729187,
+   "lat": "17.8684342",
+   "lon": "77.8227189",
+   "type": "administrative"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Sangareddy mandal, Sangareddy, Telangana, India",
+   "importance": 0.33029660482760953,
+   "lat": "17.6155151",
+   "lon": "78.0817225",
+   "type": "administrative"
+  }
+ ],
+ "Santoshnagar, Hyderabad, Telangana": [
+  {
+   "category": "highway",
+   "display_name": "Santoshnagar, Santosh Nagar Main ROad, Sanjeevaiah Nagar, Ward 39 Santhosh Nagar, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500059, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3467185",
+   "lon": "78.5081947",
+   "type": "bus_stop"
+  }
+ ],
+ "Santoshnagar, Telangana, India": [
+  {
+   "category": "highway",
+   "display_name": "Santoshnagar, Santosh Nagar Main ROad, Sanjeevaiah Nagar, Ward 39 Santhosh Nagar, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500059, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3467185",
+   "lon": "78.5081947",
+   "type": "bus_stop"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Santoshnagar, NH765D, Kothabadi Mori, Tirmalapur, Nizamsagar mandal, Kamareddy, Telangana, India",
+   "importance": 3.8683909361364424e-05,
+   "lat": "18.3164389",
+   "lon": "77.9136664",
+   "type": "childcare"
+  }
+ ],
+ "Saroornagar, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Ward 19 Saroornagar, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500035, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.3611655",
+   "lon": "78.5387443",
+   "type": "administrative"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Adikari Nagar, saroornagar (Basti Dawakhana), Road Number 1, Bhagya Nagar Colony, LB Nagar, Ward 18 Lingojiguda, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500079, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3457689",
+   "lon": "78.5347809",
+   "type": "health_post"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Urban Primary Health Centre, Champapet Ph-II, Saroornagar, Saroor Nagar Mini Tank Bund Road, P&T Colony, Ward 23 Gaddiannaram, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500659, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3589920",
+   "lon": "78.5244222",
+   "type": "clinic"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Ambedkar Nagar, Doctors Colony, Saroornagar (Basthi Dawakhana), Road Number 10, Lingojiguda, LB Nagar, Ward 18 Lingojiguda, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500079, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3499843",
+   "lon": "78.5353495",
+   "type": "health_post"
+  },
+  {
+   "category": "amenity",
+   "display_name": "NTR Nagar, Saroornagar (Basthi Dawakhana), green hills colony, NTR Nagar, Ward 20 RK Puram, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500102, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3577692",
+   "lon": "78.5494821",
+   "type": "health_post"
+  }
+ ],
+ "Secunderabad, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Secunderabad, Hyderabad, Telangana, 500003, India",
+   "importance": 0.48088253121850977,
+   "lat": "17.4337246",
+   "lon": "78.5006827",
+   "type": "city"
+  }
+ ],
+ "Serilingampally, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Ward 106 Serilingampally, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, India",
+   "importance": 0.1334016960402838,
+   "lat": "17.4667166",
+   "lon": "78.3404210",
+   "type": "administrative"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Vidyanjali High School, 147, Doyens Rd, Doyens Colony, Serilingampally, Hyderabad, Telangana 500019, Old Bombay Road, Doyens Township, Masjid Banda, Ward 106 Serilingampally, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500019, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4749504",
+   "lon": "78.3288598",
+   "type": "school"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Urban Primary Health Centre Serilingampally (Urban), Old Bombay Road, Anand Nagar, Lingampally, Ward 106 Serilingampally, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500019, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4795206",
+   "lon": "78.3208144",
+   "type": "clinic"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Naddigadda Tanda, Serilingampally (Basthi Dawakhana), Old Mumbai Highway, Anand Nagar, Lingampally, Ward 106 Serilingampally, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500019, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4742166",
+   "lon": "78.3193338",
+   "type": "health_post"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Gopanpally, Serilingampally (Basthi Dawakhana), Old Mumbai Highway, Anand Nagar, Lingampally, Ward 106 Serilingampally, Greater Hyderabad Municipal Corporation West Zone, Hyderabad, Serilingampalle mandal, Ranga Reddy, Telangana, 500019, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4795342",
+   "lon": "78.3214286",
+   "type": "health_post"
+  }
+ ],
+ "Shadnagar, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Shadnagar, Farooqnagar mandal, Ranga Reddy, Telangana, 509216, India",
+   "importance": 0.1600375013351644,
+   "lat": "17.0671702",
+   "lon": "78.2045948",
+   "type": "town"
+  }
+ ],
+ "Shalibanda, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "Kummariwadi, Shalibanda(Basti Dwakhana), Fateh Darwaza Road, Qazipura, Aliabad, Ward 54 Jahanuma, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, 500064, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3503945",
+   "lon": "78.4652696",
+   "type": "health_post"
+  }
+ ],
+ "Shalibanda, Telangana, India": [
+  {
+   "category": "amenity",
+   "display_name": "Kummariwadi, Shalibanda(Basti Dwakhana), Fateh Darwaza Road, Qazipura, Aliabad, Ward 54 Jahanuma, Greater Hyderabad Municipal Corporation South Zone, Hyderabad, Bahadurpura mandal, Hyderabad, Telangana, 500064, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3503945",
+   "lon": "78.4652696",
+   "type": "health_post"
+  },
+  {
+   "category": "amenity",
+   "display_name": "SHALIBANDA COLONY, devarakonda road, Devarakonda, Devarakonda mandal, Nalgonda, Telangana, 508248, India",
+   "importance": 3.9855802243030704e-05,
+   "lat": "16.6952367",
+   "lon": "78.9205094",
+   "type": "childcare"
+  }
+ ],
+ "Shamirpet, Hyderabad, Telangana": [],
+ "Shamirpet, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Shamirpet mandal, Medchal–Malkajgiri, Telangana, India",
+   "importance": 0.24004000076295107,
+   "lat": "17.5942672",
+   "lon": "78.5743878",
+   "type": "administrative"
+  }
+ ],
+ "Shamshabad, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "79W7+4M7, Kothwalguda, Telangana, Shamshabad, Hyderabad, Moinabad mandal, Ranga Reddy, Telangana, 501218, India",
+   "importance": 5.5001907377691576e-05,
+   "lat": "17.2950515",
+   "lon": "78.3641547",
+   "type": "grave_yard"
+  },
+  {
+   "category": "amenity",
+   "display_name": "Sri Sita Rama Chandra Swami Temple, 784W+V4G, Nagarguda - Shamshabad Rd, Near Rajeev Gandhi International Airport, Shamshabad, Ammapalle, Telangana, Nethaji Rd, Narkhuda, Hyderabad, Ranga Reddy, Telangana, 501218, India",
+   "importance": 5.5001907377691576e-05,
+   "lat": "17.2572593",
+   "lon": "78.3451024",
+   "type": "place_of_worship"
+  },
+  {
+   "category": "shop",
+   "display_name": "Pen 'N' Paper Stationary & More, 68XJ+JJ Chowdariguda, Telangana, Shamshabad, Chowderguda, Hyderabad, Ranga Reddy, Telangana, 501218, India",
+   "importance": 5.5001907377691576e-05,
+   "lat": "17.2491625",
+   "lon": "78.3315904",
+   "type": "books"
+  },
+  {
+   "category": "shop",
+   "display_name": "ramdev kirana and general store, Shop.No. 26part, to, shapur main road, near Hanuman mandir, Narkhuda, Chowdariguda, Telangana 501218, Shamshabad, Chowderguda, Hyderabad, Ranga Reddy, Telangana, 501218, India",
+   "importance": 5.5001907377691576e-05,
+   "lat": "17.2497087",
+   "lon": "78.3326089",
+   "type": "yes"
+  },
+  {
+   "category": "office",
+   "display_name": "LUCKY REAL ESTATE, 68XJ+JH Chowdariguda, Telangana, Shamshabad, Chowderguda, Hyderabad, Ranga Reddy, Telangana, 501218, India",
+   "importance": 5.5001907377691576e-05,
+   "lat": "17.2490959",
+   "lon": "78.3314216",
+   "type": "estate_agent"
+  }
+ ],
+ "Shamshabad, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Shamshabad, Shamshabad mandal, Ranga Reddy, Telangana, 501218, India",
+   "importance": 0.3869235073939477,
+   "lat": "17.2611444",
+   "lon": "78.3931943",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Shamshabad, Nallabelli mandal, Warangal, Telangana, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.0652448",
+   "lon": "79.9103773",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Shamshabad, Manakondur mandal, Karimnagar, Telangana, 505469, India",
+   "importance": 0.14670416800183103,
+   "lat": "18.3331472",
+   "lon": "79.2680894",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Shamshabad, Bela mandal, Adilabad, Telangana, 504309, India",
+   "importance": 0.14670416800183103,
+   "lat": "19.7273038",
+   "lon": "78.7617896",
+   "type": "village"
+  }
+ ],
+ "Siddipet, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Siddipet, Telangana, India",
+   "importance": 0.4181697918103512,
+   "lat": "18.0055851",
+   "lon": "78.8961130",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Siddipet, Siddipet Urban mandal, Siddipet, Telangana, 502103, India",
+   "importance": 0.3331894015087746,
+   "lat": "18.1017739",
+   "lon": "78.8520128",
+   "type": "city"
+  }
+ ],
+ "Sircilla, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Sircilla, Sircilla mandal, Rajanna Sircilla, Telangana, 505301, India",
+   "importance": 0.306026056337308,
+   "lat": "18.3897573",
+   "lon": "78.8085973",
+   "type": "town"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Rajanna Sircilla, Telangana, India",
+   "importance": 0.38867939096549164,
+   "lat": "18.4521160",
+   "lon": "78.7645584",
+   "type": "administrative"
+  }
+ ],
+ "Somajiguda, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Somajiguda, Ward 97 Somajiguda, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Khairatabad mandal, Hyderabad, Telangana, 500082, India",
+   "importance": 0.3699543402288119,
+   "lat": "17.4255053",
+   "lon": "78.4585197",
+   "type": "suburb"
+  }
+ ],
+ "Suryapet, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Suryapet, Telangana, India",
+   "importance": 0.416605097114494,
+   "lat": "17.0800139",
+   "lon": "79.7925330",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Suryapet, Suryapet mandal, Suryapet, Telangana, 508213, India",
+   "importance": 0.38288639822487014,
+   "lat": "17.1405328",
+   "lon": "79.6225105",
+   "type": "city"
+  }
+ ],
+ "Tarnaka, Hyderabad, Telangana": [
+  {
+   "category": "leisure",
+   "display_name": "Tarnaka, lane number 5, Hanuman Nagar Colony, Marredpally mandal, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Telangana, 500017, India",
+   "importance": 0.3704139248106284,
+   "lat": "17.4285479",
+   "lon": "78.5379433",
+   "type": "beach_resort"
+  },
+  {
+   "category": "railway",
+   "display_name": "Tarnaka, Krishna Deva Raya Road, Mettuguda, Sitaphalmandi, Marredpally mandal, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Malkajgiri mandal, Hyderabad, Telangana, 500017, India",
+   "importance": 0.205345191009919,
+   "lat": "17.4282965",
+   "lon": "78.5284415",
+   "type": "station"
+  },
+  {
+   "category": "railway",
+   "display_name": "Tarnaka, Krishna Deva Raya Road, Mettuguda, Sitaphalmandi, Marredpally mandal, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Malkajgiri mandal, Hyderabad, Telangana, 500017, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4283192",
+   "lon": "78.5284576",
+   "type": "stop"
+  },
+  {
+   "category": "shop",
+   "display_name": "Sudharshan, Tarnaka, Street No 1, Hanuman Nagar Colony, Marredpally mandal, Greater Hyderabad Municipal Corporation North Zone, Hyderabad, Telangana, 500017, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.4248942",
+   "lon": "78.5358894",
+   "type": "confectionery"
+  }
+ ],
+ "Tolichowki, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Tolichowki, Ward 94 Shaikpet, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Shaikpet mandal, Hyderabad, Telangana, 500008, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.4002904",
+   "lon": "78.4118051",
+   "type": "suburb"
+  },
+  {
+   "category": "highway",
+   "display_name": "Tolichowki, Tolichowki Road, Deluxe Colony, Tolichowki, Ward 94 Shaikpet, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Shaikpet mandal, Hyderabad, Telangana, 500008, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3989449",
+   "lon": "78.4154157",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Tolichowki, Tolichowki Flyover, Deluxe Colony, Tolichowki, Ward 69 Nanal Nagar, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Shaikpet mandal, Hyderabad, Telangana, 500008, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3986352",
+   "lon": "78.4168535",
+   "type": "bus_stop"
+  }
+ ],
+ "Trimulgherry, Hyderabad, Telangana": [
+  {
+   "category": "boundary",
+   "display_name": "Tirumalagiri mandal, Hyderabad, Telangana, 500011, India",
+   "importance": 0.24005369878690774,
+   "lat": "17.4639543",
+   "lon": "78.4837317",
+   "type": "administrative"
+  }
+ ],
+ "Tukkuguda, Hyderabad, Telangana": [
+  {
+   "category": "amenity",
+   "display_name": "Mankal ward office ,  (Tukkuguda - HUA)(Basthi Dawakhana), Commoner Stairs, Bada Bazaar, Golconda, Ward 66 Langar Houz, Greater Hyderabad Municipal Corporation Central Zone, Hyderabad, Golconda mandal, Hyderabad, Telangana, 500008, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3836154",
+   "lon": "78.4036544",
+   "type": "health_post"
+  }
+ ],
+ "Tukkuguda, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Tukkuguda, Maheswaram mandal, Ranga Reddy, Telangana, 501510, India",
+   "importance": 0.36591189903985394,
+   "lat": "17.2090428",
+   "lon": "78.4767822",
+   "type": "village"
+  },
+  {
+   "category": "place",
+   "display_name": "Tukkuguda, Talamadugu mandal, Adilabad, Telangana, India",
+   "importance": 0.14670416800183103,
+   "lat": "19.6069955",
+   "lon": "78.3496964",
+   "type": "village"
+  }
+ ],
+ "Uppal, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Uppal, Ward 7 Chilka Nagar, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500039, India",
+   "importance": 0.37694663196902717,
+   "lat": "17.4025091",
+   "lon": "78.5612562",
+   "type": "suburb"
+  },
+  {
+   "category": "railway",
+   "display_name": "Uppal, Inner Ring Road, Saraswati Colony, Ward 10 Uppal, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 500039, India",
+   "importance": 0.21080589711721126,
+   "lat": "17.4001610",
+   "lon": "78.5601834",
+   "type": "station"
+  }
+ ],
+ "Vanasthalipuram, Hyderabad, Telangana": [
+  {
+   "category": "place",
+   "display_name": "Vanasthalipuram, Hayathnagar mandal, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Ranga Reddy, Telangana, 500070, India",
+   "importance": 0.1467350293736171,
+   "lat": "17.3303179",
+   "lon": "78.5682780",
+   "type": "suburb"
+  },
+  {
+   "category": "highway",
+   "display_name": "Vanasthalipuram, Vijaywada Highway, Prashanth Nagar, Vanasthalipuram, Hayathnagar mandal, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Ranga Reddy, Telangana, 500070, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3365928",
+   "lon": "78.5736125",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Vanasthalipuram, Vijaywada Highway, Indira Nagar, Chintalkunta, Hayathnagar mandal, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Ranga Reddy, Telangana, 500070, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3367900",
+   "lon": "78.5741408",
+   "type": "bus_stop"
+  },
+  {
+   "category": "highway",
+   "display_name": "Panama, Vijaywada Highway, Vijayashree Colony, LB Nagar, Hayathnagar mandal, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Saroornagar mandal, Ranga Reddy, Telangana, 500070, India",
+   "importance": 6.836270695043896e-05,
+   "lat": "17.3384414",
+   "lon": "78.5687124",
+   "type": "bus_stop"
+  }
+ ],
+ "Vikarabad, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Vikarabad, Telangana, India",
+   "importance": 0.40790851255351646,
+   "lat": "17.2702855",
+   "lon": "77.7452970",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Vikarabad, Vikarabad mandal, Vikarabad, Telangana, 501101, India",
+   "importance": 0.3294460664555125,
+   "lat": "17.3379216",
+   "lon": "77.9039857",
+   "type": "town"
+  }
+ ],
+ "Wanaparthy, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Wanaparthy, Telangana, India",
+   "importance": 0.35614271866453184,
+   "lat": "16.2852944",
+   "lon": "77.9864473",
+   "type": "administrative"
+  },
+  {
+   "category": "place",
+   "display_name": "Wanaparthy, Wanaparthy mandal, Wanaparthy, Telangana, 509103, India",
+   "importance": 0.31074813956852465,
+   "lat": "16.3617799",
+   "lon": "78.0610836",
+   "type": "town"
+  }
+ ],
+ "Warangal, Telangana, India": [
+  {
+   "category": "place",
+   "display_name": "Warangal, Warangal mandal, Warangal, Telangana, 506002, India",
+   "importance": 0.5107294403244117,
+   "lat": "17.9820644",
+   "lon": "79.5970954",
+   "type": "city"
+  },
+  {
+   "category": "boundary",
+   "display_name": "Warangal, Telangana, India",
+   "importance": 0.45540049324592136,
+   "lat": "17.8675814",
+   "lon": "79.8019470",
+   "type": "administrative"
+  }
+ ],
+ "Yadadri Bhuvanagiri, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Yadadri Bhuvanagiri, Telangana, India",
+   "importance": 0.35499373245428756,
+   "lat": "17.4281967",
+   "lon": "79.0904910",
+   "type": "administrative"
+  }
+ ],
+ "Zaheerabad, Telangana, India": [
+  {
+   "category": "boundary",
+   "display_name": "Zahirabad mandal, Sangareddy, Telangana, India",
+   "importance": 0.21337448257116948,
+   "lat": "17.6794030",
+   "lon": "77.6153076",
+   "type": "administrative"
+  }
+ ]
+}
